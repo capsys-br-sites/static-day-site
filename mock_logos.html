@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capsys — Apresentação de Identidade Visual & Mockups</title>
+  <style>
+    :root {
+      --bg-primary: #090b10;
+      --bg-surface: #11151f;
+      --bg-surface-hover: #171c29;
+      --bg-overlay: rgba(9, 11, 16, 0.94);
+      --grid-line: rgba(255, 255, 255, 0.02);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --brand-gradient: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      --accent: #38bdf8;
+      --accent-contrast: #06101a;
+      --accent-glow: rgba(56, 189, 248, 0.16);
+      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px var(--accent-glow);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --transition: 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f8fafc;
+      --bg-overlay: rgba(244, 247, 251, 0.96);
+      --grid-line: rgba(15, 23, 42, 0.035);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-gradient: linear-gradient(135deg, #0f172a 30%, #475569 100%);
+      --accent: #0284c7;
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(2, 132, 199, 0.14);
+      --card-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.08), 0 0 18px -4px var(--accent-glow);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px, 32px 32px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      flex: 1;
+    }
+
+    /* Barra Superior: Marca Capsys + Controles */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .capsys-mini-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .capsys-logo-slot {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: #090b10;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .capsys-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .capsys-brand-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--accent);
+      background: var(--bg-surface-hover);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Hero: Destaque da Logo Principal do Cliente */
+    .client-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 24px;
+      margin-bottom: 40px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+    }
+
+    .client-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .client-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .client-title {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .client-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 560px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Vitrine da Logo Principal do Cliente com Alternador de Fundo */
+    .client-logo-showcase {
+      width: 100%;
+      max-width: 440px;
+      height: 190px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: #090b10;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .client-logo-showcase.bg-light {
+      background-color: #ffffff;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .client-logo-showcase.bg-checker {
+      background-color: #1e2433;
+      background-image:
+        linear-gradient(45deg, #141822 25%, transparent 25%),
+        linear-gradient(-45deg, #141822 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #141822 75%),
+        linear-gradient(-45deg, transparent 75%, #141822 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    .client-logo-showcase img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .showcase-bg-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .bg-switch-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .bg-dot-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-subtle);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bg-dot-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .bg-dot-btn.active {
+      border-color: var(--accent);
+      transform: scale(1.12);
+    }
+
+    .bg-dot-dark { background: #090b10; }
+    .bg-dot-light { background: #ffffff; }
+    .bg-dot-checker {
+      background: repeating-conic-gradient(#64748b 0% 25%, #1e293b 0% 50%) 50% / 10px 10px;
+    }
+
+    /* Cabeçalho da Seção de Mockups */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Grid Responsivo de Mockups */
+    .mockups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .mockup-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .mockup-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow);
+    }
+
+    .mockup-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: #0d111a;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mockup-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mockup-card:hover .mockup-thumb img {
+      transform: scale(1.04);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(9, 11, 16, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+      transition: all var(--transition);
+    }
+
+    .mockup-card:hover .zoom-badge {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      opacity: 1;
+    }
+
+    .zoom-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .mockup-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .mockup-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mockup-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mockup-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mockup-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Lightbox (Visualização Ampliada em Tela Cheia) */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .lightbox-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+      padding: 16px 0;
+    }
+
+    .lightbox-img-wrap {
+      max-width: 90vw;
+      max-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      z-index: 2;
+    }
+
+    .nav-arrow:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .nav-prev { left: 12px; }
+    .nav-next { right: 12px; }
+
+    .lightbox-footer {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .lightbox-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .lightbox-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Ajustes Mobile */
+    @media (max-width: 640px) {
+      .container {
+        padding: 18px 14px 48px;
+      }
+
+      .top-bar {
+        margin-bottom: 20px;
+      }
+
+      .client-hero {
+        padding: 24px 16px;
+        margin-bottom: 28px;
+      }
+
+      .client-logo-showcase {
+        height: 150px;
+        padding: 18px;
+      }
+
+      .mockups-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .nav-arrow {
+        width: 38px;
+        height: 38px;
+      }
+
+      .nav-prev { left: 4px; }
+      .nav-next { right: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Barra Superior com Logo Capsys e Alternador de Tema -->
+    <div class="top-bar">
+      <div class="capsys-mini-brand">
+        <div class="capsys-logo-slot" title="Capsys">
+          <img src="assets/logo-capsys.webp" alt="Logo Capsys" />
+        </div>
+        <span class="capsys-brand-text">Capsys</span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <!-- Atualizado via JS -->
+        </button>
+      </div>
+    </div>
+
+    <!-- Topo: Apresentação da Logo do Cliente -->
+    <section class="client-hero" aria-label="Identidade visual do cliente">
+      <div class="client-badge">
+        <span class="client-dot"></span>
+        <span>Identidade Visual • <strong id="clientBadgeName">Nome do Cliente</strong></span>
+      </div>
+
+      <h1 class="client-title" id="clientMainName">Nome do Cliente</h1>
+      <p class="client-subtitle">
+        Apresentação oficial da marca e simulações realistas de aplicação em diferentes materiais e ambientes.
+      </p>
+
+      <!-- Vitrine da Logo Principal do Cliente -->
+      <div class="client-logo-showcase" id="clientLogoBox">
+        <img id="clientLogoImg" src="assets/mockups/logo-cliente.png" alt="Logo do Cliente" />
+      </div>
+
+      <!-- Botões para o cliente testar a logo em fundo escuro, claro ou transparente -->
+      <div class="showcase-bg-controls" aria-label="Testar fundo atrás da logo">
+        <span class="bg-switch-label">Testar fundo:</span>
+        <button type="button" class="bg-dot-btn bg-dot-dark active" data-bg="dark" title="Fundo Escuro" aria-label="Fundo Escuro"></button>
+        <button type="button" class="bg-dot-btn bg-dot-light" data-bg="light" title="Fundo Claro" aria-label="Fundo Claro"></button>
+        <button type="button" class="bg-dot-btn bg-dot-checker" data-bg="checker" title="Grade de Transparência" aria-label="Grade de Transparência"></button>
+      </div>
+    </section>
+
+    <!-- Galeria de Aplicações / Mockups -->
+    <div class="section-header">
+      <h2 class="section-title">Aplicações & Mockups</h2>
+      <span class="section-count" id="mockupsCount"></span>
+    </div>
+
+    <section class="mockups-grid" id="mockupsGrid" aria-label="Galeria de mockups da logo">
+      <!-- Renderizado via JS -->
+    </section>
+  </main>
+
+  <!-- Lightbox em Tela Cheia para Inspecionar cada Mockup -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Visualização ampliada do mockup">
+    <div class="lightbox-header">
+      <span class="lightbox-counter" id="lightboxCounter">1 / 6</span>
+      <button type="button" class="icon-btn" id="closeLightboxBtn" title="Fechar (ESC)" aria-label="Fechar visualização">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="nav-arrow nav-prev" id="prevMockupBtn" title="Anterior" aria-label="Mockup anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+
+      <button type="button" class="nav-arrow nav-next" id="nextMockupBtn" title="Próximo" aria-label="Próximo mockup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-footer">
+      <h3 class="lightbox-title" id="lightboxTitle"></h3>
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <footer>
+    Capsys &copy; <span id="currentYear"></span> — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    /**
+     * 1. CONFIGURAÇÃO DO CLIENTE E CAMINHO DA LOGO PRINCIPAL
+     * Você também pode sobrescrever o nome pela URL: ?cliente=Empresa+XYZ
+     */
+    const CONFIG_CLIENTE = {
+      nome: "Nome do Cliente",
+      logoPrincipal: "assets/mockups/logo-cliente.png"
+    };
+
+    /**
+     * 2. LISTA DE MOCKUPS (Suba suas imagens na pasta assets/mockups/ e atualize aqui)
+     */
+    const MOCKUPS_CLIENTE = [
+      {
+        titulo: "Fachada Comercial & Letreiro",
+        descricao: "Aplicação em relevo iluminado para fachada externa e recepção.",
+        imagem: "assets/mockups/mock-fachada.jpg"
+      },
+      {
+        titulo: "Cartão de Visita & Papelaria",
+        descricao: "Impressão fosca com verniz localizado frente e verso.",
+        imagem: "assets/mockups/mock-cartao.jpg"
+      },
+      {
+        titulo: "Uniforme & Camiseta Corporativa",
+        descricao: "Bordado e silk-screen em tecido de algodão para equipe.",
+        imagem: "assets/mockups/mock-uniforme.jpg"
+      },
+      {
+        titulo: "Redes Sociais & Avatar Digital",
+        descricao: "Adaptação de leitura rápida para perfil e publicações no Instagram.",
+        imagem: "assets/mockups/mock-social.jpg"
+      },
+      {
+        titulo: "Embalagem, Sacola & Brindes",
+        descricao: "Aplicação monocromática em sacola kraft e copo térmico.",
+        imagem: "assets/mockups/mock-embalagem.jpg"
+      },
+      {
+        titulo: "Adesivagem de Frota / Veículo",
+        descricao: "Plotagem lateral de alta visibilidade para identificação externa.",
+        imagem: "assets/mockups/mock-veiculo.jpg"
+      }
+    ];
+
+    // Elementos DOM
+    const clientBadgeName = document.getElementById("clientBadgeName");
+    const clientMainName = document.getElementById("clientMainName");
+    const clientLogoImg = document.getElementById("clientLogoImg");
+    const clientLogoBox = document.getElementById("clientLogoBox");
+    const bgDotBtns = document.querySelectorAll(".bg-dot-btn");
+    const mockupsGrid = document.getElementById("mockupsGrid");
+    const mockupsCount = document.getElementById("mockupsCount");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+    // Lightbox DOM
+    const lightboxOverlay = document.getElementById("lightboxOverlay");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxDesc = document.getElementById("lightboxDesc");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const prevMockupBtn = document.getElementById("prevMockupBtn");
+    const nextMockupBtn = document.getElementById("nextMockupBtn");
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // Inicializa dados do cliente (aceita ?cliente=Nome na URL)
+    const urlParams = new URLSearchParams(window.location.search);
+    const nomeFinal = urlParams.get("cliente") || CONFIG_CLIENTE.nome;
+    clientBadgeName.textContent = nomeFinal;
+    clientMainName.textContent = nomeFinal;
+    clientLogoImg.src = CONFIG_CLIENTE.logoPrincipal;
+    clientLogoImg.alt = `Logo ${nomeFinal}`;
+
+    // Alternador de fundo da vitrine da logo principal
+    bgDotBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bgDotBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const tipo = btn.dataset.bg;
+        clientLogoBox.classList.remove("bg-light", "bg-checker");
+        if (tipo === "light") clientLogoBox.classList.add("bg-light");
+        if (tipo === "checker") clientLogoBox.classList.add("bg-checker");
+      });
+    });
+
+    // Gerenciamento de Tema Claro / Escuro
+    const ICON_SUN = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>`;
+
+    const ICON_MOON = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>`;
+
+    function aplicarTema(tema) {
+      if (tema === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        themeToggleBtn.innerHTML = ICON_MOON;
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggleBtn.innerHTML = ICON_SUN;
+      }
+      localStorage.setItem("capsys-theme", tema);
+    }
+
+    aplicarTema(localStorage.getItem("capsys-theme") || "dark");
+
+    themeToggleBtn.addEventListener("click", () => {
+      const atual = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      aplicarTema(atual === "dark" ? "light" : "dark");
+    });
+
+    // Renderiza Grid de Mockups
+    function renderizarMockups() {
+      mockupsCount.textContent = `${MOCKUPS_CLIENTE.length} ${MOCKUPS_CLIENTE.length === 1 ? "aplicação" : "aplicações"}`;
+
+      mockupsGrid.innerHTML = MOCKUPS_CLIENTE.map((mock, index) => {
+        const num = String(index + 1).padStart(2, "0");
+        return `
+          <article class="mockup-card" data-index="${index}" tabindex="0" role="button" aria-label="Ampliar ${mock.titulo}">
+            <div class="mockup-thumb">
+              <img src="${mock.imagem}" alt="${mock.titulo}" loading="lazy" />
+              <span class="zoom-badge" title="Ampliar imagem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-title-row">
+                <span class="mockup-num">${num}</span>
+                <h3 class="mockup-title">${mock.titulo}</h3>
+              </div>
+              <p class="mockup-desc">${mock.descricao}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".mockup-card").forEach((card) => {
+        const abrir = () => abrirLightbox(Number(card.dataset.index));
+        card.addEventListener("click", abrir);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            abrir();
+          }
+        });
+      });
+    }
+
+    // Controle do Lightbox
+    let indiceAtual = 0;
+
+    function atualizarLightbox() {
+      const item = MOCKUPS_CLIENTE[indiceAtual];
+      lightboxImg.src = item.imagem;
+      lightboxImg.alt = item.titulo;
+      lightboxTitle.textContent = item.titulo;
+      lightboxDesc.textContent = item.descricao;
+      lightboxCounter.textContent = `${indiceAtual + 1} / ${MOCKUPS_CLIENTE.length}`;
+    }
+
+    function abrirLightbox(index) {
+      indiceAtual = index;
+      atualizarLightbox();
+      lightboxOverlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharLightbox() {
+      lightboxOverlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function navegarLightbox(direcao) {
+      const total = MOCKUPS_CLIENTE.length;
+      indiceAtual = (indiceAtual + direcao + total) % total;
+      atualizarLightbox();
+    }
+
+    closeLightboxBtn.addEventListener("click", fecharLightbox);
+    prevMockupBtn.addEventListener("click", () => navegarLightbox(-1));
+    nextMockupBtn.addEventListener("click", () => navegarLightbox(1));
+
+    lightboxOverlay.addEventListener("click", (e) => {
+      if (e.target === lightboxOverlay || e.target.classList.contains("lightbox-stage")) {
+        fecharLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxOverlay.classList.contains("open")) return;
+      if (e.key === "Escape") fecharLightbox();
+      if (e.key === "ArrowLeft") navegarLightbox(-1);
+      if (e.key === "ArrowRight") navegarLightbox(1);
+    });
+
+    renderizarMockups();
+  </script>
+</body>
+</html>

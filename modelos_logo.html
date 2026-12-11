@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capsys — Galeria de Variações de Logo & Mockups Médicos (1–31)</title>
+ <style>
+  :root {
+    --bg-page: #090b10;
+    --bg-surface: #11151f;
+    --bg-surface-2: #181e2c;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(56, 189, 248, 0.45);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #38bdf8;
+    --accent-contrast: #06101a;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 16px 12px 64px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Barra Superior / Painel Global */
+  .control-panel {
+    background: rgba(17, 21, 31, 0.94);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-title h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .badge-count {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    white-space: nowrap;
+  }
+
+  .global-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .control-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .btn-group {
+    display: inline-flex;
+    background: var(--bg-surface-2);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    gap: 3px;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  .btn-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ctrl-btn {
+    padding: 7px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all var(--transition);
+  }
+
+  .ctrl-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .ctrl-btn.active {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+
+  .scale-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .scale-control input[type="range"] {
+    width: 110px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* Grid de Cards */
+  .logos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .logo-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .logo-card:hover {
+    border-color: var(--border-hover);
+  }
+
+  .card-header {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .file-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-tag {
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* =====================================================================
+     PALCO BASE E MODOS DE EXIBIÇÃO
+  ===================================================================== */
+  .preview-stage {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-color 0.2s ease, aspect-ratio 0.2s ease;
+    overflow: hidden;
+  }
+
+  /* Fundos Base */
+  .preview-stage.bg-black { background-color: #050608; }
+  .preview-stage.bg-white { background-color: #ffffff; }
+  .preview-stage.bg-checker {
+    background-color: #1a202c;
+    background-image:
+      linear-gradient(45deg, #11151f 25%, transparent 25%),
+      linear-gradient(-45deg, #11151f 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #11151f 75%),
+      linear-gradient(-45deg, transparent 75%, #11151f 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  /* Imagem da Logo */
+  .logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    transform: scale(var(--logo-zoom, 0.85));
+    transition: transform 0.15s ease, filter 0.2s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Cores da Logo */
+  .logo-img.color-original { filter: none; }
+  .logo-img.color-white { filter: brightness(0) invert(1); }
+  .logo-img.color-black { filter: brightness(0); }
+
+  /* Elementos internos dos Mockups */
+  .mock-prop {
+    display: none;
+    pointer-events: none;
+  }
+
+  /* 1. FORMATO 1:1 */
+  .preview-stage.mode-1x1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* 2. FORMATO STORIES 9:16 */
+  .preview-stage.mode-stories {
+    aspect-ratio: 9 / 16;
+    max-height: 440px;
+    margin: 0 auto;
+  }
+  .preview-stage.mode-stories::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(128, 128, 128, 0.45);
+    z-index: 3;
+  }
+  .preview-stage.mode-stories::after {
+    content: "Enviar mensagem...";
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    font-size: 0.7rem;
+    color: rgba(128, 128, 128, 0.75);
+    text-align: left;
+    z-index: 3;
+  }
+
+  /* 3. FORMATO ORIGINAL */
+  .preview-stage.mode-original {
+    aspect-ratio: auto;
+    min-height: 210px;
+  }
+  .preview-stage.mode-original .logo-img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 240px;
+  }
+
+  /* =====================================================================
+     4. MOCK: PRONTUÁRIO MÉDICO / RECEITUÁRIO
+  ===================================================================== */
+  .preview-stage.mode-prontuario {
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 50% 35%, #334155 0%, #1e293b 100%) !important;
+    padding: 16px;
+  }
+  .preview-stage.mode-prontuario .prop-prontuario {
+    display: flex;
+    flex-direction: column;
+    width: 84%;
+    height: 94%;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    padding: 14px 16px;
+    color: #334155;
+    position: relative;
+    border-top: 5px solid #0284c7;
+  }
+  .pront-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .pront-logo-slot {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pront-doc-info {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pront-doc-title {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #0284c7;
+    text-transform: uppercase;
+  }
+  .pront-doc-sub {
+    font-size: 0.54rem;
+    color: #64748b;
+  }
+  .pront-patient-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pront-line {
+    height: 5px;
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  .pront-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .pront-rx {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+  .pront-footer {
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 6px;
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.5rem;
+    color: #94a3b8;
+  }
+
+  /* =====================================================================
+     5. MOCK: PASTA MÉDICA / EXAMES
+  ===================================================================== */
+  .preview-stage.mode-pasta {
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 50% 40%, #2d3748 0%, #171923 100%) !important;
+    padding: 18px;
+  }
+  .preview-stage.mode-pasta .prop-pasta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 74%;
+    height: 88%;
+    background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 4px 12px 12px 4px;
+    box-shadow:
+      -6px 0 0 #0284c7,
+      0 18px 34px rgba(0, 0, 0, 0.5);
+    padding: 18px;
+    position: relative;
+  }
+  .preview-stage.mode-pasta .prop-pasta::before {
+    content: "PRONTUÁRIO / EXAMES";
+    position: absolute;
+    right: -14px;
+    top: 20px;
+    writing-mode: vertical-rl;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 9px 3px;
+    border-radius: 0 5px 5px 0;
+  }
+  .pasta-logo-slot {
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .pasta-label-strip {
+    width: 82%;
+    border-top: 1.5px solid #cbd5e1;
+    padding-top: 8px;
+    text-align: center;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #475569;
+    text-transform: uppercase;
+  }
+
+  /* =====================================================================
+     6. MOCK: CANECA SIMPLES (CERÂMICA BRANCA)
+  ===================================================================== */
+  .preview-stage.mode-caneca {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 68%, #94a3b8 68%, #64748b 100%) !important;
+  }
+  .preview-stage.mode-caneca .prop-caneca {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 154px;
+    height: 150px;
+    transform: translateX(-10px);
+  }
+  .caneca-handle {
+    position: absolute;
+    right: -22px;
+    top: 24px;
+    width: 42px;
+    height: 88px;
+    border: 13px solid #f8fafc;
+    border-radius: 0 24px 24px 0;
+    box-shadow: 4px 8px 14px rgba(15, 23, 42, 0.2);
+  }
+  .caneca-body {
+    width: 138px;
+    height: 146px;
+    border-radius: 8px 8px 18px 18px;
+    background: linear-gradient(
+      90deg,
+      #cbd5e1 0%,
+      #ffffff 24%,
+      #f8fafc 58%,
+      #cbd5e1 88%,
+      #94a3b8 100%
+    );
+    box-shadow:
+      0 18px 25px rgba(15, 23, 42, 0.32),
+      inset 0 6px 10px rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    position: relative;
+    z-index: 1;
+  }
+  .preview-stage.mode-caneca .logo-img {
+    mix-blend-mode: multiply;
+    opacity: 0.92;
+  }
+
+  /* =====================================================================
+     7. MOCK: CADERNO SIMPLES / AGENDA
+  ===================================================================== */
+  .preview-stage.mode-caderno {
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 50% 40%, #475569 0%, #1e293b 100%) !important;
+  }
+  .preview-stage.mode-caderno .prop-caderno {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 66%;
+    height: 84%;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-radius: 4px 14px 14px 4px;
+    box-shadow:
+      -8px 0 0 #090b10,
+      0 20px 35px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    position: relative;
+  }
+  .caderno-elastic {
+    position: absolute;
+    right: 14px;
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    background: #0284c7;
+    box-shadow: -2px 0 6px rgba(0, 0, 0, 0.4);
+  }
+  .caderno-logo-slot {
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+  }
+
+  /* =====================================================================
+     8. MOCK: CARTÃO DE VISITA
+  ===================================================================== */
+  .preview-stage.mode-cartao {
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 30% 30%, #cbd5e1 0%, #64748b 100%) !important;
+  }
+  .preview-stage.mode-cartao .prop-cartao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .cartao-back {
+    position: absolute;
+    width: 64%;
+    height: 42%;
+    background: #ffffff;
+    border-radius: 8px;
+    transform: translate(14%, 18%) rotate(7deg);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .cartao-back span {
+    height: 4px;
+    width: 50%;
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  .cartao-front {
+    position: relative;
+    width: 66%;
+    height: 44%;
+    background: linear-gradient(145deg, #111622, #07090e);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    transform: translate(-10%, -10%) rotate(-5deg);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* =====================================================================
+     9. MOCK: JALECO / CAMISETA (VESTUÁRIO)
+  ===================================================================== */
+  .preview-stage.mode-jaleco {
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 50% 40%, #334155 0%, #0f172a 100%) !important;
+  }
+  .preview-stage.mode-jaleco .prop-jaleco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .jaleco-svg {
+    width: 88%;
+    height: 88%;
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.45));
+  }
+  .jaleco-pocket-slot {
+    position: absolute;
+    width: 18%;
+    height: 18%;
+    top: 34%;
+    left: 55%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* =====================================================================
+     CONTROLES INDIVIDUAIS NO RODAPÉ DO CARD
+  ===================================================================== */
+  .card-controls {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mini-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mini-label {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mini-btns {
+    display: inline-flex;
+    gap: 4px;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+
+  .mini-btns::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mini-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: 0.15s;
+  }
+
+  .mini-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .mini-btn.active {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* =====================================================================
+     OTIMIZAÇÕES ESPECÍFICAS PARA MOBILE (<= 768px)
+  ===================================================================== */
+  @media (max-width: 768px) {
+    body {
+      padding: 12px 10px 56px;
+    }
+
+    /* Desativa sticky no mobile para não roubar metade da tela ao rolar */
+    .control-panel {
+      position: static;
+      padding: 14px 12px;
+      border-radius: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-top {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .brand-title {
+      justify-content: space-between;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+    }
+
+    .scale-control {
+      margin-left: 0;
+      width: 100%;
+      justify-content: space-between;
+      background: var(--bg-surface-2);
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .scale-control input[type="range"] {
+      flex: 1;
+      max-width: 180px;
+      height: 24px;
+    }
+
+    /* Cada grupo global vira uma linha limpa com carrossel horizontal nativo */
+    .global-controls {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .control-group {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .btn-group {
+      width: 100%;
+      padding: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ctrl-btn {
+      padding: 8px 13px;
+      font-size: 0.8rem;
+    }
+
+    .logos-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .logo-card {
+      border-radius: 14px;
+    }
+
+    /* No card mobile, a linha "Visualizar:" ganha scroll horizontal suave sem quebrar em 3 linhas */
+    .mini-row:first-child {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .mini-row:first-child .mini-btns {
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .mini-btn {
+      padding: 7px 11px;
+      font-size: 0.76rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Painel de Controles Globais (Aplica em todas as 31 logos de uma vez) -->
+    <header class="control-panel">
+      <div class="panel-top">
+        <div class="brand-title">
+          <h1>Variações de Logo & Aplicações</h1>
+          <span class="badge-count" id="totalBadge">31 arquivos</span>
+        </div>
+
+        <div class="scale-control">
+          <span class="control-label">Tamanho: <strong id="zoomLabel">85%</strong></span>
+          <input type="range" id="zoomSlider" min="0.4" max="1.25" step="0.05" value="0.85" />
+        </div>
+      </div>
+
+      <div class="global-controls">
+        <!-- Formato / Mockup Global -->
+        <div class="control-group">
+          <span class="control-label">Visualização (Todas):</span>
+          <div class="btn-group" data-global="mode">
+            <button type="button" class="ctrl-btn active" data-val="1x1">1:1</button>
+            <button type="button" class="ctrl-btn" data-val="stories">Stories</button>
+            <button type="button" class="ctrl-btn" data-val="original">Original</button>
+            <button type="button" class="ctrl-btn" data-val="prontuario">Prontuário</button>
+            <button type="button" class="ctrl-btn" data-val="pasta">Pasta Médica</button>
+            <button type="button" class="ctrl-btn" data-val="caneca">Caneca</button>
+            <button type="button" class="ctrl-btn" data-val="caderno">Caderno</button>
+            <button type="button" class="ctrl-btn" data-val="cartao">Cartão</button>
+            <button type="button" class="ctrl-btn" data-val="jaleco">Jaleco</button>
+          </div>
+        </div>
+
+        <!-- Fundo Global (para modos 1:1, Stories e Original) -->
+        <div class="control-group">
+          <span class="control-label">Fundo:</span>
+          <div class="btn-group" data-global="bg">
+            <button type="button" class="ctrl-btn active" data-val="black">Preto</button>
+            <button type="button" class="ctrl-btn" data-val="white">Branco</button>
+            <button type="button" class="ctrl-btn" data-val="checker">Grade</button>
+          </div>
+        </div>
+
+        <!-- Cor da Logo Global -->
+        <div class="control-group">
+          <span class="control-label">Cor Logo:</span>
+          <div class="btn-group" data-global="color">
+            <button type="button" class="ctrl-btn active" data-val="original">Original</button>
+            <button type="button" class="ctrl-btn" data-val="white">Branca</button>
+            <button type="button" class="ctrl-btn" data-val="black">Preta</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Grade onde as 31 logos serão carregadas -->
+    <main class="logos-grid" id="logosGrid"></main>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURAÇÃO DA PASTA E QUANTIDADE DE LOGOS
+     */
+    const CONFIG = {
+      pasta: "assets/logos", // Ex: assets/logos/1.png até assets/logos/31.png
+      quantidade: 31,
+      extensao: "png"
+    };
+
+    const LABELS_MODOS = {
+      "1x1": "1:1",
+      "stories": "Stories 9:16",
+      "original": "Original",
+      "prontuario": "Prontuário",
+      "pasta": "Pasta Médica",
+      "caneca": "Caneca",
+      "caderno": "Caderno",
+      "cartao": "Cartão",
+      "jaleco": "Jaleco"
+    };
+
+    const logosGrid = document.getElementById("logosGrid");
+    const zoomSlider = document.getElementById("zoomSlider");
+    const zoomLabel = document.getElementById("zoomLabel");
+    document.getElementById("totalBadge").textContent = `${CONFIG.quantidade} arquivos`;
+
+    function renderizarCards() {
+      const fragmentos = [];
+
+      for (let i = 1; i <= CONFIG.quantidade; i++) {
+        const nomeArquivo = `${i}.${CONFIG.extensao}`;
+        const caminhoCompleto = `${CONFIG.pasta}/${nomeArquivo}`;
+        const numeroFormatado = String(i).padStart(2, "0");
+
+        fragmentos.push(`
+          <article class="logo-card" data-id="${i}" data-mode="1x1" data-color="original">
+            <div class="card-header">
+              <span class="file-name">#${numeroFormatado} — ${nomeArquivo}</span>
+              <span class="card-tag" data-status>1:1</span>
+            </div>
+
+            <div class="preview-stage mode-1x1 bg-black">
+              <!-- Logo principal (usada nos modos 1:1, Stories e Original) -->
+              <img
+                class="logo-img main-logo color-original"
+                src="${caminhoCompleto}"
+                alt="Variação ${nomeArquivo}"
+                loading="lazy"
+                onerror="this.closest('.logo-card').style.opacity='0.45'; this.alt='Arquivo ${nomeArquivo} não encontrado';"
+              />
+
+              <!-- MOCK: Prontuário Médico -->
+              <div class="mock-prop prop-prontuario">
+                <div class="pront-header">
+                  <div class="pront-logo-slot">
+                    <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                  </div>
+                  <div class="pront-doc-info">
+                    <span class="pront-doc-title">Prontuário Clínico</span>
+                    <span class="pront-doc-sub">CRM • Atendimento Especializado</span>
+                  </div>
+                </div>
+                <div class="pront-patient-box">
+                  <div class="pront-line" style="width: 75%;"></div>
+                  <div class="pront-line" style="width: 48%;"></div>
+                </div>
+                <div class="pront-body">
+                  <div class="pront-rx">Anamnese & Prescrição</div>
+                  <div class="pront-line" style="width: 92%;"></div>
+                  <div class="pront-line" style="width: 86%;"></div>
+                  <div class="pront-line" style="width: 64%;"></div>
+                  <div class="pront-line" style="width: 88%;"></div>
+                </div>
+                <div class="pront-footer">
+                  <span>Documento Médico</span>
+                  <span>Assinatura / Carimbo</span>
+                </div>
+              </div>
+
+              <!-- MOCK: Pasta Médica -->
+              <div class="mock-prop prop-pasta">
+                <div class="pasta-logo-slot">
+                  <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                </div>
+                <div class="pasta-label-strip">Prontuário & Exames</div>
+              </div>
+
+              <!-- MOCK: Caneca Simples -->
+              <div class="mock-prop prop-caneca">
+                <div class="caneca-body">
+                  <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                </div>
+                <div class="caneca-handle"></div>
+              </div>
+
+              <!-- MOCK: Caderno Simples -->
+              <div class="mock-prop prop-caderno">
+                <div class="caderno-elastic"></div>
+                <div class="caderno-logo-slot">
+                  <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                </div>
+              </div>
+
+              <!-- MOCK: Cartão de Visita -->
+              <div class="mock-prop prop-cartao">
+                <div class="cartao-back">
+                  <span></span>
+                  <span style="width: 35%;"></span>
+                </div>
+                <div class="cartao-front">
+                  <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                </div>
+              </div>
+
+              <!-- MOCK: Jaleco Médico (Bolso Superior) -->
+              <div class="mock-prop prop-jaleco">
+                <svg class="jaleco-svg" viewBox="0 0 300 280" fill="none">
+                  <path d="M95 25 L150 95 L205 25 L275 62 L248 112 L215 95 L215 262 L85 262 L85 95 L52 112 L25 62 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                  <path d="M95 25 L128 85 L150 95 M205 25 L172 85 L150 95" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="150" y1="95" x2="150" y2="262" stroke="#cbd5e1" stroke-width="1.5"/>
+                </svg>
+                <div class="jaleco-pocket-slot">
+                  <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card-controls">
+              <div class="mini-row">
+                <span class="mini-label">Visualizar:</span>
+                <div class="mini-btns" data-prop="mode">
+                  <button type="button" class="mini-btn active" data-val="1x1">1:1</button>
+                  <button type="button" class="mini-btn" data-val="stories">Stories</button>
+                  <button type="button" class="mini-btn" data-val="original">Orig.</button>
+                  <button type="button" class="mini-btn" data-val="prontuario">Prontuário</button>
+                  <button type="button" class="mini-btn" data-val="pasta">Pasta</button>
+                  <button type="button" class="mini-btn" data-val="caneca">Caneca</button>
+                  <button type="button" class="mini-btn" data-val="caderno">Caderno</button>
+                  <button type="button" class="mini-btn" data-val="cartao">Cartão</button>
+                  <button type="button" class="mini-btn" data-val="jaleco">Jaleco</button>
+                </div>
+              </div>
+
+              <div class="mini-row">
+                <span class="mini-label">Fundo:</span>
+                <div class="mini-btns" data-prop="bg">
+                  <button type="button" class="mini-btn active" data-val="black">Preto</button>
+                  <button type="button" class="mini-btn" data-val="white">Branco</button>
+                  <button type="button" class="mini-btn" data-val="checker">Grade</button>
+                </div>
+              </div>
+
+              <div class="mini-row">
+                <span class="mini-label">Cor Logo:</span>
+                <div class="mini-btns" data-prop="color">
+                  <button type="button" class="mini-btn active" data-val="original">Original</button>
+                  <button type="button" class="mini-btn" data-val="white">Branca</button>
+                  <button type="button" class="mini-btn" data-val="black">Preta</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `);
+      }
+
+      logosGrid.innerHTML = fragmentos.join("");
+    }
+
+    // Atualiza visualização, fundo ou cor em um único card
+    function atualizarCard(card, prop, val) {
+      const stage = card.querySelector(".preview-stage");
+      const mainLogo = card.querySelector(".main-logo");
+      const allCardLogos = card.querySelectorAll(".logo-img");
+      const tag = card.querySelector("[data-status]");
+
+      if (prop === "mode") {
+        const modos = ["1x1", "stories", "original", "prontuario", "pasta", "caneca", "caderno", "cartao", "jaleco"];
+        modos.forEach((m) => stage.classList.remove(`mode-${m}`));
+        stage.classList.add(`mode-${val}`);
+
+        // Mostra a logo solta apenas nos modos planos (1:1, Stories, Original)
+        const isPlano = ["1x1", "stories", "original"].includes(val);
+        mainLogo.style.display = isPlano ? "block" : "none";
+
+        tag.textContent = LABELS_MODOS[val] || val;
+      }
+
+      if (prop === "bg") {
+        stage.classList.remove("bg-black", "bg-white", "bg-checker");
+        stage.classList.add(`bg-${val}`);
+      }
+
+      if (prop === "color") {
+        allCardLogos.forEach((img) => {
+          img.classList.remove("color-original", "color-white", "color-black");
+          img.classList.add(`color-${val}`);
+        });
+      }
+
+      // Sincroniza estado ativo dos mini-botões daquele card
+      const grupoBotoes = card.querySelector(`.mini-btns[data-prop="${prop}"]`);
+      if (grupoBotoes) {
+        grupoBotoes.querySelectorAll(".mini-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.val === val);
+        });
+      }
+    }
+
+    // Eventos individuais por card
+    logosGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mini-btn");
+      if (!btn) return;
+
+      const card = btn.closest(".logo-card");
+      const prop = btn.parentElement.dataset.prop;
+      const val = btn.dataset.val;
+
+      atualizarCard(card, prop, val);
+    });
+
+    // Eventos globais (aplicam em todos os 31 cards de uma vez)
+    document.querySelectorAll(".btn-group[data-global]").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ctrl-btn");
+        if (!btn) return;
+
+        group.querySelectorAll(".ctrl-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const prop = group.dataset.global;
+        const val = btn.dataset.val;
+
+        document.querySelectorAll(".logo-card").forEach((card) => {
+          atualizarCard(card, prop, val);
+        });
+      });
+    });
+
+    // Controle de zoom global das logos
+    zoomSlider.addEventListener("input", (e) => {
+      const val = e.target.value;
+      document.documentElement.style.setProperty("--logo-zoom", val);
+      zoomLabel.textContent = `${Math.round(val * 100)}%`;
+    });
+
+    renderizarCards();
+  </script>
+</body>
+</html>

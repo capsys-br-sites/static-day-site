@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Capsys — Apresentação Interativa de Logos (1–31)</title>
+  <style>
+    :root {
+      --bg-page: #090b10;
+      --bg-surface: #11151f;
+      --bg-surface-2: #181e2c;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-contrast: #06101a;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 16px 14px 64px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       POPUP DE RECOMENDAÇÃO DE TELA CHEIA AO ENTRAR
+    ===================================================================== */
+    .welcome-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .welcome-modal-backdrop.hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .welcome-modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .welcome-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .welcome-modal h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .welcome-modal p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .welcome-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary-full:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-ghost {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-secondary-ghost:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* =====================================================================
+       PAINEL DA GRADE PRINCIPAL
+    ===================================================================== */
+    .control-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .badge-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .open-fs-cta {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+
+    .open-fs-cta:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .global-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .control-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      background: var(--bg-surface-2);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 3px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .btn-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ctrl-btn {
+      padding: 6px 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .ctrl-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 600;
+    }
+
+    /* Grid de Cards */
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .logo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .logo-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .file-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-expand-hint {
+      font-size: 0.72rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       PALCO DE MOCKUPS (REUTILIZADO NA GRADE E NA TELA CHEIA)
+    ===================================================================== */
+    .preview-stage {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .logo-card .preview-stage {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Fundos Base */
+    .preview-stage.bg-black { background-color: #050608; }
+    .preview-stage.bg-white { background-color: #ffffff; }
+    .preview-stage.bg-checker {
+      background-color: #1a202c;
+      background-image:
+        linear-gradient(45deg, #11151f 25%, transparent 25%),
+        linear-gradient(-45deg, #11151f 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #11151f 75%),
+        linear-gradient(-45deg, transparent 75%, #11151f 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    /* Imagem da Logo */
+    .logo-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      transform: scale(var(--logo-zoom, 0.85));
+      transition: transform 0.12s ease, filter 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-img.color-original { filter: none; }
+    .logo-img.color-white { filter: brightness(0) invert(1); }
+    .logo-img.color-black { filter: brightness(0); }
+
+    .mock-prop {
+      display: none;
+      pointer-events: none;
+    }
+
+    /* 1. 1:1 */
+    .preview-stage.mode-1x1 .main-logo {
+      max-width: 72%;
+      max-height: 72%;
+    }
+
+    /* 2. STORIES 9:16 */
+    .preview-stage.mode-stories .prop-stories-frame {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      height: 88%;
+      aspect-ratio: 9 / 16;
+      max-width: 86%;
+      border-radius: 18px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      padding: 14px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .stories-top-bar {
+      width: 100%;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.45);
+    }
+    .stories-logo-slot {
+      width: 75%;
+      height: 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stories-reply-box {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.72rem;
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    /* 3. ORIGINAL */
+    .preview-stage.mode-original .main-logo {
+      width: auto;
+      height: auto;
+      max-width: 85%;
+      max-height: 85%;
+    }
+
+    /* 4. PRONTUÁRIO MÉDICO */
+    .preview-stage.mode-prontuario {
+      background: radial-gradient(circle at 50% 35%, #334155 0%, #1e293b 100%) !important;
+    }
+    .preview-stage.mode-prontuario .prop-prontuario {
+      display: flex;
+      flex-direction: column;
+      width: min(82%, 340px);
+      height: min(90%, 440px);
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      padding: 18px 20px;
+      color: #334155;
+      border-top: 6px solid #0284c7;
+    }
+    .pront-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .pront-logo-slot {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pront-doc-info {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pront-doc-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+      text-transform: uppercase;
+    }
+    .pront-doc-sub {
+      font-size: 0.6rem;
+      color: #64748b;
+    }
+    .pront-patient-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pront-line {
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .pront-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pront-rx {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .pront-footer {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.58rem;
+      color: #94a3b8;
+    }
+
+    /* 5. PASTA MÉDICA */
+    .preview-stage.mode-pasta {
+      background: radial-gradient(circle at 50% 40%, #2d3748 0%, #171923 100%) !important;
+    }
+    .preview-stage.mode-pasta .prop-pasta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: min(74%, 310px);
+      height: min(86%, 410px);
+      background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+      border-radius: 4px 14px 14px 4px;
+      box-shadow: -7px 0 0 #0284c7, 0 20px 38px rgba(0, 0, 0, 0.55);
+      padding: 24px;
+      position: relative;
+    }
+    .preview-stage.mode-pasta .prop-pasta::before {
+      content: "PRONTUÁRIO / EXAMES";
+      position: absolute;
+      right: -16px;
+      top: 26px;
+      writing-mode: vertical-rl;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 12px 4px;
+      border-radius: 0 6px 6px 0;
+    }
+    .pasta-logo-slot {
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .pasta-label-strip {
+      width: 82%;
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 10px;
+      text-align: center;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #475569;
+      text-transform: uppercase;
+    }
+
+    /* 6. CANECA SIMPLES */
+    .preview-stage.mode-caneca {
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 68%, #94a3b8 68%, #64748b 100%) !important;
+    }
+    .preview-stage.mode-caneca .prop-caneca {
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 184px;
+      height: 180px;
+      transform: translateX(-12px);
+    }
+    .caneca-handle {
+      position: absolute;
+      right: -26px;
+      top: 30px;
+      width: 48px;
+      height: 106px;
+      border: 15px solid #f8fafc;
+      border-radius: 0 28px 28px 0;
+      box-shadow: 4px 8px 14px rgba(15, 23, 42, 0.22);
+    }
+    .caneca-body {
+      width: 166px;
+      height: 176px;
+      border-radius: 10px 10px 20px 20px;
+      background: linear-gradient(90deg, #cbd5e1 0%, #ffffff 24%, #f8fafc 58%, #cbd5e1 88%, #94a3b8 100%);
+      box-shadow: 0 20px 28px rgba(15, 23, 42, 0.34), inset 0 6px 10px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      position: relative;
+      z-index: 1;
+    }
+    .preview-stage.mode-caneca .logo-img {
+      mix-blend-mode: multiply;
+      opacity: 0.92;
+    }
+
+    /* 7. CADERNO SIMPLES */
+    .preview-stage.mode-caderno {
+      background: radial-gradient(circle at 50% 40%, #475569 0%, #1e293b 100%) !important;
+    }
+    .preview-stage.mode-caderno .prop-caderno {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: min(68%, 280px);
+      height: min(84%, 390px);
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 4px 16px 16px 4px;
+      box-shadow: -9px 0 0 #090b10, 0 22px 38px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 24px;
+      position: relative;
+    }
+    .caderno-elastic {
+      position: absolute;
+      right: 16px;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: #0284c7;
+      box-shadow: -2px 0 6px rgba(0, 0, 0, 0.4);
+    }
+    .caderno-logo-slot {
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 12px;
+    }
+
+    /* 8. CARTÃO DE VISITA */
+    .preview-stage.mode-cartao {
+      background: radial-gradient(circle at 30% 30%, #cbd5e1 0%, #64748b 100%) !important;
+    }
+    .preview-stage.mode-cartao .prop-cartao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .cartao-back {
+      position: absolute;
+      width: min(64%, 310px);
+      height: min(42%, 190px);
+      background: #ffffff;
+      border-radius: 10px;
+      transform: translate(14%, 18%) rotate(7deg);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.28);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .cartao-back span {
+      height: 5px;
+      width: 50%;
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .cartao-front {
+      position: relative;
+      width: min(66%, 320px);
+      height: min(44%, 200px);
+      background: linear-gradient(145deg, #111622, #07090e);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      transform: translate(-10%, -10%) rotate(-5deg);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.48);
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 9. JALECO MÉDICO */
+    .preview-stage.mode-jaleco {
+      background: radial-gradient(circle at 50% 40%, #334155 0%, #0f172a 100%) !important;
+    }
+    .preview-stage.mode-jaleco .prop-jaleco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .jaleco-svg {
+      width: min(88%, 380px);
+      height: min(88%, 380px);
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.48));
+    }
+    .jaleco-pocket-slot {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      top: 34%;
+      left: 54%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       CARROSSEL EM TELA CHEIA (DESKTOP: CONTROLES À ESQUERDA | MOBILE: EMBAIXO)
+    ===================================================================== */
+    .fullscreen-carousel {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-page);
+      z-index: 1500;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      grid-template-rows: 1fr;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .fullscreen-carousel.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Painel de Customização (Esquerda no Desktop) */
+    .fs-sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .fs-sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fs-logo-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .fs-counter-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fs-control-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fs-section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .fs-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .fs-opt-btn {
+      padding: 9px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .fs-opt-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .fs-opt-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .fs-zoom-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fs-zoom-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .fs-zoom-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .fs-sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .fs-close-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .fs-close-btn:hover {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Palco Principal em Tela Cheia (Direita no Desktop / Topo no Mobile) */
+    .fs-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fs-top-floating {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+    }
+
+    .fs-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(17, 21, 31, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .fs-icon-circle:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    /* Setas laterais do Carrossel */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(17, 21, 31, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      transition: all 0.18s ease;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-arrow.prev { left: 18px; }
+    .carousel-arrow.next { right: 18px; }
+
+    /* =====================================================================
+       ADAPTAÇÃO MOBILE DO CARROSSEL EM TELA CHEIA (CONTROLES EMBAIXO)
+    ===================================================================== */
+    @media (max-width: 820px) {
+      .fullscreen-carousel {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+      }
+
+      /* Palco fica em cima ocupando todo o espaço livre */
+      .fs-viewport {
+        order: 1;
+        min-height: 0;
+      }
+
+      /* Opções de customização vão para baixo */
+      .fs-sidebar {
+        order: 2;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        padding: 12px 14px 16px;
+        gap: 10px;
+        max-height: 46vh;
+      }
+
+      .fs-sidebar-header {
+        padding-bottom: 8px;
+      }
+
+      .fs-logo-title {
+        font-size: 0.92rem;
+      }
+
+      /* No mobile, os botões de visualização viram carrossel horizontal limpo */
+      .fs-options-grid {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .fs-options-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .fs-opt-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 8px 12px;
+        font-size: 0.76rem;
+      }
+
+      .fs-mobile-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .fs-zoom-box {
+        padding: 8px 10px;
+        gap: 4px;
+      }
+
+      .fs-sidebar-footer {
+        display: none; /* No mobile o botão X flutuante no topo já fecha facilmente */
+      }
+
+      .carousel-arrow {
+        width: 40px;
+        height: 40px;
+      }
+
+      .carousel-arrow.prev { left: 10px; }
+      .carousel-arrow.next { right: 10px; }
+
+      .logos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .logos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. POPUP AO ENTRAR RECOMENDANDO TELA CHEIA -->
+  <div class="welcome-modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-modal">
+      <div class="welcome-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </div>
+      <h2 id="welcomeTitle">Recomendamos o Modo Tela Cheia</h2>
+      <p>
+        Para avaliar melhor os detalhes de cada variação de logo e simular em prontuário, pasta médica, caneca, caderno e Stories, recomendamos abrir a apresentação em tela cheia.
+      </p>
+      <div class="welcome-actions">
+        <button type="button" class="btn-primary-full" id="enterFullscreenStartBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          Abrir Apresentação em Tela Cheia
+        </button>
+        <button type="button" class="btn-secondary-ghost" id="closeWelcomeOnlyBtn">
+          Ver grade de miniaturas primeiro
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. GRADE PRINCIPAL (MINIATURAS CLICÁVEIS PARA ABRIR EM TELA CHEIA) -->
+  <div class="container">
+    <header class="control-panel">
+      <div class="panel-top">
+        <div class="brand-title">
+          <h1>Variações de Logo (1–31)</h1>
+          <span class="badge-count" id="totalBadge">31 modelos</span>
+        </div>
+
+        <button type="button" class="open-fs-cta" id="openFsHeaderBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          Modo Tela Cheia
+        </button>
+      </div>
+
+      <div class="global-controls">
+        <div class="control-group">
+          <span class="control-label">Visualização:</span>
+          <div class="btn-group" data-global="mode">
+            <button type="button" class="ctrl-btn active" data-val="1x1">1:1</button>
+            <button type="button" class="ctrl-btn" data-val="stories">Stories</button>
+            <button type="button" class="ctrl-btn" data-val="original">Original</button>
+            <button type="button" class="ctrl-btn" data-val="prontuario">Prontuário</button>
+            <button type="button" class="ctrl-btn" data-val="pasta">Pasta Médica</button>
+            <button type="button" class="ctrl-btn" data-val="caneca">Caneca</button>
+            <button type="button" class="ctrl-btn" data-val="caderno">Caderno</button>
+            <button type="button" class="ctrl-btn" data-val="cartao">Cartão</button>
+            <button type="button" class="ctrl-btn" data-val="jaleco">Jaleco</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Fundo:</span>
+          <div class="btn-group" data-global="bg">
+            <button type="button" class="ctrl-btn active" data-val="black">Preto</button>
+            <button type="button" class="ctrl-btn" data-val="white">Branco</button>
+            <button type="button" class="ctrl-btn" data-val="checker">Grade</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Cor Logo:</span>
+          <div class="btn-group" data-global="color">
+            <button type="button" class="ctrl-btn active" data-val="original">Original</button>
+            <button type="button" class="ctrl-btn" data-val="white">Branca</button>
+            <button type="button" class="ctrl-btn" data-val="black">Preta</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="logos-grid" id="logosGrid"></main>
+  </div>
+
+  <!-- 3. CARROSSEL INTERATIVO EM TELA CHEIA -->
+  <div class="fullscreen-carousel" id="fullscreenCarousel" role="dialog" aria-modal="true" aria-label="Visualização em tela cheia">
+    <!-- Painel de Customização (Esquerda no Desktop / Embaixo no Mobile) -->
+    <aside class="fs-sidebar">
+      <div class="fs-sidebar-header">
+        <span class="fs-logo-title" id="fsFileName">#01 — 1.png</span>
+        <span class="fs-counter-pill" id="fsCounter">1 / 31</span>
+      </div>
+
+      <div class="fs-control-section">
+        <span class="fs-section-label">Aplicação / Formato</span>
+        <div class="fs-options-grid" data-fs-prop="mode">
+          <button type="button" class="fs-opt-btn active" data-val="1x1">1:1</button>
+          <button type="button" class="fs-opt-btn" data-val="stories">Stories</button>
+          <button type="button" class="fs-opt-btn" data-val="original">Original</button>
+          <button type="button" class="fs-opt-btn" data-val="prontuario">Prontuário</button>
+          <button type="button" class="fs-opt-btn" data-val="pasta">Pasta</button>
+          <button type="button" class="fs-opt-btn" data-val="caneca">Caneca</button>
+          <button type="button" class="fs-opt-btn" data-val="caderno">Caderno</button>
+          <button type="button" class="fs-opt-btn" data-val="cartao">Cartão</button>
+          <button type="button" class="fs-opt-btn" data-val="jaleco">Jaleco</button>
+        </div>
+      </div>
+
+      <div class="fs-mobile-row">
+        <div class="fs-control-section">
+          <span class="fs-section-label">Cor do Fundo</span>
+          <div class="fs-options-grid" data-fs-prop="bg">
+            <button type="button" class="fs-opt-btn active" data-val="black">Preto</button>
+            <button type="button" class="fs-opt-btn" data-val="white">Branco</button>
+            <button type="button" class="fs-opt-btn" data-val="checker">Grade</button>
+          </div>
+        </div>
+
+        <div class="fs-control-section">
+          <span class="fs-section-label">Cor da Logo</span>
+          <div class="fs-options-grid" data-fs-prop="color">
+            <button type="button" class="fs-opt-btn active" data-val="original">Original</button>
+            <button type="button" class="fs-opt-btn" data-val="white">Branca</button>
+            <button type="button" class="fs-opt-btn" data-val="black">Preta</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-zoom-box">
+        <div class="fs-zoom-top">
+          <span>Tamanho da Logo</span>
+          <strong id="fsZoomLabel">85%</strong>
+        </div>
+        <input type="range" id="fsZoomSlider" min="0.4" max="1.35" step="0.05" value="0.85" />
+      </div>
+
+      <div class="fs-sidebar-footer">
+        <button type="button" class="fs-close-btn" id="fsCloseSidebarBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          Sair da Tela Cheia (ESC)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Palco em Tela Cheia + Setas Laterais -->
+    <section class="fs-viewport" id="fsViewport">
+      <div class="fs-top-floating">
+        <button type="button" class="fs-icon-circle" id="nativeFsToggleBtn" title="Tela cheia do navegador" aria-label="Tela cheia do navegador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+        </button>
+        <button type="button" class="fs-icon-circle" id="fsCloseTopBtn" title="Fechar" aria-label="Fechar visualização">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="carousel-arrow prev" id="fsPrevBtn" title="Logo anterior (Seta Esquerda)" aria-label="Anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Palco dinâmico onde o mockup ativo é renderizado -->
+      <div id="fsStageContainer" style="width: 100%; height: 100%;"></div>
+
+      <button type="button" class="carousel-arrow next" id="fsNextBtn" title="Próxima logo (Seta Direita)" aria-label="Próxima">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURAÇÃO DA PASTA E QUANTIDADE DE LOGOS
+     */
+    const CONFIG = {
+      pasta: "assets/logos", // Ex: assets/logos/1.png até assets/logos/31.png
+      quantidade: 31,
+      extensao: "png"
+    };
+
+    // Estado global compartilhado
+    const state = {
+      indiceAtual: 0, // 0 a 30
+      mode: "1x1",
+      bg: "black",
+      color: "original",
+      zoom: 0.85
+    };
+
+    const logosGrid = document.getElementById("logosGrid");
+    const welcomeModal = document.getElementById("welcomeModal");
+    const fullscreenCarousel = document.getElementById("fullscreenCarousel");
+    const fsStageContainer = document.getElementById("fsStageContainer");
+    const fsFileName = document.getElementById("fsFileName");
+    const fsCounter = document.getElementById("fsCounter");
+    const fsZoomSlider = document.getElementById("fsZoomSlider");
+    const fsZoomLabel = document.getElementById("fsZoomLabel");
+
+    document.getElementById("totalBadge").textContent = `${CONFIG.quantidade} modelos`;
+
+    // Gera o HTML interno do palco de mockup para qualquer índice (1..31)
+    function gerarPalcoHTML(numero) {
+      const nomeArquivo = `${numero}.${CONFIG.extensao}`;
+      const caminhoCompleto = `${CONFIG.pasta}/${nomeArquivo}`;
+      const isPlano = ["1x1", "stories", "original"].includes(state.mode);
+      const displayMain = state.mode === "1x1" || state.mode === "original" ? "block" : "none";
+
+      return `
+        <div class="preview-stage mode-${state.mode} bg-${state.bg}">
+          <!-- Logo direta (1:1 e Original) -->
+          <img
+            class="logo-img main-logo color-${state.color}"
+            src="${caminhoCompleto}"
+            alt="Logo ${nomeArquivo}"
+            style="display: ${displayMain};"
+            loading="lazy"
+          />
+
+          <!-- MOCK: Stories 9:16 -->
+          <div class="mock-prop prop-stories-frame">
+            <div class="stories-top-bar"></div>
+            <div class="stories-logo-slot">
+              <img class="logo-img color-${state.color}" src="${caminhoCompleto}" alt="" loading="lazy" />
+            </div>
+            <div class="stories-reply-box">Enviar mensagem...</div>
+          </div>
+
+          <!-- MOCK: Prontuário Médico -->
+          <div class="mock-prop prop-prontuario">
+            <div class="pront-header">
+              <div class="pront-logo-slot">
+                <img class="logo-img color-${state.color}" src="${caminhoCompleto}" alt="" loading="lazy" />
+              </div>
+              <div class="pront-doc-info">
+                <span class="pront-doc-title">Prontuário Clínico</span>
+                <span class="pront-doc-sub">CRM • Atendimento Especializado</span>
+              </div>
+            </div>
+            <div class="pront-patient-box">
+              <div class="pront-line" style="width: 75%;"></div>
+              <div class="pront-line" style="width: 48%;"></div>
+            </div>
+            <div class="pront-body">
+              <div class="pront-rx">Anamnese & Prescrição</div>
+              <div class="pront-line" style="width: 92%;"></div>
+              <div class="pront-line" style="width: 86%;"></div>
+              <div class="pront-line" style="width: 64%;"></div>
+              <div class="pront-line" style="width: 88%;"></div>
+            </div>
+            <div class="pront-footer">
+              <span>Documento Médico</span>
+              <span>Assinatura / Carimbo</span>
+            </div>
+          </div>
+
+          <!-- MOCK: Pasta Médica -->
+          <div class="mock-prop prop-pasta">
+            <div class="pasta-logo-slot">
+              <img class="logo-img color-${state.color}" src="${caminhoCompleto}" alt="" loading="lazy" />
+            </div>
+            <div class="pasta-label-strip">Prontuário & Exames</div>
+          </div>
+
+          <!-- MOCK: Caneca Simples -->
+          <div class="mock-prop prop-caneca">
+            <div class="caneca-body">
+              <img class="logo-img color-${state.color}" src="${caminhoCompleto}" alt="" loading="lazy" />
+            </div>
+            <div class="caneca-handle"></div>
+          </div>
+
+          <!-- MOCK: Caderno Simples -->
+          <div class="mock-prop prop-caderno">
+            <div class="caderno-elastic"></div>
+            <div class="caderno-logo-slot">
+              <img class="logo-img color-${state.color}" src="${caminhoCompleto}" alt="" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- MOCK: Cartão de Visita -->
+          <div class="mock-prop prop-cartao">
+            <div class="cartao-back">
+              <span></span>
+              <span style="width: 35%;"></span>
+            </div>
+            <div class="cartao-front">
+              <img class="logo-img color-${state.color}" src="${caminhoCompleto}" alt="" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- MOCK: Jaleco Médico -->
+          <div class="mock-prop prop-jaleco">
+            <svg class="jaleco-svg" viewBox="0 0 300 280" fill="none">
+              <path d="M95 25 L150 95 L205 25 L275 62 L248 112 L215 95 L215 262 L85 262 L85 95 L52 112 L25 62 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M95 25 L128 85 L150 95 M205 25 L172 85 L150 95" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="150" y1="95" x2="150" y2="262" stroke="#cbd5e1" stroke-width="1.5"/>
+            </svg>
+            <div class="jaleco-pocket-slot">
+              <img class="logo-img color-${state.color}" src="${caminhoCompleto}" alt="" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Renderiza a grade de miniaturas
+    function renderizarGrade() {
+      const cards = [];
+      for (let i = 1; i <= CONFIG.quantidade; i++) {
+        const numPad = String(i).padStart(2, "0");
+        cards.push(`
+          <article class="logo-card" data-index="${i - 1}">
+            <div class="card-header">
+              <span class="file-name">#${numPad} — ${i}.${CONFIG.extensao}</span>
+              <span class="card-expand-hint">
+                Tela cheia
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                </svg>
+              </span>
+            </div>
+            ${gerarPalcoHTML(i)}
+          </article>
+        `);
+      }
+      logosGrid.innerHTML = cards.join("");
+    }
+
+    // Atualiza o palco do Carrossel em Tela Cheia
+    function renderizarTelaCheia() {
+      const numReal = state.indiceAtual + 1;
+      const numPad = String(numReal).padStart(2, "0");
+
+      fsFileName.textContent = `#${numPad} — ${numReal}.${CONFIG.extensao}`;
+      fsCounter.textContent = `${numReal} / ${CONFIG.quantidade}`;
+      fsStageContainer.innerHTML = gerarPalcoHTML(numReal);
+
+      // Sincroniza botões ativos da sidebar/bottombar e da grade
+      sincronizarBotoes();
+    }
+
+    function sincronizarBotoes() {
+      // Botões da tela cheia
+      document.querySelectorAll("[data-fs-prop]").forEach((group) => {
+        const prop = group.dataset.fsProp;
+        group.querySelectorAll(".fs-opt-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.val === state[prop]);
+        });
+      });
+
+      // Botões da grade principal
+      document.querySelectorAll("[data-global]").forEach((group) => {
+        const prop = group.dataset.global;
+        group.querySelectorAll(".ctrl-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.val === state[prop]);
+        });
+      });
+    }
+
+    function abrirCarrosselTelaCheia(indice = 0, tentarFullscreenNativo = false) {
+      state.indiceAtual = indice;
+      renderizarTelaCheia();
+      fullscreenCarousel.classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      if (tentarFullscreenNativo && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function fecharCarrosselTelaCheia() {
+      fullscreenCarousel.classList.remove("open");
+      document.body.style.overflow = "";
+      renderizarGrade(); // Reflete as customizações feitas na grade
+    }
+
+    function navegarCarrossel(direcao) {
+      state.indiceAtual = (state.indiceAtual + direcao + CONFIG.quantidade) % CONFIG.quantidade;
+      renderizarTelaCheia();
+    }
+
+    // Eventos do Popup de Boas-Vindas
+    document.getElementById("enterFullscreenStartBtn").addEventListener("click", () => {
+      welcomeModal.classList.add("hidden");
+      abrirCarrosselTelaCheia(0, true);
+    });
+
+    document.getElementById("closeWelcomeOnlyBtn").addEventListener("click", () => {
+      welcomeModal.classList.add("hidden");
+    });
+
+    // Abrir tela cheia pelo topo ou clicando em qualquer card da grade
+    document.getElementById("openFsHeaderBtn").addEventListener("click", () => {
+      abrirCarrosselTelaCheia(state.indiceAtual, true);
+    });
+
+    logosGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".logo-card");
+      if (!card) return;
+      abrirCarrosselTelaCheia(Number(card.dataset.index), false);
+    });
+
+    // Botões de fechar e navegar no carrossel
+    document.getElementById("fsCloseSidebarBtn").addEventListener("click", fecharCarrosselTelaCheia);
+    document.getElementById("fsCloseTopBtn").addEventListener("click", fecharCarrosselTelaCheia);
+    document.getElementById("fsPrevBtn").addEventListener("click", () => navegarCarrossel(-1));
+    document.getElementById("fsNextBtn").addEventListener("click", () => navegarCarrossel(1));
+
+    // Alternar Fullscreen nativo do navegador
+    document.getElementById("nativeFsToggleBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    // Customizações dentro da Tela Cheia
+    document.querySelectorAll("[data-fs-prop]").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fs-opt-btn");
+        if (!btn) return;
+        state[group.dataset.fsProp] = btn.dataset.val;
+        renderizarTelaCheia();
+      });
+    });
+
+    // Customizações na Grade Principal
+    document.querySelectorAll("[data-global]").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".ctrl-btn");
+        if (!btn) return;
+        state[group.dataset.global] = btn.dataset.val;
+        sincronizarBotoes();
+        renderizarGrade();
+      });
+    });
+
+    // Zoom da logo
+    fsZoomSlider.addEventListener("input", (e) => {
+      state.zoom = e.target.value;
+      document.documentElement.style.setProperty("--logo-zoom", state.zoom);
+      fsZoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+    });
+
+    // Navegação por teclado (Setas e ESC)
+    document.addEventListener("keydown", (e) => {
+      if (!fullscreenCarousel.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") navegarCarrossel(-1);
+      if (e.key === "ArrowRight") navegarCarrossel(1);
+      if (e.key === "Escape") fecharCarrosselTelaCheia();
+    });
+
+    // Suporte a deslizar o dedo (Swipe) no palco mobile
+    let touchStartX = 0;
+    const fsViewport = document.getElementById("fsViewport");
+
+    fsViewport.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    fsViewport.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        navegarCarrossel(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // Inicialização
+    renderizarGrade();
+  </script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capsys — Catálogo de Modelos de Site</title>
+  <style>
+    :root {
+      --bg-primary: #090b10;
+      --bg-surface: #11151f;
+      --bg-surface-hover: #171c29;
+      --bg-overlay: rgba(9, 11, 16, 0.94);
+      --grid-line: rgba(255, 255, 255, 0.02);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --brand-gradient: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      --accent: #38bdf8;
+      --accent-contrast: #06101a;
+      --accent-glow: rgba(56, 189, 248, 0.16);
+      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px var(--accent-glow);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f8fafc;
+      --bg-overlay: rgba(244, 247, 251, 0.96);
+      --grid-line: rgba(15, 23, 42, 0.035);
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-gradient: linear-gradient(135deg, #0f172a 30%, #475569 100%);
+      --accent: #0284c7;
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(2, 132, 199, 0.14);
+      --card-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.08), 0 0 18px -4px var(--accent-glow);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      flex: 1;
+    }
+
+    /* Barra Superior com Ações (Busca & Tema) */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--accent);
+      background: var(--bg-surface-hover);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Header & Espaço para Logo */
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+.logo-slot {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #090b10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2px; /* Quanto menor, maior a logo fica lá dentro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+
+    .brand-name {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 520px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* Espaço para o Nome do Cliente */
+    .client-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .client-badge strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .client-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Indicador de Filtro Ativo (quando houver busca) */
+    .active-search-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .active-search-bar.visible {
+      display: flex;
+    }
+
+    .clear-search-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .clear-search-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Lista Vertical de Blocos */
+    .templates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .template-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: inherit;
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .template-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: var(--card-shadow);
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .card-index {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(128, 128, 128, 0.06);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: rgba(128, 128, 128, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .template-card:hover .card-action {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 600;
+    }
+
+    .card-action svg {
+      width: 15px;
+      height: 15px;
+      transition: transform var(--transition);
+    }
+
+    .template-card:hover .card-action svg {
+      transform: translate(2px, -2px);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Overlay de Pesquisa em Tela Cheia */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .search-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .search-overlay-inner {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-height: 100%;
+    }
+
+    .search-overlay-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-overlay-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .fullscreen-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .fullscreen-input-wrap svg {
+      position: absolute;
+      left: 20px;
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .fullscreen-search-input {
+      width: 100%;
+      padding: 18px 20px 18px 56px;
+      font-size: 1.15rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      color: var(--text-primary);
+      outline: none;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .fullscreen-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .overlay-results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding-bottom: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 16px 48px;
+      }
+
+      .template-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+        gap: 16px;
+      }
+
+      .card-action {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .fullscreen-search-input {
+        font-size: 1rem;
+        padding: 15px 16px 15px 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Ícones no topo: Pesquisa em Tela Cheia e Alternador de Tema -->
+    <div class="top-bar">
+      <button type="button" class="icon-btn" id="openSearchBtn" title="Pesquisar modelos" aria-label="Pesquisar modelos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+        <!-- Ícone atualizado dinamicamente pelo JS -->
+      </button>
+    </div>
+
+    <header>
+      <div class="brand-bar">
+        <div class="logo-slot" title="Logo Capsys">
+          <img src="assets/logo-capsys.webp" alt="Logo Capsys" />
+        </div>
+        <h1 class="brand-name">Capsys</h1>
+      </div>
+
+      <p class="subtitle">
+        Selecione abaixo um dos modelos demonstrativos para visualizar o layout, recursos e navegação em uma nova aba.
+      </p>
+
+      <!-- ESPAÇO PARA O NOME DO CLIENTE: Edite a constante NOME_CLIENTE no JavaScript ou direto aqui -->
+      <div class="client-badge" id="clientContainer">
+        <span class="client-dot"></span>
+        <span>Preparado para: <strong id="clientNameDisplay">Nome do Cliente</strong></span>
+      </div>
+    </header>
+
+    <div class="active-search-bar" id="activeSearchBar">
+      <span>Filtrando por: <strong id="activeSearchTerm"></strong></span>
+      <button type="button" class="clear-search-btn" id="clearSearchBtn">Limpar filtro</button>
+    </div>
+
+    <section class="templates-list" id="templatesList" aria-label="Lista de modelos disponíveis">
+      <!-- Os blocos são renderizados dinamicamente via JavaScript -->
+    </section>
+  </main>
+
+  <!-- Pesquisa em Tela Cheia -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Pesquisar modelos">
+    <div class="search-overlay-inner">
+      <div class="search-overlay-top">
+        <span class="search-overlay-label">Pesquisar Modelos</span>
+        <button type="button" class="icon-btn" id="closeSearchBtn" title="Fechar pesquisa (ESC)" aria-label="Fechar pesquisa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="fullscreen-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="fullscreen-search-input"
+          placeholder="Digite o nome ou palavra-chave do modelo..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="overlay-results" id="overlayResults"></div>
+    </div>
+  </div>
+
+  <footer>
+    Capsys &copy; <span id="currentYear"></span> — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    /**
+     * 1. NOME DO CLIENTE
+     * Altere aqui ou passe via URL (?cliente=Nome+da+Empresa)
+     */
+    const NOME_CLIENTE = "Nome do Cliente";
+
+    /**
+     * 2. CONFIGURAÇÃO DOS MODELOS DE SITE
+     */
+    const MODELOS_CAPSYS = [
+      {
+        titulo: "Institucional Corporativo",
+        descricao: "Layout moderno com apresentação de serviços, números da empresa, equipe e formulário de contato integrado.",
+        url: "https://exemplo.com/modelo-corporativo"
+      },
+      {
+        titulo: "Landing Page de Alta Conversão",
+        descricao: "Página única focada em captação de leads, prova social, comparativo de planos e chamada direta para WhatsApp.",
+        url: "https://exemplo.com/modelo-landing"
+      },
+      {
+        titulo: "Clínica & Saúde Especializada",
+        descricao: "Design limpo e acolhedor com especialidades médicas, corpo clínico, convênios atendidos e agendamento rápido.",
+        url: "https://exemplo.com/modelo-clinica"
+      },
+      {
+        titulo: "Escritório de Advocacia & Consultoria",
+        descricao: "Visual sóbrio e de autoridade com áreas de atuação, artigos jurídicos e canal direto de atendimento.",
+        url: "https://exemplo.com/modelo-advocacia"
+      },
+      {
+        titulo: "Catálogo Digital & Vitrine de Produtos",
+        descricao: "Exibição organizada de produtos com filtro rápido e botão de pedido direto sem checkout complexo.",
+        url: "https://exemplo.com/modelo-catalogo"
+      },
+      {
+        titulo: "Restaurante, Delivery & Cardápio",
+        descricao: "Cardápio interativo otimizado para celular com fotos em destaque, horários de funcionamento e localização.",
+        url: "https://exemplo.com/modelo-gastronomia"
+      }
+    ];
+
+    // Elementos DOM
+    const templatesListEl = document.getElementById("templatesList");
+    const overlayResultsEl = document.getElementById("overlayResults");
+    const searchOverlayEl = document.getElementById("searchOverlay");
+    const searchInputEl = document.getElementById("searchInput");
+    const openSearchBtn = document.getElementById("openSearchBtn");
+    const closeSearchBtn = document.getElementById("closeSearchBtn");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const activeSearchBar = document.getElementById("activeSearchBar");
+    const activeSearchTerm = document.getElementById("activeSearchTerm");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const clientNameDisplay = document.getElementById("clientNameDisplay");
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // Suporte opcional a parâmetro na URL (?cliente=Empresa+X) ou constante padrão
+    const urlParams = new URLSearchParams(window.location.search);
+    const clienteParam = urlParams.get("cliente");
+    clientNameDisplay.textContent = clienteParam ? clienteParam : NOME_CLIENTE;
+
+    // Gerenciamento de Tema Claro / Escuro
+    const ICON_SUN = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>`;
+
+    const ICON_MOON = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>`;
+
+    function aplicarTema(tema) {
+      if (tema === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        themeToggleBtn.innerHTML = ICON_MOON;
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggleBtn.innerHTML = ICON_SUN;
+      }
+      localStorage.setItem("capsys-theme", tema);
+    }
+
+    const temaSalvo = localStorage.getItem("capsys-theme") || "dark";
+    aplicarTema(temaSalvo);
+
+    themeToggleBtn.addEventListener("click", () => {
+      const atual = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      aplicarTema(atual === "dark" ? "light" : "dark");
+    });
+
+    // Renderização dos Cards
+    let termoBusca = "";
+
+    function criarCardHTML(modelo, index) {
+      const numero = String(index + 1).padStart(2, "0");
+      return `
+        <a class="template-card" href="${modelo.url}" target="_blank" rel="noopener noreferrer">
+          <div class="card-left">
+            <div class="card-index">${numero}</div>
+            <div class="card-info">
+              <h2 class="card-title">${modelo.titulo}</h2>
+              <p class="card-desc">${modelo.descricao}</p>
+            </div>
+          </div>
+          <span class="card-action">
+            Visualizar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+      `;
+    }
+
+    function renderizarModelos() {
+      const termo = termoBusca.toLowerCase().trim();
+      const filtrados = MODELOS_CAPSYS.filter((modelo) => {
+        const textoCompleto = `${modelo.titulo} ${modelo.descricao}`.toLowerCase();
+        return textoCompleto.includes(termo);
+      });
+
+      // Atualiza barra indicadora na tela principal se houver filtro ativo
+      if (termo.length > 0) {
+        activeSearchBar.classList.add("visible");
+        activeSearchTerm.textContent = `"${termoBusca.trim()}"`;
+      } else {
+        activeSearchBar.classList.remove("visible");
+      }
+
+      const htmlConteudo = filtrados.length === 0
+        ? `<div class="empty-state">Nenhum modelo encontrado para "${termoBusca}".</div>`
+        : filtrados.map((m, i) => criarCardHTML(m, i)).join("");
+
+      templatesListEl.innerHTML = htmlConteudo;
+      overlayResultsEl.innerHTML = htmlConteudo;
+    }
+
+    // Controle da Pesquisa em Tela Cheia
+    function abrirPesquisa() {
+      searchOverlayEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => searchInputEl.focus(), 60);
+    }
+
+    function fecharPesquisa() {
+      searchOverlayEl.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openSearchBtn.addEventListener("click", abrirPesquisa);
+    closeSearchBtn.addEventListener("click", fecharPesquisa);
+
+    searchOverlayEl.addEventListener("click", (e) => {
+      if (e.target === searchOverlayEl) {
+        fecharPesquisa();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && searchOverlayEl.classList.contains("open")) {
+        fecharPesquisa();
+      }
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+      termoBusca = e.target.value;
+      renderizarModelos();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      termoBusca = "";
+      searchInputEl.value = "";
+      renderizarModelos();
+    });
+
+    // Inicialização
+    renderizarModelos();
+  </script>
+</body>
+</html>

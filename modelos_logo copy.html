@@ -9,6 +9,7 @@
       --bg-page: #070a0f;
       --bg-surface: #101520;
       --bg-surface-2: #171e2d;
+      --bg-surface-3: #1e273a;
       --border: rgba(255, 255, 255, 0.08);
       --border-hover: rgba(56, 189, 248, 0.5);
       --text-primary: #f8fafc;
@@ -53,7 +54,7 @@
        PAINEL SUPERIOR / CONTROLES GLOBAIS
     ===================================================================== */
     .control-panel {
-      background: rgba(16, 21, 32, 0.9);
+      background: rgba(16, 21, 32, 0.88);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 18px 20px;
@@ -132,10 +133,12 @@
       outline: none;
       color: var(--text-primary);
       font-size: 0.8rem;
-      width: 120px;
+      width: 115px;
     }
 
-    .search-box input::placeholder { color: var(--text-muted); }
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
 
     .scale-control {
       display: flex;
@@ -297,10 +300,13 @@
       border-color: var(--accent);
     }
 
-    .btn-expand svg { width: 14px; height: 14px; }
+    .btn-expand svg {
+      width: 14px;
+      height: 14px;
+    }
 
     /* =====================================================================
-       PALCO BASE E TEMAS DINÂMICOS (CONFORME A COR DA LOGO)
+       PALCO BASE E MODOS DE EXIBIÇÃO
     ===================================================================== */
     .preview-stage {
       width: 100%;
@@ -309,20 +315,16 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: background 0.25s ease, aspect-ratio 0.2s ease;
+      transition: background-color 0.2s ease, aspect-ratio 0.2s ease;
       overflow: hidden;
       cursor: zoom-in;
     }
 
-    /* Fundos para modos planos (1:1, Stories, Original) */
     .preview-stage.bg-black {
       background-color: #050608;
-      background-image: radial-gradient(circle at 50% 45%, #111622 0%, #050608 100%);
+      background-image: radial-gradient(circle at 50% 50%, #10141e 0%, #050608 100%);
     }
-    .preview-stage.bg-white {
-      background-color: #f8fafc;
-      background-image: radial-gradient(circle at 50% 45%, #ffffff 0%, #e2e8f0 100%);
-    }
+    .preview-stage.bg-white { background-color: #ffffff; }
     .preview-stage.bg-checker {
       background-color: #1e2433;
       background-image:
@@ -340,7 +342,7 @@
       object-fit: contain;
       display: block;
       transform: scale(var(--logo-zoom, 0.85));
-      transition: transform 0.15s ease, filter 0.22s ease;
+      transition: transform 0.15s ease, filter 0.2s ease;
       position: relative;
       z-index: 2;
     }
@@ -349,7 +351,10 @@
     .logo-img.color-white { filter: brightness(0) invert(1); }
     .logo-img.color-black { filter: brightness(0); }
 
-    .mock-prop { display: none; pointer-events: none; }
+    .mock-prop {
+      display: none;
+      pointer-events: none;
+    }
 
     /* 1. 1:1 */
     .preview-stage.mode-1x1 { aspect-ratio: 1 / 1; }
@@ -380,7 +385,7 @@
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(128, 128, 128, 0.45);
-      background: rgba(0, 0, 0, 0.15);
+      background: rgba(0, 0, 0, 0.12);
       font-size: 0.7rem;
       color: rgba(148, 163, 184, 0.9);
       text-align: left;
@@ -400,13 +405,11 @@
     }
 
     /* =====================================================================
-       4. MOCK: PRONTUÁRIO MÉDICO (Tema Claro ou Escuro conforme logo)
+       4. MOCK: PRONTUÁRIO MÉDICO / RECEITUÁRIO
     ===================================================================== */
     .preview-stage.mode-prontuario {
       aspect-ratio: 1 / 1;
-      background:
-        radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.14), transparent 50%),
-        radial-gradient(circle at 50% 45%, #1e293b 0%, #090d16 100%) !important;
+      background: radial-gradient(circle at 50% 30%, #334155 0%, #0f172a 100%) !important;
       padding: 18px;
     }
     .preview-stage.mode-prontuario .prop-prontuario {
@@ -414,50 +417,27 @@
       flex-direction: column;
       width: 80%;
       height: 94%;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       border-radius: 6px;
-      padding: 15px 16px;
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.55),
+        -4px 4px 0 rgba(226, 232, 240, 0.55);
+      padding: 14px 16px;
+      color: #334155;
       position: relative;
       border-top: 5px solid #0284c7;
-      box-shadow:
-        -5px 5px 0 rgba(15, 23, 42, 0.45),
-        0 24px 44px -8px rgba(0, 0, 0, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: all 0.25s ease;
     }
-    /* Claro (logo preta / original) */
-    .preview-stage.mode-prontuario .prop-prontuario {
-      background: linear-gradient(175deg, #ffffff 0%, #f1f5f9 100%);
-      color: #334155;
-    }
-    /* Escuro (logo branca) */
-    .preview-stage.theme-white.mode-prontuario .prop-prontuario {
-      background: linear-gradient(175deg, #0f172a 0%, #090d16 100%);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top: 5px solid #38bdf8;
-    }
-    .preview-stage.theme-white.mode-prontuario .pront-header { border-bottom-color: rgba(255,255,255,0.12); }
-    .preview-stage.theme-white.mode-prontuario .pront-doc-title { color: #38bdf8; }
-    .preview-stage.theme-white.mode-prontuario .pront-doc-sub { color: #94a3b8; }
-    .preview-stage.theme-white.mode-prontuario .pront-patient-box {
-      background: rgba(255,255,255,0.04);
-      border-color: rgba(255,255,255,0.09);
-    }
-    .preview-stage.theme-white.mode-prontuario .pront-line { background: rgba(148,163,184,0.32); }
-    .preview-stage.theme-white.mode-prontuario .pront-rx { color: #f8fafc; }
-    .preview-stage.theme-white.mode-prontuario .pront-footer { border-top-color: rgba(255,255,255,0.15); }
-
     .pront-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1.5px solid #e2e8f0;
       padding-bottom: 8px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       gap: 8px;
     }
     .pront-logo-slot {
-      width: 58px;
+      width: 56px;
       height: 46px;
       display: flex;
       align-items: center;
@@ -465,28 +445,58 @@
       flex-shrink: 0;
       overflow: hidden;
     }
-    .pront-doc-info { text-align: right; display: flex; flex-direction: column; gap: 2px; }
-    .pront-doc-title { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; color: #0284c7; text-transform: uppercase; }
-    .pront-doc-sub { font-size: 0.48rem; color: #64748b; }
+    .pront-doc-info {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pront-doc-title {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0284c7;
+      text-transform: uppercase;
+    }
+    .pront-doc-sub {
+      font-size: 0.5rem;
+      color: #64748b;
+    }
     .pront-patient-box {
       background: #f1f5f9;
       border: 1px solid #e2e8f0;
       border-radius: 4px;
       padding: 7px 9px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
-    .pront-line { height: 4px; background: #cbd5e1; border-radius: 3px; }
-    .pront-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .pront-rx { font-size: 0.62rem; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+    .pront-line {
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .pront-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pront-rx {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+      letter-spacing: 0.02em;
+    }
     .pront-footer {
       border-top: 1px dashed #cbd5e1;
       padding-top: 6px;
       margin-top: auto;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 0.48rem;
       color: #94a3b8;
     }
@@ -496,7 +506,7 @@
     ===================================================================== */
     .preview-stage.mode-pasta {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 40% 30%, #334155 0%, #090d16 100%) !important;
+      background: radial-gradient(circle at 45% 35%, #334155 0%, #0f172a 100%) !important;
       padding: 18px;
     }
     .preview-stage.mode-pasta .prop-pasta {
@@ -506,27 +516,14 @@
       justify-content: center;
       width: 72%;
       height: 88%;
+      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
       border-radius: 4px 12px 12px 4px;
+      box-shadow:
+        -8px 0 0 #0284c7,
+        -10px 4px 18px rgba(0, 0, 0, 0.4),
+        0 20px 36px rgba(0, 0, 0, 0.55);
       padding: 20px;
       position: relative;
-      transition: all 0.25s ease;
-    }
-    .preview-stage.mode-pasta .prop-pasta {
-      background: linear-gradient(145deg, #ffffff 0%, #dce4ee 100%);
-      box-shadow:
-        -9px 0 0 #0284c7,
-        -12px 6px 20px rgba(0, 0, 0, 0.45),
-        0 24px 40px rgba(0, 0, 0, 0.6);
-    }
-    .preview-stage.theme-white.mode-pasta .prop-pasta {
-      background:
-        repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px),
-        linear-gradient(145deg, #1e293b 0%, #0b1120 100%);
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow:
-        -9px 0 0 #38bdf8,
-        -12px 6px 22px rgba(0, 0, 0, 0.6),
-        0 24px 42px rgba(0, 0, 0, 0.72);
     }
     .preview-stage.mode-pasta .prop-pasta::before {
       content: "EXAMES & LAUDOS";
@@ -536,12 +533,12 @@
       writing-mode: vertical-rl;
       background: #0284c7;
       color: #ffffff;
-      font-size: 0.47rem;
+      font-size: 0.48rem;
       font-weight: 700;
       letter-spacing: 0.1em;
-      padding: 11px 4px;
+      padding: 10px 4px;
       border-radius: 0 6px 6px 0;
-      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.4);
+      box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.3);
     }
     .pasta-logo-slot {
       width: 68%;
@@ -563,40 +560,21 @@
       color: #475569;
       text-transform: uppercase;
     }
-    .preview-stage.theme-white.mode-pasta .pasta-label-strip {
-      border-top-color: rgba(255,255,255,0.16);
-      color: #94a3b8;
-    }
 
     /* =====================================================================
-       6. MOCK: CANECA DE CERÂMICA (Preta Fosca p/ logo branca, Branca p/ preta)
+       6. MOCK: CANECA DE CERÂMICA
     ===================================================================== */
     .preview-stage.mode-caneca {
       aspect-ratio: 1 / 1;
-      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 68%, #94a3b8 68%, #475569 100%) !important;
-    }
-    .preview-stage.theme-white.mode-caneca {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 68%, #090d16 68%, #030508 100%) !important;
+      background: linear-gradient(180deg, #dbe4ee 0%, #cbd5e1 68%, #94a3b8 68%, #64748b 100%) !important;
     }
     .preview-stage.mode-caneca .prop-caneca {
       display: flex;
       align-items: center;
       position: relative;
       width: 158px;
-      height: 156px;
+      height: 154px;
       transform: translateX(-12px);
-    }
-    /* Sombra de contato realista na mesa */
-    .preview-stage.mode-caneca .prop-caneca::after {
-      content: "";
-      position: absolute;
-      bottom: -8px;
-      left: -6px;
-      width: 162px;
-      height: 20px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0,0,0,0.48) 0%, transparent 72%);
-      z-index: 0;
     }
     .caneca-handle {
       position: absolute;
@@ -607,32 +585,25 @@
       border: 13px solid #f1f5f9;
       border-radius: 0 26px 26px 0;
       box-shadow:
-        6px 10px 18px rgba(15, 23, 42, 0.28),
-        inset -2px 2px 5px rgba(148, 163, 184, 0.4);
-      transition: border-color 0.25s ease;
-    }
-    .preview-stage.theme-white.mode-caneca .caneca-handle {
-      border-color: #1e293b;
-      box-shadow:
-        6px 10px 20px rgba(0, 0, 0, 0.65),
-        inset -2px 2px 5px rgba(255, 255, 255, 0.12);
+        6px 10px 18px rgba(15, 23, 42, 0.25),
+        inset -2px 2px 4px rgba(148, 163, 184, 0.35);
     }
     .caneca-body {
-      width: 142px;
-      height: 152px;
-      border-radius: 7px 7px 22px 22px;
+      width: 140px;
+      height: 150px;
+      border-radius: 8px 8px 20px 20px;
       background: linear-gradient(
         90deg,
         #94a3b8 0%,
-        #e2e8f0 15%,
-        #ffffff 28%,
-        #f8fafc 58%,
-        #cbd5e1 85%,
+        #e2e8f0 16%,
+        #ffffff 32%,
+        #f8fafc 60%,
+        #cbd5e1 86%,
         #64748b 100%
       );
       box-shadow:
-        0 20px 28px -8px rgba(15, 23, 42, 0.42),
-        inset 0 8px 14px rgba(255, 255, 255, 0.95);
+        0 22px 28px -6px rgba(15, 23, 42, 0.42),
+        inset 0 8px 12px rgba(255, 255, 255, 0.95);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -640,40 +611,18 @@
       position: relative;
       z-index: 1;
       overflow: hidden;
-      transition: background 0.25s ease;
     }
-    /* Brilho especular vertical realista */
-    .caneca-body::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent 18%, rgba(255,255,255,0.22) 26%, transparent 36%);
-      pointer-events: none;
-      z-index: 3;
+    .preview-stage.mode-caneca .logo-img {
+      mix-blend-mode: multiply;
+      opacity: 0.92;
     }
-    .preview-stage.theme-white.mode-caneca .caneca-body {
-      background: linear-gradient(
-        90deg,
-        #05070c 0%,
-        #1e293b 20%,
-        #334155 30%,
-        #111827 58%,
-        #090d16 86%,
-        #020305 100%
-      );
-      box-shadow:
-        0 22px 32px -6px rgba(0, 0, 0, 0.8),
-        inset 0 5px 12px rgba(255, 255, 255, 0.14);
-    }
-    .preview-stage.mode-caneca .logo-img { mix-blend-mode: multiply; opacity: 0.94; }
-    .preview-stage.theme-white.mode-caneca .logo-img { mix-blend-mode: normal; opacity: 0.95; }
 
     /* =====================================================================
        7. MOCK: CADERNO / AGENDA EXECUTIVA
     ===================================================================== */
     .preview-stage.mode-caderno {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #475569 0%, #090d16 100%) !important;
+      background: radial-gradient(circle at 50% 35%, #475569 0%, #0f172a 100%) !important;
     }
     .preview-stage.mode-caderno .prop-caderno {
       display: flex;
@@ -682,29 +631,17 @@
       justify-content: center;
       width: 64%;
       height: 84%;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #1e293b 0%, #090d16 100%);
       border-radius: 4px 14px 14px 4px;
+      box-shadow:
+        -9px 0 0 #05070c,
+        0 24px 40px rgba(0, 0, 0, 0.65),
+        inset 3px 0 12px rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 20px;
       position: relative;
-      transition: all 0.25s ease;
-      background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #1e293b 0%, #090d16 100%);
-      box-shadow:
-        -10px 0 0 #04060a,
-        -12px 6px 20px rgba(0,0,0,0.55),
-        0 26px 42px rgba(0, 0, 0, 0.7),
-        inset 3px 0 12px rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .preview-stage.theme-black.mode-caderno .prop-caderno {
-      background:
-        repeating-linear-gradient(45deg, rgba(0,0,0,0.015) 0, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #ffffff 0%, #dce4ee 100%);
-      box-shadow:
-        -10px 0 0 #94a3b8,
-        0 24px 40px rgba(0, 0, 0, 0.5),
-        inset 3px 0 12px rgba(255, 255, 255, 0.9);
-      border-color: rgba(15, 23, 42, 0.12);
     }
     .caderno-elastic {
       position: absolute;
@@ -732,9 +669,6 @@
       aspect-ratio: 1 / 1;
       background: radial-gradient(circle at 30% 25%, #e2e8f0 0%, #64748b 100%) !important;
     }
-    .preview-stage.theme-white.mode-cartao {
-      background: radial-gradient(circle at 30% 25%, #334155 0%, #090d16 100%) !important;
-    }
     .preview-stage.mode-cartao .prop-cartao {
       display: flex;
       align-items: center;
@@ -750,46 +684,42 @@
       background: linear-gradient(145deg, #ffffff, #f1f5f9);
       border-radius: 9px;
       transform: translate(15%, 20%) rotate(8deg);
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.3);
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       gap: 5px;
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(15, 23, 42, 0.06);
     }
-    .cartao-back span { height: 4px; width: 55%; background: #cbd5e1; border-radius: 3px; }
+    .cartao-back span {
+      height: 4px;
+      width: 55%;
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
     .cartao-front {
       position: relative;
       width: 66%;
       height: 42%;
+      background: linear-gradient(145deg, #161d2e, #06090f);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 9px;
       transform: translate(-10%, -10%) rotate(-5deg);
-      box-shadow: 0 24px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 22px 36px rgba(0, 0, 0, 0.55);
       padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: linear-gradient(145deg, #161d2e, #06090f);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: all 0.25s ease;
     }
-    .preview-stage.theme-black.mode-cartao .cartao-front {
-      background: linear-gradient(145deg, #ffffff, #e2e8f0);
-      border-color: rgba(15, 23, 42, 0.14);
-    }
-    .preview-stage.theme-black.mode-cartao .cartao-back {
-      background: linear-gradient(145deg, #1e293b, #090d16);
-    }
-    .preview-stage.theme-black.mode-cartao .cartao-back span { background: rgba(148,163,184,0.4); }
 
     /* =====================================================================
-       9. MOCK: JALECO MÉDICO / SCRUB (Logo contida no bolso + tema dinâmico)
+       9. MOCK: JALECO MÉDICO (CORRIGIDO — LOGO CONTIDA NO BOLSO)
     ===================================================================== */
     .preview-stage.mode-jaleco {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #334155 0%, #090d16 100%) !important;
+      background: radial-gradient(circle at 50% 35%, #334155 0%, #0f172a 100%) !important;
       padding: 14px;
     }
     .preview-stage.mode-jaleco .prop-jaleco {
@@ -812,19 +742,9 @@
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.58));
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.52));
     }
-    /* Cores do jaleco mudam conforme a cor da logo (scrub azul-marinho/grafite p/ logo branca) */
-    .jaleco-body-fill { fill: #f1f5f9; stroke: #cbd5e1; transition: fill 0.25s ease, stroke 0.25s ease; }
-    .jaleco-lapel-fill { fill: #e2e8f0; stroke: #94a3b8; transition: fill 0.25s ease, stroke 0.25s ease; }
-    .jaleco-pocket-fill { fill: #f8fafc; stroke: #cbd5e1; transition: fill 0.25s ease, stroke 0.25s ease; }
-    .jaleco-seam { stroke: #cbd5e1; transition: stroke 0.25s ease; }
-
-    .preview-stage.theme-white .jaleco-body-fill { fill: #162235; stroke: #293c57; }
-    .preview-stage.theme-white .jaleco-lapel-fill { fill: #0f1a2b; stroke: #334b6b; }
-    .preview-stage.theme-white .jaleco-pocket-fill { fill: #1a2940; stroke: #334b6b; }
-    .preview-stage.theme-white .jaleco-seam { stroke: #334b6b; }
-
+    /* Slot travado exatamente dentro da área do bolso superior esquerdo (do observador: direito) */
     .jaleco-pocket-slot {
       position: absolute;
       top: 39.5%;
@@ -843,15 +763,16 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      /* Limita o zoom dentro do bolso para nunca vazar */
       transform: scale(min(var(--logo-zoom, 0.85), 1));
     }
 
     /* =====================================================================
-       10. MOCK: CRACHÁ / IDENTIFICAÇÃO MÉDICA
+       10. NOVO MOCK: CRACHÁ / IDENTIFICAÇÃO MÉDICA
     ===================================================================== */
     .preview-stage.mode-cracha {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 25%, #334155 0%, #090d16 100%) !important;
+      background: radial-gradient(circle at 50% 25%, #334155 0%, #0f172a 100%) !important;
     }
     .preview-stage.mode-cracha .prop-cracha {
       display: flex;
@@ -874,8 +795,9 @@
     .cracha-card {
       width: 56%;
       flex: 1;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border-radius: 12px;
-      box-shadow: 0 24px 42px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -884,16 +806,14 @@
       margin-top: -8px;
       position: relative;
       border-top: 8px solid #0284c7;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      transition: all 0.25s ease;
     }
-    .preview-stage.theme-white.mode-cracha .cracha-card {
-      background: linear-gradient(180deg, #152033 0%, #0b1120 100%);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-top: 8px solid #38bdf8;
+    .cracha-slot-hole {
+      width: 30px;
+      height: 6px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      margin-bottom: 12px;
     }
-    .cracha-slot-hole { width: 30px; height: 6px; border-radius: 99px; background: #cbd5e1; margin-bottom: 12px; }
-    .preview-stage.theme-white.mode-cracha .cracha-slot-hole { background: #334155; }
     .cracha-logo-slot {
       width: 82%;
       height: 36%;
@@ -903,18 +823,33 @@
       margin-bottom: 12px;
       overflow: hidden;
     }
-    .cracha-avatar { width: 44px; height: 44px; border-radius: 50%; background: #cbd5e1; border: 2px solid #0284c7; margin-bottom: 8px; }
-    .preview-stage.theme-white.mode-cracha .cracha-avatar { background: #1e293b; border-color: #38bdf8; }
-    .cracha-bar { width: 72%; height: 6px; background: #94a3b8; border-radius: 4px; margin-bottom: 5px; }
-    .cracha-bar.sm { width: 46%; height: 4px; background: #cbd5e1; }
-    .preview-stage.theme-white.mode-cracha .cracha-bar.sm { background: #475569; }
+    .cracha-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: 2px solid #0284c7;
+      margin-bottom: 8px;
+    }
+    .cracha-bar {
+      width: 72%;
+      height: 6px;
+      background: #94a3b8;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .cracha-bar.sm {
+      width: 46%;
+      height: 4px;
+      background: #cbd5e1;
+    }
 
     /* =====================================================================
-       11. MOCK: FACHADA / PLACA DE CLÍNICA
+       11. NOVO MOCK: FACHADA / PLACA DE CLÍNICA
     ===================================================================== */
     .preview-stage.mode-placa {
       aspect-ratio: 1 / 1;
-      background: linear-gradient(145deg, #334155 0%, #1e293b 48%, #0f172a 100%) !important;
+      background: linear-gradient(145deg, #475569 0%, #334155 48%, #1e293b 100%) !important;
       padding: 20px;
     }
     .preview-stage.mode-placa .prop-placa {
@@ -923,20 +858,15 @@
       justify-content: center;
       width: 90%;
       height: 54%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(15,23,42,0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 10px;
       box-shadow:
-        0 26px 42px rgba(0, 0, 0, 0.65),
+        0 24px 38px rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(8px);
       padding: 22px 28px;
       position: relative;
-      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(9,13,22,0.86) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      transition: all 0.25s ease;
-    }
-    .preview-stage.theme-black.mode-placa .prop-placa {
-      background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(203,213,225,0.85) 100%);
-      border-color: rgba(255,255,255,0.7);
     }
     .placa-screw {
       position: absolute;
@@ -952,11 +882,11 @@
     .placa-screw.br { bottom: 10px; right: 10px; }
 
     /* =====================================================================
-       12. MOCK: APP ICON / SMARTPHONE
+       12. NOVO MOCK: APP ICON / SMARTPHONE
     ===================================================================== */
     .preview-stage.mode-app {
       aspect-ratio: 1 / 1;
-      background: linear-gradient(135deg, #0b1120 0%, #163052 50%, #090d16 100%) !important;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%) !important;
     }
     .preview-stage.mode-app .prop-app {
       display: flex;
@@ -966,25 +896,18 @@
       gap: 12px;
     }
     .app-icon-box {
-      width: 148px;
-      height: 148px;
+      width: 146px;
+      height: 146px;
       border-radius: 34px;
+      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
       box-shadow:
-        0 26px 46px rgba(0, 0, 0, 0.68),
-        inset 0 2px 0 rgba(255, 255, 255, 0.25);
+        0 24px 44px rgba(0, 0, 0, 0.6),
+        inset 0 2px 0 rgba(255, 255, 255, 0.9);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       overflow: hidden;
-      background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
-      border: 1px solid rgba(255,255,255,0.14);
-      transition: all 0.25s ease;
-    }
-    .preview-stage.theme-black.mode-app .app-icon-box,
-    .preview-stage.theme-original.mode-app .app-icon-box {
-      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
-      border-color: rgba(255,255,255,0.8);
     }
     .app-label {
       font-size: 0.78rem;
@@ -1006,9 +929,30 @@
       gap: 9px;
     }
 
-    .mini-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .mini-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
-    .mini-btns { display: inline-flex; gap: 4px; overflow-x: auto; max-width: 100%; scrollbar-width: none; padding-bottom: 1px; }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mini-btns {
+      display: inline-flex;
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+
     .mini-btns::-webkit-scrollbar { display: none; }
 
     .mini-btn {
@@ -1023,8 +967,18 @@
       flex-shrink: 0;
       transition: 0.15s;
     }
-    .mini-btn:hover { color: var(--text-primary); border-color: rgba(255, 255, 255, 0.2); }
-    .mini-btn.active { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); font-weight: 700; }
+
+    .mini-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .mini-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
 
     /* =====================================================================
        MODAL / TELA CHEIA (LIGHTBOX)
@@ -1041,20 +995,125 @@
       padding: 16px;
       gap: 14px;
     }
-    .fullscreen-modal.open { display: flex; }
-    .fs-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .fs-title-wrap { display: flex; align-items: center; gap: 10px; }
-    .fs-title { font-size: 1.05rem; font-weight: 700; }
-    .fs-counter { font-size: 0.78rem; color: var(--text-secondary); background: var(--bg-surface-2); padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); }
-    .fs-close { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-surface-2); color: var(--text-primary); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
-    .fs-close:hover { background: #ef4444; border-color: #ef4444; color: #fff; }
-    .fs-stage-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; gap: 14px; }
-    .fs-nav-btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); background: rgba(16, 21, 32, 0.9); color: var(--text-primary); font-size: 1.35rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--transition); z-index: 5; }
-    .fs-nav-btn:hover { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); transform: scale(1.06); }
-    .fs-stage-container { height: 100%; max-height: 70vh; max-width: min(760px, 82vw); width: 100%; display: flex; align-items: center; justify-content: center; }
-    .fs-stage-container .preview-stage { width: 100%; height: 100%; max-height: 70vh; border-radius: var(--radius-xl); border: 1px solid var(--border); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.8); cursor: default; }
-    .fs-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 14px; background: rgba(16, 21, 32, 0.9); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 
+    .fullscreen-modal.open {
+      display: flex;
+    }
+
+    .fs-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .fs-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fs-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .fs-counter {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface-2);
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .fs-close {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .fs-close:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    .fs-stage-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      gap: 14px;
+    }
+
+    .fs-nav-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(16, 21, 32, 0.9);
+      color: var(--text-primary);
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+      z-index: 5;
+    }
+
+    .fs-nav-btn:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .fs-stage-container {
+      height: 100%;
+      max-height: 70vh;
+      max-width: min(760px, 82vw);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fs-stage-container .preview-stage {
+      width: 100%;
+      height: 100%;
+      max-height: 70vh;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.8);
+      cursor: default;
+    }
+
+    .fs-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(16, 21, 32, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* =====================================================================
+       RESPONSIVIDADE MOBILE
+    ===================================================================== */
     @media (max-width: 768px) {
       body { padding: 12px 10px 56px; }
       .control-panel { position: static; padding: 14px 12px; }
@@ -1064,7 +1123,12 @@
       .global-controls { flex-direction: column; align-items: stretch; }
       .control-group { flex-direction: column; align-items: flex-start; width: 100%; }
       .btn-group { width: 100%; }
-      .fs-nav-btn { position: absolute; bottom: 12px; width: 42px; height: 42px; }
+      .fs-nav-btn {
+        position: absolute;
+        bottom: 12px;
+        width: 42px;
+        height: 42px;
+      }
       .fs-nav-prev { left: 10px; }
       .fs-nav-next { right: 10px; }
       .fs-stage-container { max-width: 100%; }
@@ -1074,6 +1138,7 @@
 <body>
 
   <div class="container">
+    <!-- Painel de Controles Globais -->
     <header class="control-panel">
       <div class="panel-top">
         <div class="brand-title">
@@ -1126,8 +1191,8 @@
         <div class="control-group">
           <span class="control-label">Cor Logo:</span>
           <div class="btn-group" data-global="color">
-            <button type="button" class="ctrl-btn" data-val="original">Original</button>
-            <button type="button" class="ctrl-btn active" data-val="white">Branca</button>
+            <button type="button" class="ctrl-btn active" data-val="original">Original</button>
+            <button type="button" class="ctrl-btn" data-val="white">Branca</button>
             <button type="button" class="ctrl-btn" data-val="black">Preta</button>
           </div>
         </div>
@@ -1171,10 +1236,8 @@
   <script>
     const CONFIG = {
       pasta: "assets/logos",
-      quantidade: 43,
-      extensao: "png",
-      defaultColor: "white",
-      defaultBg: "black"
+      quantidade: 56,
+      extensao: "png"
     };
 
     const MODOS = [
@@ -1201,22 +1264,21 @@
     document.getElementById("totalBadge").textContent = `${CONFIG.quantidade} arquivos`;
 
     function criarStageHTML(caminhoCompleto, nomeArquivo) {
-      const c = CONFIG.defaultColor;
-      const b = CONFIG.defaultBg;
       return `
-        <div class="preview-stage mode-1x1 bg-${b} theme-${c}" title="Clique para ver em tela cheia">
+        <div class="preview-stage mode-1x1 bg-black" title="Clique para ver em tela cheia">
           <img
-            class="logo-img main-logo color-${c}"
+            class="logo-img main-logo color-original"
             src="${caminhoCompleto}"
             alt="Variação ${nomeArquivo}"
             loading="lazy"
-            onerror="const card=this.closest('.logo-card'); if(card) card.style.opacity='0.4'; this.alt='Arquivo ${nomeArquivo} não encontrado';"
+            onerror="const c=this.closest('.logo-card'); if(c) c.style.opacity='0.4'; this.alt='Arquivo ${nomeArquivo} não encontrado';"
           />
 
+          <!-- MOCK: Prontuário -->
           <div class="mock-prop prop-prontuario">
             <div class="pront-header">
               <div class="pront-logo-slot">
-                <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+                <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
               </div>
               <div class="pront-doc-info">
                 <span class="pront-doc-title">Prontuário Clínico</span>
@@ -1240,64 +1302,82 @@
             </div>
           </div>
 
+          <!-- MOCK: Pasta Médica -->
           <div class="mock-prop prop-pasta">
             <div class="pasta-logo-slot">
-              <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
             <div class="pasta-label-strip">Prontuário & Exames</div>
           </div>
 
+          <!-- MOCK: Caneca -->
           <div class="mock-prop prop-caneca">
             <div class="caneca-body">
-              <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
             <div class="caneca-handle"></div>
           </div>
 
+          <!-- MOCK: Caderno -->
           <div class="mock-prop prop-caderno">
             <div class="caderno-elastic"></div>
             <div class="caderno-logo-slot">
-              <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
           </div>
 
+          <!-- MOCK: Cartão de Visita -->
           <div class="mock-prop prop-cartao">
             <div class="cartao-back">
               <span></span>
               <span style="width: 36%;"></span>
             </div>
             <div class="cartao-front">
-              <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
           </div>
 
+          <!-- MOCK: Jaleco Médico (Logo contida no bolso superior) -->
           <div class="mock-prop prop-jaleco">
             <div class="jaleco-wrapper">
               <svg class="jaleco-svg" viewBox="0 0 300 280" fill="none">
-                <path class="jaleco-body-fill" d="M96 24 L150 96 L204 24 L276 64 L249 116 L216 98 L216 264 L84 264 L84 98 L51 116 L24 64 Z" stroke-width="2"/>
-                <path class="jaleco-lapel-fill" d="M96 24 L126 88 L150 96 L112 124 L96 72 Z" stroke-width="1.5"/>
-                <path class="jaleco-lapel-fill" d="M204 24 L174 88 L150 96 L188 124 L204 72 Z" stroke-width="1.5"/>
-                <line class="jaleco-seam" x1="150" y1="96" x2="150" y2="264" stroke-width="1.8"/>
-                <circle cx="150" cy="142" r="3" fill="#64748b"/>
-                <circle cx="150" cy="176" r="3" fill="#64748b"/>
-                <circle cx="150" cy="210" r="3" fill="#64748b"/>
-                <rect class="jaleco-pocket-fill" x="159" y="109" width="49" height="44" rx="3" stroke-width="1.5"/>
-                <line class="jaleco-seam" x1="159" y1="115" x2="208" y2="115" stroke-width="1.2"/>
-                <rect class="jaleco-pocket-fill" x="94" y="182" width="46" height="50" rx="3" stroke-width="1.4"/>
-                <rect class="jaleco-pocket-fill" x="160" y="182" width="46" height="50" rx="3" stroke-width="1.4"/>
+                <defs>
+                  <linearGradient id="coatGrad" x1="0" y1="0" x2="300" y2="280" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#f1f5f9"/>
+                    <stop offset="100%" stop-color="#e2e8f0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Corpo do jaleco -->
+                <path d="M96 24 L150 96 L204 24 L276 64 L249 116 L216 98 L216 264 L84 264 L84 98 L51 116 L24 64 Z" fill="url(#coatGrad)" stroke="#cbd5e1" stroke-width="2"/>
+                <!-- Gola / Lapelas -->
+                <path d="M96 24 L126 88 L150 96 L112 124 L96 72 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                <path d="M204 24 L174 88 L150 96 L188 124 L204 72 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                <!-- Abertura central e botões -->
+                <line x1="150" y1="96" x2="150" y2="264" stroke="#cbd5e1" stroke-width="1.8"/>
+                <circle cx="150" cy="142" r="3" fill="#94a3b8"/>
+                <circle cx="150" cy="176" r="3" fill="#94a3b8"/>
+                <circle cx="150" cy="210" r="3" fill="#94a3b8"/>
+                <!-- Bolso superior (área da logo) -->
+                <rect x="159" y="109" width="49" height="44" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="159" y1="115" x2="208" y2="115" stroke="#94a3b8" stroke-width="1.2"/>
+                <!-- Bolsos inferiores -->
+                <rect x="94" y="182" width="46" height="50" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <rect x="160" y="182" width="46" height="50" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
               </svg>
               <div class="jaleco-pocket-slot">
-                <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+                <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
               </div>
             </div>
           </div>
 
+          <!-- MOCK: Crachá -->
           <div class="mock-prop prop-cracha">
             <div class="cracha-cord"></div>
             <div class="cracha-card">
               <div class="cracha-slot-hole"></div>
               <div class="cracha-logo-slot">
-                <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+                <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
               </div>
               <div class="cracha-avatar"></div>
               <div class="cracha-bar"></div>
@@ -1305,17 +1385,19 @@
             </div>
           </div>
 
+          <!-- MOCK: Placa / Fachada -->
           <div class="mock-prop prop-placa">
             <span class="placa-screw tl"></span>
             <span class="placa-screw tr"></span>
             <span class="placa-screw bl"></span>
             <span class="placa-screw br"></span>
-            <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+            <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
           </div>
 
+          <!-- MOCK: App Icon -->
           <div class="mock-prop prop-app">
             <div class="app-icon-box">
-              <img class="logo-img color-${c}" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
             <span class="app-label">Capsys</span>
           </div>
@@ -1335,7 +1417,7 @@
         const numeroFormatado = String(i).padStart(2, "0");
 
         fragmentos.push(`
-          <article class="logo-card" data-id="${i}" data-mode="1x1" data-bg="${CONFIG.defaultBg}" data-color="${CONFIG.defaultColor}">
+          <article class="logo-card" data-id="${i}" data-mode="1x1" data-bg="black" data-color="original">
             <div class="card-header">
               <span class="file-name">#${numeroFormatado} — ${nomeArquivo}</span>
               <div class="header-actions">
@@ -1368,8 +1450,8 @@
               <div class="mini-row">
                 <span class="mini-label">Cor Logo:</span>
                 <div class="mini-btns" data-prop="color">
-                  <button type="button" class="mini-btn" data-val="original">Original</button>
-                  <button type="button" class="mini-btn active" data-val="white">Branca</button>
+                  <button type="button" class="mini-btn active" data-val="original">Original</button>
+                  <button type="button" class="mini-btn" data-val="white">Branca</button>
                   <button type="button" class="mini-btn" data-val="black">Preta</button>
                 </div>
               </div>
@@ -1396,8 +1478,6 @@
         stage.classList.add(`bg-${val}`);
       }
       if (prop === "color") {
-        stage.classList.remove("theme-original", "theme-white", "theme-black");
-        stage.classList.add(`theme-${val}`);
         allLogos.forEach((img) => {
           img.classList.remove("color-original", "color-white", "color-black");
           img.classList.add(`color-${val}`);
@@ -1503,6 +1583,9 @@
       if (e.key === "ArrowLeft") abrirFullscreen(currentFsId - 1);
     });
 
+    // =====================================================================
+    // EVENTOS DA GRADE PRINCIPAL
+    // =====================================================================
     logosGrid.addEventListener("click", (e) => {
       const expandBtn = e.target.closest("[data-open-fs]");
       if (expandBtn) {

@@ -7,6 +7,7 @@
   <style>
     :root {
       --bg-page: #070a0f;
+      --logo-zoom: 1;
       --bg-surface: #101520;
       --bg-surface-2: #171e2d;
       --bg-surface-3: #1e273a;
@@ -341,7 +342,7 @@
       max-height: 100%;
       object-fit: contain;
       display: block;
-      transform: scale(var(--logo-zoom, 0.85));
+      transform: scale(var(--logo-zoom, 1));
       transition: transform 0.15s ease, filter 0.2s ease;
       position: relative;
       z-index: 2;
@@ -764,7 +765,7 @@
       max-height: 100%;
       object-fit: contain;
       /* Limita o zoom dentro do bolso para nunca vazar */
-      transform: scale(min(var(--logo-zoom, 0.85), 1));
+      transform: scale(min(var(--logo-zoom, 1), 1));
     }
 
     /* =====================================================================
@@ -1154,8 +1155,8 @@
           </label>
 
           <div class="scale-control">
-            <span class="control-label">Tamanho: <strong id="zoomLabel">85%</strong></span>
-            <input type="range" id="zoomSlider" min="0.4" max="1.25" step="0.05" value="0.85" />
+            <span class="control-label">Tamanho: <strong id="zoomLabel">100%</strong></span>
+            <input type="range" id="zoomSlider" min="0.4" max="1.25" step="0.05" value="1" />
           </div>
         </div>
       </div>
@@ -1182,8 +1183,8 @@
         <div class="control-group">
           <span class="control-label">Fundo:</span>
           <div class="btn-group" data-global="bg">
-            <button type="button" class="ctrl-btn active" data-val="black">Preto</button>
-            <button type="button" class="ctrl-btn" data-val="white">Branco</button>
+            <button type="button" class="ctrl-btn" data-val="black">Preto</button>
+            <button type="button" class="ctrl-btn active" data-val="white">Branco</button>
             <button type="button" class="ctrl-btn" data-val="checker">Grade</button>
           </div>
         </div>
@@ -1191,9 +1192,9 @@
         <div class="control-group">
           <span class="control-label">Cor Logo:</span>
           <div class="btn-group" data-global="color">
-            <button type="button" class="ctrl-btn active" data-val="original">Original</button>
+            <button type="button" class="ctrl-btn" data-val="original">Original</button>
             <button type="button" class="ctrl-btn" data-val="white">Branca</button>
-            <button type="button" class="ctrl-btn" data-val="black">Preta</button>
+            <button type="button" class="ctrl-btn active" data-val="black">Preta</button>
           </div>
         </div>
       </div>
@@ -1265,9 +1266,9 @@
 
     function criarStageHTML(caminhoCompleto, nomeArquivo) {
       return `
-        <div class="preview-stage mode-1x1 bg-black" title="Clique para ver em tela cheia">
+        <div class="preview-stage mode-1x1 bg-white" title="Clique para ver em tela cheia">
           <img
-            class="logo-img main-logo color-original"
+            class="logo-img main-logo color-black"
             src="${caminhoCompleto}"
             alt="Variação ${nomeArquivo}"
             loading="lazy"
@@ -1278,7 +1279,7 @@
           <div class="mock-prop prop-prontuario">
             <div class="pront-header">
               <div class="pront-logo-slot">
-                <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
               </div>
               <div class="pront-doc-info">
                 <span class="pront-doc-title">Prontuário Clínico</span>
@@ -1305,7 +1306,7 @@
           <!-- MOCK: Pasta Médica -->
           <div class="mock-prop prop-pasta">
             <div class="pasta-logo-slot">
-              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
             <div class="pasta-label-strip">Prontuário & Exames</div>
           </div>
@@ -1313,7 +1314,7 @@
           <!-- MOCK: Caneca -->
           <div class="mock-prop prop-caneca">
             <div class="caneca-body">
-              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
             <div class="caneca-handle"></div>
           </div>
@@ -1322,7 +1323,7 @@
           <div class="mock-prop prop-caderno">
             <div class="caderno-elastic"></div>
             <div class="caderno-logo-slot">
-              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
           </div>
 
@@ -1333,7 +1334,7 @@
               <span style="width: 36%;"></span>
             </div>
             <div class="cartao-front">
-              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
           </div>
 
@@ -1366,7 +1367,7 @@
                 <rect x="160" y="182" width="46" height="50" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
               </svg>
               <div class="jaleco-pocket-slot">
-                <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
               </div>
             </div>
           </div>
@@ -1377,7 +1378,7 @@
             <div class="cracha-card">
               <div class="cracha-slot-hole"></div>
               <div class="cracha-logo-slot">
-                <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+                <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
               </div>
               <div class="cracha-avatar"></div>
               <div class="cracha-bar"></div>
@@ -1391,13 +1392,13 @@
             <span class="placa-screw tr"></span>
             <span class="placa-screw bl"></span>
             <span class="placa-screw br"></span>
-            <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+            <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
           </div>
 
           <!-- MOCK: App Icon -->
           <div class="mock-prop prop-app">
             <div class="app-icon-box">
-              <img class="logo-img color-original" src="${caminhoCompleto}" alt="" loading="lazy" />
+              <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
             <span class="app-label">Capsys</span>
           </div>
@@ -1417,7 +1418,7 @@
         const numeroFormatado = String(i).padStart(2, "0");
 
         fragmentos.push(`
-          <article class="logo-card" data-id="${i}" data-mode="1x1" data-bg="black" data-color="original">
+          <article class="logo-card" data-id="${i}" data-mode="1x1" data-bg="white" data-color="black">
             <div class="card-header">
               <span class="file-name">#${numeroFormatado} — ${nomeArquivo}</span>
               <div class="header-actions">
@@ -1441,8 +1442,8 @@
               <div class="mini-row">
                 <span class="mini-label">Fundo:</span>
                 <div class="mini-btns" data-prop="bg">
-                  <button type="button" class="mini-btn active" data-val="black">Preto</button>
-                  <button type="button" class="mini-btn" data-val="white">Branco</button>
+                  <button type="button" class="mini-btn" data-val="black">Preto</button>
+                  <button type="button" class="mini-btn active" data-val="white">Branco</button>
                   <button type="button" class="mini-btn" data-val="checker">Grade</button>
                 </div>
               </div>
@@ -1450,9 +1451,9 @@
               <div class="mini-row">
                 <span class="mini-label">Cor Logo:</span>
                 <div class="mini-btns" data-prop="color">
-                  <button type="button" class="mini-btn active" data-val="original">Original</button>
+                  <button type="button" class="mini-btn" data-val="original">Original</button>
                   <button type="button" class="mini-btn" data-val="white">Branca</button>
-                  <button type="button" class="mini-btn" data-val="black">Preta</button>
+                  <button type="button" class="mini-btn active" data-val="black">Preta</button>
                 </div>
               </div>
             </div>

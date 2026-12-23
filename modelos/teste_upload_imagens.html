@@ -3,70 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador Instantâneo de Mockups (Teste)</title>
+  <title>Dra. Dayane Lopes — Estúdio de Mockups &amp; Versões da Logo</title>
+  <link rel="icon" href="../site/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #131823;
-      --surface-2: #1a2130;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --radius: 16px;
+      --alabaster: #F7F4EF;
+      --surface: #FCFBF8;
+      --white: #FFFFFF;
+      --sand: #DCCDBD;
+      --sand-soft: #EDE5DC;
+      --taupe: #A88F7B;
+      --taupe-dark: #8C7461;
+      --greige: #8D8076;
+      --greige-dark: #74685F;
+      --charcoal: #3A3838;
+      --charcoal-deep: #2B2929;
+      --text-secondary: #5C5550;
+      --text-muted: #7C746D;
+      --border: rgba(168, 143, 123, 0.3);
+
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-editorial: 'Shippori Mincho', Georgia, serif;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      --logo-scale: 1;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font-body);
+      background-color: var(--alabaster);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(220, 205, 189, 0.45) 0%, rgba(247, 244, 239, 0) 65%);
+      color: var(--charcoal);
       min-height: 100vh;
-      padding: 28px 18px 64px;
+      padding: 28px 18px 72px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
-    /* Topo e Área de Upload */
+    /* =====================================================================
+       CABEÇALHO & PAINEL DE CONTROLES
+    ===================================================================== */
     .studio-header {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 32px;
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 34px rgba(58, 56, 56, 0.05);
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
       align-items: center;
     }
 
+    .client-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+      margin-bottom: 10px;
+    }
+
+    .client-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--taupe);
+    }
+
     .header-info h1 {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+
+    .header-info h1 em {
+      color: var(--greige);
+      font-style: italic;
     }
 
     .header-info p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 16px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.68;
+      margin-bottom: 20px;
+      max-width: 620px;
     }
 
-    /* Controles de Ajuste */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .controls-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px 20px;
       align-items: center;
     }
 
@@ -74,111 +132,363 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
-    .control-group input[type="range"] {
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .filter-btns {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mode-btn {
-      padding: 6px 12px;
-      border-radius: 8px;
+    .segmented {
+      display: inline-flex;
+      background: var(--alabaster);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: 0.2s;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      flex-wrap: wrap;
     }
 
-    .mode-btn.active {
-      background: var(--accent);
-      color: #06101a;
-      border-color: var(--accent);
+    .seg-btn {
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .seg-btn:hover {
+      color: var(--charcoal);
+      background: rgba(220, 205, 189, 0.35);
+    }
+
+    .seg-btn.active {
+      background: var(--charcoal);
+      color: var(--alabaster);
       font-weight: 600;
     }
 
-    /* Dropzone */
+    .swatch-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .color-chip:hover {
+      border-color: var(--taupe);
+      transform: translateY(-1px);
+    }
+
+    .color-chip.active {
+      border-color: var(--charcoal);
+      background: var(--charcoal);
+      color: var(--alabaster);
+    }
+
+    .color-chip .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(58, 56, 56, 0.22);
+      flex-shrink: 0;
+    }
+
+    .scale-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    .scale-box input[type="range"] {
+      width: 110px;
+      accent-color: var(--charcoal);
+      cursor: pointer;
+    }
+
+    .scale-box strong {
+      font-size: 0.76rem;
+      color: var(--charcoal);
+      min-width: 38px;
+      text-align: right;
+    }
+
+    /* Dropzone de Upload Opcional */
+    .upload-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .dropzone {
-      border: 2px dashed rgba(56, 189, 248, 0.45);
+      border: 1.5px dashed rgba(141, 128, 118, 0.55);
       border-radius: 14px;
-      background: rgba(56, 189, 248, 0.04);
-      padding: 28px 20px;
+      background: var(--alabaster);
+      padding: 24px 20px;
       text-align: center;
       cursor: pointer;
-      transition: 0.2s;
+      transition: var(--transition);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .dropzone:hover, .dropzone.dragover {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: var(--accent);
+      background: var(--sand-soft);
+      border-color: var(--charcoal);
     }
 
     .dropzone svg {
-      width: 34px;
-      height: 34px;
-      color: var(--accent);
+      width: 28px;
+      height: 28px;
+      color: var(--greige-dark);
     }
 
     .dropzone strong {
-      font-size: 0.95rem;
-      color: var(--text);
+      font-size: 0.84rem;
+      color: var(--charcoal);
+      font-weight: 600;
     }
 
     .dropzone span {
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      color: var(--text-muted);
     }
 
-    /* Grid de Mockups */
-    .mockups-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 24px;
-    }
-
-    .mock-card {
-      background: var(--surface);
+    .reset-logo-btn {
+      display: none;
+      align-self: center;
+      padding: 6px 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .reset-logo-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reset-logo-btn:hover {
+      background: var(--charcoal);
+      color: var(--alabaster);
+    }
+
+    /* =====================================================================
+       TÍTULOS DE SEÇÃO
+    ===================================================================== */
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 38px 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-bar h2 {
+      font-family: var(--font-heading);
+      font-size: 1.95rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      line-height: 1.15;
+    }
+
+    .section-bar p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       CENTRAL DE DOWNLOADS DAS VERSÕES DA LOGO (TODAS AS CORES)
+    ===================================================================== */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .dl-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .dl-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--taupe);
+      box-shadow: 0 14px 28px rgba(58, 56, 56, 0.08);
+    }
+
+    .dl-preview {
+      height: 132px;
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .dl-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .dl-preview.is-mono img {
+      height: 76px;
+    }
+
+    .dl-meta {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dl-meta-info strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .dl-meta-info span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .dl-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dl-btn:hover {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      color: var(--alabaster);
+    }
+
+    .dl-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* =====================================================================
+       GRADE DOS 12 MOCKUPS PROFISSIONAIS
+    ===================================================================== */
+    .mockups-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .mock-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: 0 6px 20px rgba(58, 56, 56, 0.04);
+    }
+
+    .mock-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--taupe);
+      box-shadow: 0 18px 34px rgba(58, 56, 56, 0.09);
     }
 
     .mock-label {
       padding: 12px 16px;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--charcoal);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .mock-label span {
-      font-size: 0.72rem;
-      padding: 2px 8px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
       border-radius: 99px;
-      background: var(--surface-2);
-      color: var(--accent);
+      background: rgba(220, 205, 189, 0.45);
+      color: var(--taupe-dark);
     }
 
-    /* Palco de cada Mockup */
     .scene {
       width: 100%;
       aspect-ratio: 16 / 11;
@@ -190,643 +500,922 @@
       user-select: none;
     }
 
-    /* Classe aplicada dinamicamente às logos nos mocks */
     .injected-logo {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       pointer-events: none;
       transform: scale(var(--logo-scale, 1));
-      transition: transform 0.1s ease, filter 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
-    /* Modos de cor opcionais para testar contraste */
-    body.force-white .injected-logo {
-      filter: brightness(0) invert(1);
+    /* =====================================================================
+       MOCK 1: FACHADA DE CLÍNICA BOUTIQUE (TRAVERTINO + LETREIRO CARVÃO)
+    ===================================================================== */
+    .scene-facade {
+      background: linear-gradient(180deg, #EDE5DC 0%, #DFD3C5 58%, #C8B7A6 58%, #B5A18E 100%);
     }
-    body.force-black .injected-logo {
-      filter: brightness(0);
-    }
-
-    /* =========================================================
-       MOCK 1: FACHADA DE LOJA (ACM ESCURO + ILUMINAÇÃO LED)
-    ========================================================= */
-    .scene-storefront {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 55%, #334155 55%, #1e293b 100%);
-    }
-    /* Painel de ACM ripado */
-    .store-fascia {
-      width: 86%;
-      height: 44%;
-      background: repeating-linear-gradient(
-        90deg,
-        #111318 0px,
-        #111318 14px,
-        #090a0d 14px,
-        #090a0d 16px
-      );
+    .facade-panel {
+      width: 82%;
+      height: 46%;
+      background: linear-gradient(145deg, #3F3C3B 0%, #2C2A29 100%);
       border-radius: 6px;
-      border: 2px solid #272c38;
+      border: 1px solid rgba(220, 205, 189, 0.3);
       box-shadow:
-        0 18px 30px rgba(0, 0, 0, 0.65),
+        0 18px 30px rgba(43, 41, 41, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 22px 36px;
+      padding: 20px 34px;
       position: relative;
       transform: translateY(-18%);
     }
-    /* Luz LED superior da fachada */
-    .store-fascia::before {
+    .facade-panel::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 8%;
-      right: 8%;
-      height: 3px;
-      background: #38bdf8;
-      box-shadow: 0 4px 22px 4px rgba(56, 189, 248, 0.6);
-      border-radius: 99px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: #F4E6D3;
+      box-shadow: 0 4px 18px 4px rgba(244, 230, 211, 0.48);
     }
-    /* Vitrine de vidro abaixo */
-    .store-glass {
+    .facade-glass {
       position: absolute;
       bottom: 0;
-      width: 78%;
+      width: 74%;
       height: 36%;
-      background: linear-gradient(135deg, rgba(148, 163, 184, 0.18), rgba(15, 23, 42, 0.85));
-      border-top: 3px solid #475569;
-      border-left: 3px solid #475569;
-      border-right: 3px solid #475569;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(220, 205, 189, 0.3));
+      border: 2px solid #8D8076;
+      border-bottom: none;
       display: flex;
-      justify-content: space-around;
+      justify-content: center;
     }
-    .store-glass::after {
+    .facade-glass::after {
       content: "";
-      width: 2px;
+      width: 1.5px;
       height: 100%;
-      background: #475569;
-    }
-    .scene-storefront .injected-logo {
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
+      background: rgba(141, 128, 118, 0.6);
     }
 
-    /* =========================================================
-       MOCK 2: CAMISETA / BLUSA PRETA (ESTAMPA NO PEITO)
-    ========================================================= */
-    .scene-tshirt {
-      background: radial-gradient(circle at 50% 40%, #2a3140 0%, #12161f 100%);
+    /* =====================================================================
+       MOCK 2: PLACA DE CONSULTÓRIO (ACRÍLICO & PINOS DOURADOS)
+    ===================================================================== */
+    .scene-plaque {
+      background:
+        repeating-linear-gradient(90deg, rgba(168, 143, 123, 0.06) 0 12px, transparent 12px 24px),
+        linear-gradient(145deg, #E8DDD2 0%, #D4C3B2 100%);
     }
-    .tshirt-svg {
-      width: 84%;
-      height: 92%;
-      filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.6));
-    }
-    .tshirt-chest-area {
-      position: absolute;
-      width: 24%;
-      height: 22%;
-      top: 35%;
-      left: 41%;
+    .plaque-plate {
+      width: 82%;
+      height: 58%;
+      background: linear-gradient(135deg, rgba(252, 251, 248, 0.94) 0%, rgba(247, 244, 239, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow:
+        0 20px 34px rgba(58, 56, 56, 0.16),
+        inset 0 1px 0 #FFFFFF;
+      padding: 24px 36px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: rotate(-2deg);
-      opacity: 0.92;
+      position: relative;
     }
-    .scene-tshirt .injected-logo {
-      mix-blend-mode: screen;
-      filter: contrast(1.05);
+    .plaque-pin {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F2DFC4, #A88F7B);
+      box-shadow: 0 2px 4px rgba(58, 56, 56, 0.3);
+    }
+    .plaque-pin.tl { top: 10px; left: 10px; }
+    .plaque-pin.tr { top: 10px; right: 10px; }
+    .plaque-pin.bl { bottom: 10px; left: 10px; }
+    .plaque-pin.br { bottom: 10px; right: 10px; }
+
+    /* =====================================================================
+       MOCK 3: JALECO MÉDICO ESTRUTURADO
+    ===================================================================== */
+    .scene-coat {
+      background: radial-gradient(circle at 50% 35%, #F2EAE1 0%, #DDD0C3 100%);
+    }
+    .coat-wrap {
+      position: relative;
+      width: 78%;
+      height: 92%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .coat-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 16px 24px rgba(58, 56, 56, 0.18));
+    }
+    .coat-pocket {
+      position: absolute;
+      top: 39.5%;
+      left: 53.5%;
+      width: 15.8%;
+      height: 14.2%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      overflow: hidden;
+    }
+    .coat-pocket .injected-logo {
+      transform: scale(min(var(--logo-scale, 1), 1));
     }
 
-    /* =========================================================
-       MOCK 3: AVATAR INSTAGRAM / PERFIL MOBILE
-    ========================================================= */
-    .scene-social {
-      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+    /* =====================================================================
+       MOCK 4: CARTÃO DE VISITA FRENTE & VERSO
+    ===================================================================== */
+    .scene-cards {
+      background: radial-gradient(circle at 30% 25%, #F7F4EF 0%, #D9C9B9 100%);
     }
-    .phone-frame {
-      width: 220px;
-      height: 88%;
-      background: #090b10;
-      border-radius: 26px;
-      border: 3px solid #334155;
-      padding: 14px 12px;
+    .card-back-mock {
+      position: absolute;
+      width: 56%;
+      height: 50%;
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transform: translate(18%, 16%) rotate(7deg);
+      box-shadow: 0 14px 26px rgba(58, 56, 56, 0.15);
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back-mock .cb-name {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      color: var(--charcoal);
+    }
+    .card-back-mock .cb-sub {
+      font-size: 0.45rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--greige);
+    }
+    .card-back-mock .cb-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-back-mock .cb-lines span {
+      height: 3.5px;
+      background: var(--sand);
+      border-radius: 3px;
+      width: 62%;
+    }
+    .card-front-mock {
+      position: relative;
+      width: 58%;
+      height: 52%;
+      background: linear-gradient(145deg, #3E3B3B 0%, #2C2A2A 100%);
+      border: 1px solid rgba(220, 205, 189, 0.35);
+      border-radius: 9px;
+      transform: translate(-12%, -10%) rotate(-5deg);
+      box-shadow: 0 20px 32px rgba(43, 41, 41, 0.28);
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       MOCK 5: RECEITUÁRIO & PAPELARIA CLÍNICA
+    ===================================================================== */
+    .scene-rx {
+      background: linear-gradient(145deg, #EDE5DC 0%, #D9C9B8 100%);
+    }
+    .rx-sheet {
+      width: 64%;
+      height: 86%;
+      background: var(--white);
+      border-radius: 6px;
+      border-top: 4px solid var(--taupe);
+      box-shadow: 0 18px 32px rgba(58, 56, 56, 0.16);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rx-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sand-soft);
       gap: 10px;
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.6);
     }
-    .phone-notch {
-      width: 54px;
-      height: 5px;
-      background: #1e293b;
+    .rx-logo-box {
+      width: 82px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .rx-head-text {
+      text-align: right;
+      font-size: 0.48rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .rx-head-text strong {
+      color: var(--charcoal);
+      font-size: 0.54rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .rx-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .rx-lines span {
+      height: 4px;
+      background: var(--alabaster);
+      border-radius: 4px;
+    }
+    .rx-foot {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed var(--sand);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.45rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       MOCK 6: PASTA DE EXAMES & PRONTUÁRIO
+    ===================================================================== */
+    .scene-folder {
+      background: radial-gradient(circle at 45% 30%, #F4EEE7 0%, #D9C9B9 100%);
+    }
+    .folder-body {
+      width: 54%;
+      height: 84%;
+      background: linear-gradient(145deg, #E8DDD2 0%, #DCCDBD 100%);
+      border-radius: 4px 12px 12px 4px;
+      border: 1px solid rgba(168, 143, 123, 0.4);
+      box-shadow:
+        -7px 0 0 #8D8076,
+        0 18px 30px rgba(58, 56, 56, 0.2);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .folder-body::after {
+      content: "EXÁMENES";
+      position: absolute;
+      right: -13px;
+      top: 22px;
+      writing-mode: vertical-rl;
+      background: var(--charcoal);
+      color: var(--alabaster);
+      font-size: 0.46rem;
+      letter-spacing: 0.14em;
+      padding: 9px 3.5px;
+      border-radius: 0 5px 5px 0;
+    }
+    .folder-logo-slot {
+      width: 82%;
+      height: 46%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .folder-strip {
+      width: 80%;
+      border-top: 1px solid rgba(141, 128, 118, 0.45);
+      padding-top: 6px;
+      text-align: center;
+      font-size: 0.48rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       MOCK 7: CANECA CERÂMICA FOSCA
+    ===================================================================== */
+    .scene-mug {
+      background: linear-gradient(180deg, #F5EFE8 0%, #E7DCD0 68%, #D5C5B4 68%, #C6B4A2 100%);
+    }
+    .mug-wrap {
+      position: relative;
+      width: 146px;
+      height: 142px;
+      display: flex;
+      align-items: center;
+      transform: translateX(-10px);
+    }
+    .mug-handle {
+      position: absolute;
+      right: -24px;
+      top: 24px;
+      width: 40px;
+      height: 82px;
+      border: 12px solid #F7F4EF;
+      border-radius: 0 24px 24px 0;
+      box-shadow: 4px 8px 14px rgba(58, 56, 56, 0.14);
+    }
+    .mug-body {
+      width: 132px;
+      height: 140px;
+      border-radius: 8px 8px 18px 18px;
+      background: linear-gradient(90deg, #DFD4C8 0%, #FAF7F3 26%, #F7F4EF 60%, #E4D9CC 90%, #CEBFB0 100%);
+      box-shadow: 0 18px 26px rgba(58, 56, 56, 0.22), inset 0 6px 10px rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =====================================================================
+       MOCK 8: SACOLA BOUTIQUE DE PAPEL ALGODÃO
+    ===================================================================== */
+    .scene-bag {
+      background: radial-gradient(circle at 50% 40%, #F7F4EF 0%, #DFD3C6 100%);
+    }
+    .boutique-bag {
+      width: 142px;
+      height: 158px;
+      background: linear-gradient(145deg, #EFE7DE 0%, #DECFC0 100%);
+      border: 1px solid rgba(168, 143, 123, 0.35);
+      border-radius: 4px 4px 8px 8px;
+      box-shadow: 0 20px 30px rgba(58, 56, 56, 0.2);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      margin-top: 18px;
+    }
+    .boutique-bag::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      width: 52px;
+      height: 26px;
+      border: 3.5px solid var(--taupe);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+    }
+
+    /* =====================================================================
+       MOCK 9: PLANNER / CADERNO EM LINHO GREIGE
+    ===================================================================== */
+    .scene-notebook {
+      background: radial-gradient(circle at 50% 30%, #F4EEE8 0%, #DACAC0 100%);
+    }
+    .notebook-cover {
+      width: 52%;
+      height: 82%;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px),
+        linear-gradient(145deg, #988A7F 0%, #7C7066 100%);
+      border-radius: 4px 12px 12px 4px;
+      box-shadow: -7px 0 0 #5E544C, 0 20px 32px rgba(58, 56, 56, 0.25);
+      padding: 22px 26px 22px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .notebook-elastic {
+      position: absolute;
+      right: 14px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: linear-gradient(90deg, #DCCDBD, #EDE5DC, #CBB9A6);
+      box-shadow: -2px 0 6px rgba(58, 56, 56, 0.2);
+    }
+
+    /* =====================================================================
+       MOCK 10: PERFIL INSTAGRAM CLARO
+    ===================================================================== */
+    .scene-social {
+      background: linear-gradient(135deg, #EFE7DE 0%, #DCCDBD 100%);
+    }
+    .ig-phone {
+      width: 215px;
+      height: 88%;
+      background: var(--alabaster-light);
+      border-radius: 24px;
+      border: 3px solid var(--charcoal);
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 18px 30px rgba(58, 56, 56, 0.2);
+    }
+    .ig-notch {
+      width: 48px;
+      height: 4px;
+      background: var(--sand);
       border-radius: 99px;
-      margin: 0 auto 4px;
+      margin: 0 auto 2px;
     }
-    .ig-header {
+    .ig-top {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .ig-avatar-ring {
-      width: 52px;
-      height: 52px;
+    .ig-ring {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       padding: 2px;
-      background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6);
+      background: linear-gradient(135deg, var(--taupe), var(--charcoal));
       flex-shrink: 0;
     }
-    .ig-avatar-inner {
+    .ig-ring-in {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #0f172a;
+      background: var(--alabaster);
       padding: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
-    .ig-stats {
-      flex: 1;
-      display: flex;
-      justify-content: space-around;
-      text-align: center;
-      font-size: 0.65rem;
-    }
-    .ig-stats strong {
+    .ig-handle strong {
       display: block;
-      font-size: 0.78rem;
-      color: #fff;
+      font-size: 0.64rem;
+      color: var(--charcoal);
     }
-    .ig-stats span {
-      color: #64748b;
+    .ig-handle span {
+      display: block;
+      font-size: 0.52rem;
+      color: var(--text-muted);
     }
-    .ig-bio {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .skeleton-line {
-      height: 6px;
-      border-radius: 4px;
-      background: #1e293b;
-    }
-    .ig-grid-preview {
+    .ig-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
+      gap: 4px;
       flex: 1;
-      margin-top: 4px;
     }
-    .ig-grid-preview div {
-      background: #151b28;
-      border-radius: 3px;
+    .ig-grid div {
+      border-radius: 4px;
     }
 
-    /* =========================================================
-       MOCK 4: CARTÃO DE VISITA LUXO (PAPEL TEXTURIZADO)
-    ========================================================= */
-    .scene-card {
-      background: radial-gradient(circle at 30% 30%, #cbd5e1 0%, #64748b 100%);
+    /* =====================================================================
+       MOCK 11: WEBSITE & CABEÇALHO DIGITAL (NOTEBOOK CLARO)
+    ===================================================================== */
+    .scene-web {
+      background: linear-gradient(135deg, #EDE5DC 0%, #D9C9B8 100%);
     }
-    .business-card-back {
-      position: absolute;
-      width: 58%;
-      height: 52%;
-      background: #ffffff;
-      border-radius: 10px;
-      transform: translate(16%, 14%) rotate(7deg);
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25);
+    .laptop-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .laptop-body {
+      width: 78%;
+      height: 76%;
+      background: var(--alabaster);
+      border: 4px solid var(--charcoal);
+      border-bottom-width: 9px;
+      border-radius: 10px 10px 4px 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 28px rgba(58, 56, 56, 0.2);
+    }
+    .laptop-nav {
+      height: 32px;
+      padding: 4px 12px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .laptop-nav-logo {
+      height: 20px;
+      max-width: 76px;
+      display: flex;
+      align-items: center;
+    }
+    .laptop-nav-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .laptop-nav-dots span {
+      width: 20px;
+      height: 4px;
+      border-radius: 3px;
+      background: var(--sand);
+    }
+    .laptop-hero {
+      flex: 1;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      gap: 5px;
-    }
-    .business-card-back .line {
-      height: 5px;
-      width: 55%;
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-    .business-card-front {
-      position: relative;
-      width: 60%;
-      height: 54%;
-      background: linear-gradient(145deg, #111622, #07090e);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      transform: translate(-10%, -8%) rotate(-5deg);
-      box-shadow: 0 22px 35px rgba(0, 0, 0, 0.45);
-      padding: 24px 32px;
-      display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    /* =========================================================
-       MOCK 5: CANECA CERÂMICA BRANCA (BRINDE CORPORATIVO)
-    ========================================================= */
-    .scene-mug {
-      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 68%, #94a3b8 68%, #64748b 100%);
-    }
-    .mug-wrapper {
-      position: relative;
-      width: 155px;
-      height: 150px;
-      display: flex;
-      align-items: center;
-    }
-    /* Alça da caneca */
-    .mug-handle {
-      position: absolute;
-      right: -26px;
-      top: 24px;
-      width: 44px;
-      height: 92px;
-      border: 14px solid #f8fafc;
-      border-radius: 0 26px 26px 0;
-      box-shadow: 4px 8px 14px rgba(15, 23, 42, 0.2);
-    }
-    /* Corpo cilíndrico da caneca */
-    .mug-body {
-      width: 138px;
-      height: 148px;
-      border-radius: 8px 8px 18px 18px;
-      background: linear-gradient(
-        90deg,
-        #cbd5e1 0%,
-        #ffffff 24%,
-        #f8fafc 58%,
-        #cbd5e1 88%,
-        #94a3b8 100%
-      );
-      box-shadow:
-        0 18px 25px rgba(15, 23, 42, 0.35),
-        inset 0 6px 10px rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      position: relative;
-      z-index: 1;
-    }
-    .scene-mug .injected-logo {
-      mix-blend-mode: multiply;
-      opacity: 0.92;
-    }
-
-    /* =========================================================
-       MOCK 6: OUTDOOR / PAINEL URBANO
-    ========================================================= */
-    .scene-billboard {
-      background: linear-gradient(180deg, #0284c7 0%, #38bdf8 58%, #1e293b 58%, #0f172a 100%);
-    }
-    .billboard-board {
-      width: 82%;
-      height: 54%;
-      background: #0b0f17;
-      border: 6px solid #334155;
-      border-radius: 6px;
-      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
-      transform: translateY(-16%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 28px;
-      gap: 18px;
-      position: relative;
-    }
-    .billboard-logo-zone {
-      width: 48%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .billboard-copy {
-      width: 48%;
-      display: flex;
-      flex-direction: column;
       gap: 8px;
     }
-    .billboard-copy .bar-lg {
-      height: 12px;
-      width: 90%;
-      background: #f8fafc;
-      border-radius: 4px;
-    }
-    .billboard-copy .bar-md {
-      height: 8px;
-      width: 70%;
-      background: #64748b;
-      border-radius: 4px;
-    }
-    .billboard-copy .bar-cta {
-      margin-top: 6px;
-      height: 16px;
-      width: 55%;
-      background: #38bdf8;
-      border-radius: 4px;
-    }
-    .billboard-pole {
-      position: absolute;
-      bottom: 0;
-      width: 18px;
-      height: 36%;
-      background: linear-gradient(90deg, #475569, #94a3b8, #334155);
-    }
-
-    /* =========================================================
-       MOCK 7: SACOLA DE PAPEL KRAFT
-    ========================================================= */
-    .scene-bag {
-      background: radial-gradient(circle at 50% 45%, #475569 0%, #1e293b 100%);
-    }
-    .kraft-bag {
-      width: 146px;
-      height: 166px;
-      background: linear-gradient(135deg, #d6b48c 0%, #b89164 100%);
-      border-radius: 4px 4px 8px 8px;
-      box-shadow: 0 22px 32px rgba(0, 0, 0, 0.48);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      margin-top: 22px;
-    }
-    .kraft-bag::before {
-      content: "";
-      position: absolute;
-      top: -26px;
-      width: 56px;
-      height: 28px;
-      border: 4px solid #8c6841;
-      border-bottom: none;
-      border-radius: 28px 28px 0 0;
-    }
-    .scene-bag .injected-logo {
-      mix-blend-mode: multiply;
-      opacity: 0.85;
-    }
-
-    /* =========================================================
-       MOCK 8: HEADER DE SITE / NOTEBOOK
-    ========================================================= */
-    .scene-laptop {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-    }
-    .laptop-screen {
-      width: 78%;
-      height: 76%;
-      background: #090b10;
-      border: 4px solid #475569;
-      border-bottom-width: 10px;
-      border-radius: 10px 10px 4px 4px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.55);
-    }
-    .web-navbar {
-      height: 36px;
-      padding: 6px 14px;
-      background: #11151f;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .web-nav-logo {
-      height: 22px;
-      max-width: 90px;
-      display: flex;
-      align-items: center;
-    }
-    .web-nav-links {
-      display: flex;
-      gap: 8px;
-    }
-    .web-nav-links span {
-      width: 24px;
-      height: 5px;
-      border-radius: 3px;
-      background: #334155;
-    }
-    .web-hero-body {
-      flex: 1;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-    .web-hero-logo {
-      height: 44px;
-      max-width: 150px;
+    .laptop-hero-logo {
+      height: 48px;
+      max-width: 140px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .web-hero-bar {
-      width: 60%;
-      height: 8px;
+    .laptop-hero-bar {
+      width: 56%;
+      height: 6px;
       border-radius: 4px;
-      background: #1e293b;
+      background: var(--sand);
     }
     .laptop-base {
-      width: 90%;
-      height: 8px;
-      background: linear-gradient(180deg, #94a3b8, #475569);
+      width: 88%;
+      height: 7px;
+      background: linear-gradient(180deg, #B9A99A, #8D8076);
       border-radius: 0 0 8px 8px;
     }
 
-    @media (max-width: 768px) {
-      .studio-header {
-        grid-template-columns: 1fr;
-      }
-      .mockups-grid {
-        grid-template-columns: 1fr;
-      }
+    /* =====================================================================
+       MOCK 12: CRACHÁ / IDENTIFICAÇÃO DO CONSULTÓRIO
+    ===================================================================== */
+    .scene-badge {
+      background: radial-gradient(circle at 50% 25%, #F5EFE8 0%, #D9C9B8 100%);
+    }
+    .badge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 90%;
+      width: 100%;
+    }
+    .badge-cord {
+      width: 12px;
+      height: 30px;
+      background: linear-gradient(90deg, #8D8076, #A88F7B, #8D8076);
+      border-radius: 0 0 4px 4px;
+      position: relative;
+      z-index: 2;
+    }
+    .badge-card {
+      width: 46%;
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--charcoal);
+      border-radius: 10px;
+      margin-top: -6px;
+      padding: 12px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 16px 28px rgba(58, 56, 56, 0.16);
+    }
+    .badge-hole {
+      width: 24px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--sand);
+      margin-bottom: 10px;
+    }
+    .badge-logo-slot {
+      width: 86%;
+      height: 42%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .badge-name {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      color: var(--charcoal);
+    }
+    .badge-role {
+      font-size: 0.44rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--greige);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1080px) {
+      .downloads-grid { grid-template-columns: repeat(2, 1fr); }
+      .mockups-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .studio-header { grid-template-columns: 1fr; padding: 22px 20px; }
+    }
+
+    @media (max-width: 640px) {
+      .downloads-grid,
+      .mockups-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
   <div class="container">
-    <!-- Painel de Upload e Controles -->
+    <!-- Cabeçalho & Controles -->
     <header class="studio-header">
       <div class="header-info">
-        <h1>Simulador Automático de Mockups</h1>
+        <span class="client-eyebrow">Dra. Dayane Lopes · Obesidad &amp; Metabolismo</span>
+        <h1>Estúdio de Mockups &amp; <em>Versões da Logo</em></h1>
         <p>
-          Suba uma logo em <strong>PNG ou SVG sem fundo</strong> e veja instantaneamente como ela se comporta aplicada em fachada, camiseta, cartão, caneca, sacola, outdoor, site e Instagram.
+          Explore a logo oficial da <strong>Dra. Dayane Lopes</strong> em todas as cores da paleta, visualize 12 aplicações profissionais de consultório e papelaria e faça o download das versões em PNG transparente. Se quiser, você também pode arrastar outra imagem ao lado para testar.
         </p>
 
-        <div class="controls-row">
-          <div class="control-group">
-            <label for="scaleRange">Escala da Logo (<span id="scaleVal">100%</span>)</label>
-            <input type="range" id="scaleRange" min="0.5" max="1.6" step="0.05" value="1" />
+        <div class="controls-stack">
+          <div class="controls-row">
+            <div class="control-group">
+              <span>Formato da Marca</span>
+              <div class="segmented" id="variantGroup">
+                <button type="button" class="seg-btn active" data-variant="completa">Logo Completa</button>
+                <button type="button" class="seg-btn" data-variant="monograma">Monograma DL</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span>Escala nos Mockups</span>
+              <div class="scale-box">
+                <input type="range" id="scaleRange" min="0.6" max="1.35" step="0.05" value="1" />
+                <strong id="scaleVal">100%</strong>
+              </div>
+            </div>
           </div>
 
           <div class="control-group">
-            <span>Cor da Logo nos Mocks</span>
-            <div class="filter-btns">
-              <button type="button" class="mode-btn active" data-color="original">Original</button>
-              <button type="button" class="mode-btn" data-color="white">Branca</button>
-              <button type="button" class="mode-btn" data-color="black">Preta</button>
+            <span>Cor da Logo nos Mockups</span>
+            <div class="swatch-picker" id="colorPicker">
+              <button type="button" class="color-chip active" data-color="auto"><span class="dot" style="background: linear-gradient(135deg, #3A3838 50%, #F7F4EF 50%);"></span>Automático</button>
+              <button type="button" class="color-chip" data-color="carvao"><span class="dot" style="background:#3A3838;"></span>Carvão</button>
+              <button type="button" class="color-chip" data-color="greige"><span class="dot" style="background:#8D8076;"></span>Greige</button>
+              <button type="button" class="color-chip" data-color="taupe"><span class="dot" style="background:#A88F7B;"></span>Taupe</button>
+              <button type="button" class="color-chip" data-color="areia"><span class="dot" style="background:#DCCDBD;"></span>Areia</button>
+              <button type="button" class="color-chip" data-color="alabaster"><span class="dot" style="background:#F7F4EF;"></span>Alabaster</button>
+              <button type="button" class="color-chip" data-color="dourada"><span class="dot" style="background:#B89768;"></span>Dourada</button>
+              <button type="button" class="color-chip" data-color="branca"><span class="dot" style="background:#FFFFFF;"></span>Branca</button>
+              <button type="button" class="color-chip" data-color="preta"><span class="dot" style="background:#141414;"></span>Preta</button>
             </div>
           </div>
         </div>
       </div>
 
-      <label class="dropzone" id="dropzone" for="logoInput">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="17 8 12 3 7 8"></polyline>
-          <line x1="12" y1="3" x2="12" y2="15"></line>
-        </svg>
-        <strong id="dropLabel">Clique ou arraste sua logo aqui</strong>
-        <span>PNG transparente, SVG ou WEBP</span>
-        <input type="file" id="logoInput" accept="image/*" hidden />
-      </label>
+      <div class="upload-panel">
+        <label class="dropzone" id="dropzone" for="logoInput">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <strong id="dropLabel">Testar outra imagem (opcional)</strong>
+          <span>Clique ou arraste PNG transparente, SVG ou WEBP</span>
+          <input type="file" id="logoInput" accept="image/*" hidden />
+        </label>
+        <button type="button" class="reset-logo-btn" id="resetLogoBtn">↺ Voltar para a logo oficial da Dra. Dayane</button>
+      </div>
     </header>
 
-    <!-- Grade de 8 Cenários Realistas -->
+    <!-- Seção 1: Download de Todas as Versões Cromáticas -->
+    <div class="section-bar">
+      <div>
+        <h2>Baixar Versões da Logo em PNG</h2>
+        <p>Arquivos recortados em fundo transparente — escolha o formato acima (Logo Completa ou Monograma DL) e baixe na cor desejada.</p>
+      </div>
+    </div>
+
+    <section class="downloads-grid" id="downloadsGrid" aria-label="Versões da logo para download"></section>
+
+    <!-- Seção 2: 12 Mockups Profissionais -->
+    <div class="section-bar">
+      <div>
+        <h2>Aplicações &amp; Mockups Profissionais</h2>
+        <p>Visualização realista em ambiente de consultório, papelaria médica, brindes e canais digitais da Dra. Dayane Lopes.</p>
+      </div>
+    </div>
+
     <main class="mockups-grid">
-
-      <!-- 1. Fachada de Loja -->
+      <!-- 1. Fachada Boutique -->
       <article class="mock-card">
-        <div class="mock-label">Fachada Comercial (ACM + LED) <span>Externo</span></div>
-        <div class="scene scene-storefront">
-          <div class="store-fascia">
-            <img class="injected-logo" alt="Logo na fachada" />
+        <div class="mock-label">Fachada de Clínica Boutique <span>Externo</span></div>
+        <div class="scene scene-facade">
+          <div class="facade-panel">
+            <img class="injected-logo" data-surface="dark" alt="Logo na fachada da clínica" />
           </div>
-          <div class="store-glass"></div>
+          <div class="facade-glass"></div>
         </div>
       </article>
 
-      <!-- 2. Camiseta / Uniforme -->
+      <!-- 2. Placa de Consultório -->
       <article class="mock-card">
-        <div class="mock-label">Uniforme / Camiseta Preta <span>Vestuário</span></div>
-        <div class="scene scene-tshirt">
-          <svg class="tshirt-svg" viewBox="0 0 300 280" fill="none">
-            <path d="M95 25 C115 42 185 42 205 25 L275 62 L248 112 L215 95 L215 262 L85 262 L85 95 L52 112 L25 62 Z" fill="#181b22" stroke="#2d3340" stroke-width="2"/>
-            <path d="M105 28 C125 52 175 52 195 28" stroke="#0f1116" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-          <div class="tshirt-chest-area">
-            <img class="injected-logo" alt="Logo na camiseta" />
-          </div>
-        </div>
-      </article>
-
-      <!-- 3. Cartão de Visita -->
-      <article class="mock-card">
-        <div class="mock-label">Cartão de Visita Premium <span>Papelaria</span></div>
-        <div class="scene scene-card">
-          <div class="business-card-back">
-            <div class="line"></div>
-            <div class="line" style="width: 40%;"></div>
-          </div>
-          <div class="business-card-front">
-            <img class="injected-logo" alt="Logo no cartão de visita" />
+        <div class="mock-label">Placa em Acrílico &amp; Latão <span>Consultório</span></div>
+        <div class="scene scene-plaque">
+          <div class="plaque-plate">
+            <span class="plaque-pin tl"></span>
+            <span class="plaque-pin tr"></span>
+            <span class="plaque-pin bl"></span>
+            <span class="plaque-pin br"></span>
+            <img class="injected-logo" data-surface="light" alt="Logo na placa de consultório" />
           </div>
         </div>
       </article>
 
-      <!-- 4. Caneca Corporativa -->
+      <!-- 3. Jaleco Médico -->
       <article class="mock-card">
-        <div class="mock-label">Caneca Cerâmica Branca <span>Brinde</span></div>
+        <div class="mock-label">Jaleco Médico Bordado <span>Vestuário</span></div>
+        <div class="scene scene-coat">
+          <div class="coat-wrap">
+            <svg class="coat-svg" viewBox="0 0 300 280" fill="none">
+              <defs>
+                <linearGradient id="coatG" x1="0" y1="0" x2="300" y2="280" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="60%" stop-color="#F7F4EF"/>
+                  <stop offset="100%" stop-color="#EAE3DA"/>
+                </linearGradient>
+              </defs>
+              <path d="M96 24 L150 96 L204 24 L276 64 L249 116 L216 98 L216 264 L84 264 L84 98 L51 116 L24 64 Z" fill="url(#coatG)" stroke="#D4C7BA" stroke-width="2"/>
+              <path d="M96 24 L126 88 L150 96 L112 124 L96 72 Z" fill="#EFE8DF" stroke="#B8A99A" stroke-width="1.4"/>
+              <path d="M204 24 L174 88 L150 96 L188 124 L204 72 Z" fill="#EFE8DF" stroke="#B8A99A" stroke-width="1.4"/>
+              <line x1="150" y1="96" x2="150" y2="264" stroke="#D4C7BA" stroke-width="1.6"/>
+              <circle cx="150" cy="142" r="2.8" fill="#A88F7B"/>
+              <circle cx="150" cy="176" r="2.8" fill="#A88F7B"/>
+              <circle cx="150" cy="210" r="2.8" fill="#A88F7B"/>
+              <rect x="159" y="109" width="49" height="44" rx="3" fill="#FCFBF8" stroke="#D4C7BA" stroke-width="1.4"/>
+              <line x1="159" y1="115" x2="208" y2="115" stroke="#B8A99A" stroke-width="1.1"/>
+              <rect x="94" y="182" width="46" height="50" rx="3" fill="#FCFBF8" stroke="#D4C7BA" stroke-width="1.3"/>
+              <rect x="160" y="182" width="46" height="50" rx="3" fill="#FCFBF8" stroke="#D4C7BA" stroke-width="1.3"/>
+            </svg>
+            <div class="coat-pocket">
+              <img class="injected-logo" data-surface="light" alt="Logo no bolso do jaleco" />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Cartão de Visita -->
+      <article class="mock-card">
+        <div class="mock-label">Cartão de Visita Frente &amp; Verso <span>Papelaria</span></div>
+        <div class="scene scene-cards">
+          <div class="card-back-mock">
+            <div>
+              <div class="cb-name">Dra. Dayane Lopes</div>
+              <div class="cb-sub">Obesidad &amp; Metabolismo</div>
+            </div>
+            <div class="cb-lines">
+              <span></span>
+              <span style="width:45%;"></span>
+            </div>
+          </div>
+          <div class="card-front-mock">
+            <img class="injected-logo" data-surface="dark" alt="Logo no cartão de visita" />
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Receituário Médico -->
+      <article class="mock-card">
+        <div class="mock-label">Receituário &amp; Prontuário <span>Papelaria</span></div>
+        <div class="scene scene-rx">
+          <div class="rx-sheet">
+            <div class="rx-head">
+              <div class="rx-logo-box">
+                <img class="injected-logo" data-surface="light" alt="Logo no receituário" />
+              </div>
+              <div class="rx-head-text">
+                <strong>Dra. Dayane Lopes</strong><br>
+                Obesidad &amp; Metabolismo
+              </div>
+            </div>
+            <div class="rx-lines">
+              <span style="width:45%;"></span>
+              <span style="width:100%;"></span>
+              <span style="width:94%;"></span>
+              <span style="width:82%;"></span>
+              <span style="width:90%;"></span>
+              <span style="width:68%;"></span>
+            </div>
+            <div class="rx-foot">
+              <span>Atención Presencial y Telemedicina</span>
+              <span>Firma Médica</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Pasta de Exames -->
+      <article class="mock-card">
+        <div class="mock-label">Pasta de Exames &amp; Laudos <span>Consultório</span></div>
+        <div class="scene scene-folder">
+          <div class="folder-body">
+            <div class="folder-logo-slot">
+              <img class="injected-logo" data-surface="light" alt="Logo na pasta de exames" />
+            </div>
+            <div class="folder-strip">Historia Clínica &amp; Exámenes</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Caneca Cerâmica -->
+      <article class="mock-card">
+        <div class="mock-label">Caneca Cerâmica Fosca <span>Brinde</span></div>
         <div class="scene scene-mug">
-          <div class="mug-wrapper">
+          <div class="mug-wrap">
             <div class="mug-body">
-              <img class="injected-logo" alt="Logo na caneca" />
+              <img class="injected-logo" data-surface="light" alt="Logo na caneca" />
             </div>
             <div class="mug-handle"></div>
           </div>
         </div>
       </article>
 
-      <!-- 5. Perfil Instagram / Mobile -->
+      <!-- 8. Sacola Boutique -->
       <article class="mock-card">
-        <div class="mock-label">Avatar & Perfil Instagram <span>Social Media</span></div>
-        <div class="scene scene-social">
-          <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="ig-header">
-              <div class="ig-avatar-ring">
-                <div class="ig-avatar-inner">
-                  <img class="injected-logo" alt="Logo no perfil" />
-                </div>
-              </div>
-              <div class="ig-stats">
-                <div><strong>128</strong><span>Posts</span></div>
-                <div><strong>4.2k</strong><span>Seguidores</span></div>
-              </div>
-            </div>
-            <div class="ig-bio">
-              <div class="skeleton-line" style="width: 50%;"></div>
-              <div class="skeleton-line" style="width: 82%;"></div>
-            </div>
-            <div class="ig-grid-preview">
-              <div></div><div></div><div></div>
-              <div></div><div></div><div></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6. Outdoor / Painel Urbano -->
-      <article class="mock-card">
-        <div class="mock-label">Outdoor Publicitário <span>Mídia OOH</span></div>
-        <div class="scene scene-billboard">
-          <div class="billboard-pole"></div>
-          <div class="billboard-board">
-            <div class="billboard-logo-zone">
-              <img class="injected-logo" alt="Logo no outdoor" />
-            </div>
-            <div class="billboard-copy">
-              <div class="bar-lg"></div>
-              <div class="bar-md"></div>
-              <div class="bar-cta"></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 7. Sacola Kraft -->
-      <article class="mock-card">
-        <div class="mock-label">Sacola Embalagem Kraft <span>Embalagem</span></div>
+        <div class="mock-label">Sacola Papel Algodão <span>Embalagem</span></div>
         <div class="scene scene-bag">
-          <div class="kraft-bag">
-            <img class="injected-logo" alt="Logo na sacola" />
+          <div class="boutique-bag">
+            <img class="injected-logo" data-surface="light" alt="Logo na sacola" />
           </div>
         </div>
       </article>
 
-      <!-- 8. Website / Notebook -->
+      <!-- 9. Planner / Caderno -->
       <article class="mock-card">
-        <div class="mock-label">Website & Cabeçalho Digital <span>Web</span></div>
-        <div class="scene scene-laptop">
-          <div style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            <div class="laptop-screen">
-              <div class="web-navbar">
-                <div class="web-nav-logo">
-                  <img class="injected-logo" alt="Logo no menu do site" />
+        <div class="mock-label">Planner em Linho Greige <span>Papelaria</span></div>
+        <div class="scene scene-notebook">
+          <div class="notebook-cover">
+            <div class="notebook-elastic"></div>
+            <img class="injected-logo" data-surface="dark" alt="Logo no planner" />
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. Instagram / Social Media -->
+      <article class="mock-card">
+        <div class="mock-label">Perfil Instagram &amp; Feed <span>Social Media</span></div>
+        <div class="scene scene-social">
+          <div class="ig-phone">
+            <div class="ig-notch"></div>
+            <div class="ig-top">
+              <div class="ig-ring">
+                <div class="ig-ring-in">
+                  <img class="injected-logo" data-surface="light" alt="Logo no perfil Instagram" />
                 </div>
-                <div class="web-nav-links">
+              </div>
+              <div class="ig-handle">
+                <strong>Dra. Dayane Lopes</strong>
+                <span>Obesidad &amp; Metabolismo</span>
+              </div>
+            </div>
+            <div class="ig-grid">
+              <div style="background:#EDE5DC;"></div>
+              <div style="background:#DCCDBD;"></div>
+              <div style="background:#F7F4EF;border:1px solid rgba(168,143,123,0.25);"></div>
+              <div style="background:#8D8076;opacity:0.45;"></div>
+              <div style="background:#EDE5DC;"></div>
+              <div style="background:#A88F7B;opacity:0.45;"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. Website / Notebook -->
+      <article class="mock-card">
+        <div class="mock-label">Website &amp; Cabeçalho Digital <span>Web</span></div>
+        <div class="scene scene-web">
+          <div class="laptop-wrap">
+            <div class="laptop-body">
+              <div class="laptop-nav">
+                <div class="laptop-nav-logo">
+                  <img class="injected-logo" data-surface="light" alt="Logo no cabeçalho do site" />
+                </div>
+                <div class="laptop-nav-dots">
                   <span></span><span></span><span></span>
                 </div>
               </div>
-              <div class="web-hero-body">
-                <div class="web-hero-logo">
-                  <img class="injected-logo" alt="Logo no destaque do site" />
+              <div class="laptop-hero">
+                <div class="laptop-hero-logo">
+                  <img class="injected-logo" data-surface="light" alt="Logo no destaque do site" />
                 </div>
-                <div class="web-hero-bar"></div>
+                <div class="laptop-hero-bar"></div>
               </div>
             </div>
             <div class="laptop-base"></div>
@@ -834,86 +1423,172 @@
         </div>
       </article>
 
+      <!-- 12. Crachá / Identificação -->
+      <article class="mock-card">
+        <div class="mock-label">Crachá do Consultório <span>Identificação</span></div>
+        <div class="scene scene-badge">
+          <div class="badge-wrap">
+            <div class="badge-cord"></div>
+            <div class="badge-card">
+              <div class="badge-hole"></div>
+              <div class="badge-logo-slot">
+                <img class="injected-logo" data-surface="light" alt="Logo no crachá" />
+              </div>
+              <div class="badge-name">Dra. Dayane Lopes</div>
+              <div class="badge-role">Obesidad &amp; Metabolismo</div>
+            </div>
+          </div>
+        </div>
+      </article>
     </main>
   </div>
 
   <script>
+    const CORES = [
+      { id: "carvao",    nome: "Carvão",            hex: "#3A3838", previewBg: "#F7F4EF" },
+      { id: "greige",    nome: "Greige (Marca)",    hex: "#8D8076", previewBg: "#F7F4EF" },
+      { id: "taupe",     nome: "Taupe",             hex: "#A88F7B", previewBg: "#F7F4EF" },
+      { id: "dourada",   nome: "Dourado Champagne", hex: "#B89768", previewBg: "#3A3838" },
+      { id: "areia",     nome: "Areia Suave",       hex: "#DCCDBD", previewBg: "#3A3838" },
+      { id: "alabaster", nome: "Alabaster",         hex: "#F7F4EF", previewBg: "#3A3838" },
+      { id: "branca",    nome: "Branca Pura",       hex: "#FFFFFF", previewBg: "#2B2929" },
+      { id: "preta",     nome: "Preta Clássica",    hex: "#141414", previewBg: "#FFFFFF" }
+    ];
+
+    const downloadsGrid = document.getElementById("downloadsGrid");
+    const injectedLogos = document.querySelectorAll(".injected-logo");
+    const scaleRange = document.getElementById("scaleRange");
+    const scaleVal = document.getElementById("scaleVal");
     const logoInput = document.getElementById("logoInput");
     const dropzone = document.getElementById("dropzone");
     const dropLabel = document.getElementById("dropLabel");
-    const scaleRange = document.getElementById("scaleRange");
-    const scaleVal = document.getElementById("scaleVal");
-    const colorBtns = document.querySelectorAll(".mode-btn");
-    const allLogos = document.querySelectorAll(".injected-logo");
+    const resetLogoBtn = document.getElementById("resetLogoBtn");
 
-    // Logo SVG padrão de demonstração antes de subir o arquivo real
-    const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70">
-        <rect x="8" y="11" width="48" height="48" rx="12" fill="#38bdf8"/>
-        <path d="M24 35 L32 25 L40 35 L32 45 Z" fill="#090b10"/>
-        <text x="68" y="44" font-family="Arial, sans-serif" font-weight="bold" font-size="28" fill="#38bdf8">SUA LOGO</text>
-      </svg>
-    `);
+    let currentVariant = "completa"; // "completa" | "monograma"
+    let currentColor = "auto";       // "auto" | id de CORES
+    let customDataUrl = null;
 
-    function aplicarImagemNosMocks(src) {
-      allLogos.forEach((img) => {
-        img.src = src;
+    function caminhoLogo(variant, colorId) {
+      const prefix = variant === "monograma" ? "monograma" : "logo-completa";
+      return `assets/logo-versoes/${prefix}-${colorId}.png`;
+    }
+
+    function renderDownloads() {
+      const isMono = currentVariant === "monograma";
+      const prefixNome = isMono ? "dra-dayane-lopes-monograma" : "dra-dayane-lopes-logo";
+
+      downloadsGrid.innerHTML = CORES.map((cor) => {
+        const src = caminhoLogo(currentVariant, cor.id);
+        const dlName = `${prefixNome}-${cor.id}.png`;
+        return `
+          <article class="dl-card">
+            <div class="dl-preview${isMono ? " is-mono" : ""}" style="background:${cor.previewBg};">
+              <img src="${src}" alt="Dra. Dayane Lopes — ${cor.nome}" loading="lazy" />
+            </div>
+            <div class="dl-meta">
+              <div class="dl-meta-info">
+                <strong>${cor.nome}</strong>
+                <span>${cor.hex} · PNG</span>
+              </div>
+              <div class="dl-actions">
+                <a class="dl-btn" href="${src}" download="${dlName}" title="Baixar ${dlName}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  Baixar
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function atualizarMockups() {
+      injectedLogos.forEach((img) => {
+        if (customDataUrl) {
+          img.src = customDataUrl;
+          if (currentColor === "branca" || currentColor === "alabaster") {
+            img.style.filter = "brightness(0) invert(1)";
+          } else if (currentColor === "preta" || currentColor === "carvao") {
+            img.style.filter = "brightness(0)";
+          } else {
+            img.style.filter = "none";
+          }
+          return;
+        }
+
+        img.style.filter = "none";
+        const surface = img.dataset.surface || "light";
+        let corAplicada = currentColor;
+        if (currentColor === "auto") {
+          corAplicada = surface === "dark" ? "alabaster" : "carvao";
+        }
+        img.src = caminhoLogo(currentVariant, corAplicada);
       });
     }
 
-    // Carrega logo de exemplo inicial
-    aplicarImagemNosMocks(DEFAULT_LOGO_SVG);
-
-    // Leitura do arquivo enviado pelo usuário
-    function processarArquivo(file) {
-      if (!file || !file.type.startsWith("image/")) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        aplicarImagemNosMocks(e.target.result);
-        dropLabel.textContent = `Arquivo carregado: ${file.name}`;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    logoInput.addEventListener("change", (e) => {
-      processarArquivo(e.target.files[0]);
+    document.getElementById("variantGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      document.querySelectorAll("#variantGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentVariant = btn.dataset.variant;
+      customDataUrl = null;
+      resetLogoBtn.classList.remove("visible");
+      dropLabel.textContent = "Testar outra imagem (opcional)";
+      renderDownloads();
+      atualizarMockups();
     });
 
-    // Drag and Drop
-    dropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropzone.classList.add("dragover");
+    document.getElementById("colorPicker").addEventListener("click", (e) => {
+      const btn = e.target.closest(".color-chip");
+      if (!btn) return;
+      document.querySelectorAll("#colorPicker .color-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentColor = btn.dataset.color;
+      atualizarMockups();
     });
 
-    dropzone.addEventListener("dragleave", () => {
-      dropzone.classList.remove("dragover");
-    });
-
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      processarArquivo(e.dataTransfer.files[0]);
-    });
-
-    // Controle de escala em tempo real
     scaleRange.addEventListener("input", (e) => {
       const val = e.target.value;
       document.documentElement.style.setProperty("--logo-scale", val);
       scaleVal.textContent = `${Math.round(val * 100)}%`;
     });
 
-    // Alternador de cor (Original / Branca / Preta)
-    colorBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        colorBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+    function processarArquivo(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        customDataUrl = e.target.result;
+        dropLabel.textContent = `Arquivo carregado: ${file.name}`;
+        resetLogoBtn.classList.add("visible");
+        atualizarMockups();
+      };
+      reader.readAsDataURL(file);
+    }
 
-        document.body.classList.remove("force-white", "force-black");
-        const mode = btn.dataset.color;
-        if (mode === "white") document.body.classList.add("force-white");
-        if (mode === "black") document.body.classList.add("force-black");
-      });
+    logoInput.addEventListener("change", (e) => processarArquivo(e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      processarArquivo(e.dataTransfer.files[0]);
     });
+
+    resetLogoBtn.addEventListener("click", () => {
+      customDataUrl = null;
+      logoInput.value = "";
+      dropLabel.textContent = "Testar outra imagem (opcional)";
+      resetLogoBtn.classList.remove("visible");
+      atualizarMockups();
+    });
+
+    renderDownloads();
+    atualizarMockups();
   </script>
 </body>
 </html>

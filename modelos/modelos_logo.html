@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Capsys — Galeria de Variações de Logo & Mockups Médicos</title>
+  <title>Dra. Dayane Lopes — Galeria de Estudos de Logo &amp; Mockups</title>
+  <link rel="icon" href="../site/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #070a0f;
+      --bg-page: #F7F4EF;
       --logo-zoom: 1;
-      --bg-surface: #101520;
-      --bg-surface-2: #171e2d;
-      --bg-surface-3: #1e273a;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.5);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.22);
-      --accent-contrast: #04101c;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F3EEE7;
+      --bg-surface-3: #EDE5DC;
+      --border: rgba(168, 143, 123, 0.3);
+      --border-hover: rgba(141, 128, 118, 0.65);
+      --text-primary: #3A3838;
+      --text-secondary: #5C5550;
+      --text-muted: #7C746D;
+      --accent: #3A3838;
+      --accent-glow: rgba(168, 143, 123, 0.22);
+      --accent-contrast: #F7F4EF;
       --radius-xl: 20px;
       --radius-lg: 16px;
       --radius-md: 10px;
@@ -33,11 +37,10 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 38%),
-        radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.06), transparent 34%);
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(220, 205, 189, 0.48), transparent 64%);
       color: var(--text-primary);
       min-height: 100vh;
       padding: 18px 14px 72px;
@@ -55,7 +58,7 @@
        PAINEL SUPERIOR / CONTROLES GLOBAIS
     ===================================================================== */
     .control-panel {
-      background: rgba(16, 21, 32, 0.88);
+      background: rgba(252, 251, 248, 0.94);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 18px 20px;
@@ -66,7 +69,7 @@
       position: sticky;
       top: 10px;
       z-index: 50;
-      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 14px 34px -18px rgba(58, 56, 56, 0.16);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
@@ -83,31 +86,33 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      background: #A88F7B;
       flex-shrink: 0;
     }
 
     .brand-title h1 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
     }
 
     .badge-count {
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(220, 205, 189, 0.48);
+      color: #5C5550;
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
@@ -210,13 +215,13 @@
 
     .ctrl-btn:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(220, 205, 189, 0.4);
     }
 
     .ctrl-btn.active {
       background: var(--accent);
       color: var(--accent-contrast);
-      font-weight: 700;
+      font-weight: 600;
       box-shadow: 0 2px 10px var(--accent-glow);
     }
 
@@ -237,13 +242,13 @@
       display: flex;
       flex-direction: column;
       transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-      box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 8px 24px -16px rgba(58, 56, 56, 0.14);
     }
 
     .logo-card:hover {
       border-color: var(--border-hover);
       transform: translateY(-2px);
-      box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.95);
+      box-shadow: 0 18px 34px -18px rgba(58, 56, 56, 0.22);
     }
 
     .card-header {
@@ -253,12 +258,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.015);
+      background: #FCFBF8;
     }
 
     .file-name {
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
@@ -271,9 +276,9 @@
 
     .card-tag {
       font-size: 0.69rem;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #8C7461;
+      background: rgba(220, 205, 189, 0.45);
+      border: 1px solid var(--border);
       padding: 2px 8px;
       border-radius: 6px;
       font-weight: 600;
@@ -322,17 +327,17 @@
     }
 
     .preview-stage.bg-black {
-      background-color: #050608;
-      background-image: radial-gradient(circle at 50% 50%, #10141e 0%, #050608 100%);
+      background-color: #3A3838;
+      background-image: radial-gradient(circle at 50% 50%, #474443 0%, #2B2929 100%);
     }
-    .preview-stage.bg-white { background-color: #ffffff; }
+    .preview-stage.bg-white { background-color: #FCFBF8; }
     .preview-stage.bg-checker {
-      background-color: #1e2433;
+      background-color: #F7F4EF;
       background-image:
-        linear-gradient(45deg, #131824 25%, transparent 25%),
-        linear-gradient(-45deg, #131824 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #131824 75%),
-        linear-gradient(-45deg, transparent 75%, #131824 75%);
+        linear-gradient(45deg, #E7DED4 25%, transparent 25%),
+        linear-gradient(-45deg, #E7DED4 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #E7DED4 75%),
+        linear-gradient(-45deg, transparent 75%, #E7DED4 75%);
       background-size: 20px 20px;
       background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     }
@@ -410,7 +415,7 @@
     ===================================================================== */
     .preview-stage.mode-prontuario {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 30%, #334155 0%, #0f172a 100%) !important;
+      background: radial-gradient(circle at 50% 30%, #EFE7DE 0%, #DCCDBD 100%) !important;
       padding: 18px;
     }
     .preview-stage.mode-prontuario .prop-prontuario {
@@ -418,15 +423,15 @@
       flex-direction: column;
       width: 80%;
       height: 94%;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #FCFBF8 100%);
       border-radius: 6px;
       box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.55),
-        -4px 4px 0 rgba(226, 232, 240, 0.55);
+        0 18px 34px rgba(58, 56, 56, 0.16),
+        -4px 4px 0 rgba(220, 205, 189, 0.7);
       padding: 14px 16px;
-      color: #334155;
+      color: #3A3838;
       position: relative;
-      border-top: 5px solid #0284c7;
+      border-top: 5px solid #A88F7B;
     }
     .pront-header {
       display: flex;
@@ -456,7 +461,7 @@
       font-size: 0.6rem;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: #0284c7;
+      color: #8C7461;
       text-transform: uppercase;
     }
     .pront-doc-sub {
@@ -507,7 +512,7 @@
     ===================================================================== */
     .preview-stage.mode-pasta {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 45% 35%, #334155 0%, #0f172a 100%) !important;
+      background: radial-gradient(circle at 45% 35%, #F2EAE1 0%, #DCCDBD 100%) !important;
       padding: 18px;
     }
     .preview-stage.mode-pasta .prop-pasta {
@@ -517,29 +522,29 @@
       justify-content: center;
       width: 72%;
       height: 88%;
-      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+      background: linear-gradient(145deg, #ffffff 0%, #F7F4EF 100%);
       border-radius: 4px 12px 12px 4px;
       box-shadow:
-        -8px 0 0 #0284c7,
-        -10px 4px 18px rgba(0, 0, 0, 0.4),
-        0 20px 36px rgba(0, 0, 0, 0.55);
+        -8px 0 0 #8D8076,
+        -10px 4px 18px rgba(58, 56, 56, 0.16),
+        0 18px 30px rgba(58, 56, 56, 0.18);
       padding: 20px;
       position: relative;
     }
     .preview-stage.mode-pasta .prop-pasta::before {
-      content: "EXAMES & LAUDOS";
+      content: "EXÁMENES";
       position: absolute;
       right: -14px;
       top: 22px;
       writing-mode: vertical-rl;
-      background: #0284c7;
-      color: #ffffff;
+      background: #3A3838;
+      color: #F7F4EF;
       font-size: 0.48rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       padding: 10px 4px;
       border-radius: 0 6px 6px 0;
-      box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: 4px 6px 12px rgba(58, 56, 56, 0.2);
     }
     .pasta-logo-slot {
       width: 68%;
@@ -623,7 +628,7 @@
     ===================================================================== */
     .preview-stage.mode-caderno {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #475569 0%, #0f172a 100%) !important;
+      background: radial-gradient(circle at 50% 35%, #F2EAE1 0%, #D9C9B8 100%) !important;
     }
     .preview-stage.mode-caderno .prop-caderno {
       display: flex;
@@ -633,14 +638,14 @@
       width: 64%;
       height: 84%;
       background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
-        linear-gradient(135deg, #1e293b 0%, #090d16 100%);
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #8D8076 0%, #6E6259 100%);
       border-radius: 4px 14px 14px 4px;
       box-shadow:
-        -9px 0 0 #05070c,
-        0 24px 40px rgba(0, 0, 0, 0.65),
-        inset 3px 0 12px rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+        -9px 0 0 #534A43,
+        0 20px 34px rgba(58, 56, 56, 0.25),
+        inset 3px 0 12px rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 20px;
       position: relative;
     }
@@ -650,8 +655,8 @@
       top: 0;
       bottom: 0;
       width: 9px;
-      background: linear-gradient(90deg, #0369a1, #38bdf8, #0284c7);
-      box-shadow: -3px 0 8px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(90deg, #DCCDBD, #EDE5DC, #CBB9A6);
+      box-shadow: -3px 0 8px rgba(58, 56, 56, 0.22);
     }
     .caderno-logo-slot {
       width: 68%;
@@ -720,7 +725,7 @@
     ===================================================================== */
     .preview-stage.mode-jaleco {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #334155 0%, #0f172a 100%) !important;
+      background: radial-gradient(circle at 50% 35%, #F2EAE1 0%, #DCCDBD 100%) !important;
       padding: 14px;
     }
     .preview-stage.mode-jaleco .prop-jaleco {
@@ -773,7 +778,7 @@
     ===================================================================== */
     .preview-stage.mode-cracha {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 25%, #334155 0%, #0f172a 100%) !important;
+      background: radial-gradient(circle at 50% 25%, #F2EAE1 0%, #DCCDBD 100%) !important;
     }
     .preview-stage.mode-cracha .prop-cracha {
       display: flex;
@@ -787,18 +792,18 @@
     .cracha-cord {
       width: 14px;
       height: 36px;
-      background: linear-gradient(90deg, #0369a1, #38bdf8, #0369a1);
+      background: linear-gradient(90deg, #8D8076, #A88F7B, #8D8076);
       border-radius: 0 0 4px 4px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 10px rgba(58, 56, 56, 0.2);
       position: relative;
       z-index: 2;
     }
     .cracha-card {
       width: 56%;
       flex: 1;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #FCFBF8 100%);
       border-radius: 12px;
-      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 32px rgba(58, 56, 56, 0.16);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -806,7 +811,7 @@
       padding: 16px 14px 14px;
       margin-top: -8px;
       position: relative;
-      border-top: 8px solid #0284c7;
+      border-top: 8px solid #3A3838;
     }
     .cracha-slot-hole {
       width: 30px;
@@ -828,8 +833,8 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: #cbd5e1;
-      border: 2px solid #0284c7;
+      background: #EDE5DC;
+      border: 2px solid #A88F7B;
       margin-bottom: 8px;
     }
     .cracha-bar {
@@ -850,7 +855,7 @@
     ===================================================================== */
     .preview-stage.mode-placa {
       aspect-ratio: 1 / 1;
-      background: linear-gradient(145deg, #475569 0%, #334155 48%, #1e293b 100%) !important;
+      background: linear-gradient(145deg, #EDE5DC 0%, #DCCDBD 100%) !important;
       padding: 20px;
     }
     .preview-stage.mode-placa .prop-placa {
@@ -859,12 +864,12 @@
       justify-content: center;
       width: 90%;
       height: 54%;
-      background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(15,23,42,0.72) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(247,244,239,0.82) 100%);
+      border: 1px solid rgba(168, 143, 123, 0.35);
       border-radius: 10px;
       box-shadow:
-        0 24px 38px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        0 20px 34px rgba(58, 56, 56, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
       padding: 22px 28px;
       position: relative;
@@ -887,7 +892,7 @@
     ===================================================================== */
     .preview-stage.mode-app {
       aspect-ratio: 1 / 1;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%) !important;
+      background: linear-gradient(135deg, #EFE7DE 0%, #DCCDBD 100%) !important;
     }
     .preview-stage.mode-app .prop-app {
       display: flex;
@@ -900,9 +905,9 @@
       width: 146px;
       height: 146px;
       border-radius: 34px;
-      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+      background: linear-gradient(145deg, #ffffff 0%, #F7F4EF 100%);
       box-shadow:
-        0 24px 44px rgba(0, 0, 0, 0.6),
+        0 20px 36px rgba(58, 56, 56, 0.16),
         inset 0 2px 0 rgba(255, 255, 255, 0.9);
       display: flex;
       align-items: center;
@@ -913,9 +918,8 @@
     .app-label {
       font-size: 0.78rem;
       font-weight: 600;
-      color: #f8fafc;
+      color: #3A3838;
       letter-spacing: 0.02em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
     }
 
     /* =====================================================================
@@ -924,7 +928,7 @@
     .card-controls {
       padding: 12px 14px;
       border-top: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.22);
+      background: #FCFBF8;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -988,7 +992,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(4, 7, 12, 0.94);
+      background: rgba(247, 244, 239, 0.96);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       display: none;
@@ -1062,7 +1066,7 @@
       height: 46px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: rgba(16, 21, 32, 0.9);
+      background: var(--bg-surface);
       color: var(--text-primary);
       font-size: 1.35rem;
       cursor: pointer;
@@ -1107,7 +1111,7 @@
       justify-content: center;
       gap: 10px;
       padding: 12px 14px;
-      background: rgba(16, 21, 32, 0.9);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
     }
@@ -1144,7 +1148,7 @@
       <div class="panel-top">
         <div class="brand-title">
           <span class="brand-dot"></span>
-          <h1>Capsys — Variações de Logo & Mockups</h1>
+          <h1>Dra. Dayane Lopes — Estudos de Logo &amp; Mockups</h1>
           <span class="badge-count" id="totalBadge">59 arquivos</span>
         </div>
 
@@ -1282,8 +1286,8 @@
                 <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
               </div>
               <div class="pront-doc-info">
-                <span class="pront-doc-title">Prontuário Clínico</span>
-                <span class="pront-doc-sub">CRM • Atendimento Especializado</span>
+                <span class="pront-doc-title">Dra. Dayane Lopes</span>
+                <span class="pront-doc-sub">Obesidad &amp; Metabolismo</span>
               </div>
             </div>
             <div class="pront-patient-box">
@@ -1400,7 +1404,7 @@
             <div class="app-icon-box">
               <img class="logo-img color-black" src="${caminhoCompleto}" alt="" loading="lazy" />
             </div>
-            <span class="app-label">Capsys</span>
+            <span class="app-label">Dra. Dayane</span>
           </div>
         </div>
       `;

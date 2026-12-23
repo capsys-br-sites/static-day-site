@@ -2,7 +2,7 @@
 
 **Especialidade:** Obesidad & Metabolismo (Obesidad y Salud Metabólica)  
 **Estética:** *Quiet Luxury* — Minimalista, Sofisticada e Orgânica  
-**Arquivos de Apresentação:** [`identidade-visual.html`](./identidade-visual.html) · [`index.html`](./index.html) · [`links.html`](./links.html)
+**Arquivos de Apresentação:** [`../modelos/identidade-visual.html`](../modelos/identidade-visual.html) · [`index.html`](./index.html) · [`links.html`](./links.html)
 
 ---
 
@@ -173,7 +173,6 @@ site/
 ├── script.js                     # Interações (menu mobile, FAQ, scroll reveal)
 ├── links.html                    # Página de Links (Bio)
 ├── links.css                     # Estilos da página de Links
-├── identidade-visual.html        # Apresentação interativa da marca para envio ao cliente
 ├── manual-identidade-visual.md   # Este documento técnico de identidade visual
 ├── site.webmanifest              # Configuração PWA com nova paleta e ícones
 ├── favicon.ico                   # Favicon multi-resolução

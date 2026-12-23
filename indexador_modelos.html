@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Capsys — Catálogo de Modelos de Site</title>
+  <title>Capsys — Portal do Projeto | Dra. Dayane Lopes</title>
+  <link rel="icon" href="site/favicon.ico" sizes="any" />
   <style>
     :root {
       --bg-primary: #090b10;
@@ -27,21 +28,21 @@
     }
 
     [data-theme="light"] {
-      --bg-primary: #f4f7fb;
-      --bg-surface: #ffffff;
-      --bg-surface-hover: #f8fafc;
-      --bg-overlay: rgba(244, 247, 251, 0.96);
-      --grid-line: rgba(15, 23, 42, 0.035);
-      --border-subtle: rgba(15, 23, 42, 0.09);
-      --border-hover: rgba(2, 132, 199, 0.45);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --brand-gradient: linear-gradient(135deg, #0f172a 30%, #475569 100%);
-      --accent: #0284c7;
-      --accent-contrast: #ffffff;
-      --accent-glow: rgba(2, 132, 199, 0.14);
-      --card-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.08), 0 0 18px -4px var(--accent-glow);
+      --bg-primary: #F7F4EF;
+      --bg-surface: #FCFBF8;
+      --bg-surface-hover: #FFFFFF;
+      --bg-overlay: rgba(247, 244, 239, 0.96);
+      --grid-line: rgba(168, 143, 123, 0.08);
+      --border-subtle: rgba(168, 143, 123, 0.28);
+      --border-hover: rgba(141, 128, 118, 0.6);
+      --text-primary: #3A3838;
+      --text-secondary: #5C5550;
+      --text-muted: #7C746D;
+      --brand-gradient: linear-gradient(135deg, #3A3838 30%, #8D8076 100%);
+      --accent: #3A3838;
+      --accent-contrast: #F7F4EF;
+      --accent-glow: rgba(168, 143, 123, 0.18);
+      --card-shadow: 0 12px 28px -10px rgba(58, 56, 56, 0.1), 0 0 18px -6px var(--accent-glow);
     }
 
     * {
@@ -469,19 +470,19 @@ body {
     <header>
       <div class="brand-bar">
         <div class="logo-slot" title="Logo Capsys">
-          <img src="assets/logo-capsys.webp" alt="Logo Capsys" />
+          <img src="modelos/assets/logo-capsys.webp" alt="Logo Capsys" />
         </div>
         <h1 class="brand-name">Capsys</h1>
       </div>
 
       <p class="subtitle">
-        Selecione abaixo um dos modelos demonstrativos para visualizar o layout, recursos e navegação em uma nova aba.
+        Central de entregas do projeto: acesse abaixo o site oficial, a página de links, a identidade visual, os mockups com download da logo e os estudos criativos. Cada item abre em uma nova aba.
       </p>
 
       <!-- ESPAÇO PARA O NOME DO CLIENTE: Edite a constante NOME_CLIENTE no JavaScript ou direto aqui -->
       <div class="client-badge" id="clientContainer">
         <span class="client-dot"></span>
-        <span>Preparado para: <strong id="clientNameDisplay">Nome do Cliente</strong></span>
+        <span>Preparado para: <strong id="clientNameDisplay">Dra. Dayane Lopes</strong></span>
       </div>
     </header>
 
@@ -535,41 +536,36 @@ body {
      * 1. NOME DO CLIENTE
      * Altere aqui ou passe via URL (?cliente=Nome+da+Empresa)
      */
-    const NOME_CLIENTE = "Nome do Cliente";
+    const NOME_CLIENTE = "Dra. Dayane Lopes";
 
     /**
-     * 2. CONFIGURAÇÃO DOS MODELOS DE SITE
+     * 2. CONFIGURAÇÃO DAS PÁGINAS E MODELOS DO PROJETO
      */
     const MODELOS_CAPSYS = [
       {
-        titulo: "Institucional Corporativo",
-        descricao: "Layout moderno com apresentação de serviços, números da empresa, equipe e formulário de contato integrado.",
-        url: "https://exemplo.com/modelo-corporativo"
+        titulo: "Site Oficial — Página Principal (Home)",
+        descricao: "Leva ao site institucional completo da Dra. Dayane Lopes (Obesidad & Metabolismo), em espanhol, com a nova paleta de cores, logo oficial, foto principal saindo do arco, especialidades, jornada do paciente, FAQ e contato.",
+        url: "site/index.html"
       },
       {
-        titulo: "Landing Page de Alta Conversão",
-        descricao: "Página única focada em captação de leads, prova social, comparativo de planos e chamada direta para WhatsApp.",
-        url: "https://exemplo.com/modelo-landing"
+        titulo: "Página de Links (Bio Instagram & WhatsApp)",
+        descricao: "Leva à página de links rápidos para redes sociais, com foto de perfil, atalho principal de agendamento, links para as seções do site oficial e logo completa no rodapé.",
+        url: "site/links.html"
       },
       {
-        titulo: "Clínica & Saúde Especializada",
-        descricao: "Design limpo e acolhedor com especialidades médicas, corpo clínico, convênios atendidos e agendamento rápido.",
-        url: "https://exemplo.com/modelo-clinica"
+        titulo: "Manual & Apresentação de Identidade Visual",
+        descricao: "Leva à apresentação da marca para a cliente: paleta oficial completa (regra 60-30-10 com cópia de cores), versões da logo em todos os fundos, composições à esquerda/direita/texto, tipografia e aplicações em papelaria.",
+        url: "modelos/identidade-visual.html"
       },
       {
-        titulo: "Escritório de Advocacia & Consultoria",
-        descricao: "Visual sóbrio e de autoridade com áreas de atuação, artigos jurídicos e canal direto de atendimento.",
-        url: "https://exemplo.com/modelo-advocacia"
+        titulo: "Estúdio de Mockups & Download da Logo Oficial",
+        descricao: "Leva ao painel interativo com a logo oficial da Dra. Dayane em 8 variações de cor (Logo Completa e Monograma DL), opção de download individual em PNG transparente, 12 mockups profissionais de consultório e upload para testes.",
+        url: "modelos/teste_upload_imagens.html"
       },
       {
-        titulo: "Catálogo Digital & Vitrine de Produtos",
-        descricao: "Exibição organizada de produtos com filtro rápido e botão de pedido direto sem checkout complexo.",
-        url: "https://exemplo.com/modelo-catalogo"
-      },
-      {
-        titulo: "Restaurante, Delivery & Cardápio",
-        descricao: "Cardápio interativo otimizado para celular com fotos em destaque, horários de funcionamento e localização.",
-        url: "https://exemplo.com/modelo-gastronomia"
+        titulo: "Galeria de Estudos Anteriores de Logo (59 Opções)",
+        descricao: "Leva ao catálogo histórico com os 59 modelos exploratórios de logo testados no processo criativo, com visualização em mockups médicos (jaleco, prontuário, pasta, placa, cartão), controle de zoom, filtro e tela cheia.",
+        url: "modelos/modelos_logo.html"
       }
     ];
 
@@ -623,7 +619,7 @@ body {
       localStorage.setItem("capsys-theme", tema);
     }
 
-    const temaSalvo = localStorage.getItem("capsys-theme") || "dark";
+    const temaSalvo = localStorage.getItem("capsys-theme") || "light";
     aplicarTema(temaSalvo);
 
     themeToggleBtn.addEventListener("click", () => {

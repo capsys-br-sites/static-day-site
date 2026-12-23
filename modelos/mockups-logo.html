@@ -65,13 +65,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px 30px;
+      padding: 28px 32px;
       margin-bottom: 28px;
       box-shadow: 0 12px 34px rgba(58, 56, 56, 0.05);
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 28px;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
     .client-eyebrow {
@@ -112,7 +111,7 @@
       font-size: 0.88rem;
       line-height: 1.68;
       margin-bottom: 20px;
-      max-width: 620px;
+      max-width: 760px;
     }
 
     .controls-stack {
@@ -236,76 +235,6 @@
       color: var(--charcoal);
       min-width: 38px;
       text-align: right;
-    }
-
-    /* Dropzone de Upload Opcional */
-    .upload-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .dropzone {
-      border: 1.5px dashed rgba(141, 128, 118, 0.55);
-      border-radius: 14px;
-      background: var(--alabaster);
-      padding: 24px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .dropzone:hover, .dropzone.dragover {
-      background: var(--sand-soft);
-      border-color: var(--charcoal);
-    }
-
-    .dropzone svg {
-      width: 28px;
-      height: 28px;
-      color: var(--greige-dark);
-    }
-
-    .dropzone strong {
-      font-size: 0.84rem;
-      color: var(--charcoal);
-      font-weight: 600;
-    }
-
-    .dropzone span {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .reset-logo-btn {
-      display: none;
-      align-self: center;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--charcoal);
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .reset-logo-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .reset-logo-btn:hover {
-      background: var(--charcoal);
-      color: var(--alabaster);
     }
 
     /* =====================================================================
@@ -1124,7 +1053,7 @@
     }
 
     @media (max-width: 860px) {
-      .studio-header { grid-template-columns: 1fr; padding: 22px 20px; }
+      .studio-header { padding: 22px 20px; }
     }
 
     @media (max-width: 640px) {
@@ -1141,7 +1070,7 @@
         <span class="client-eyebrow">Dra. Dayane Lopes · Obesidad &amp; Metabolismo</span>
         <h1>Estúdio de Mockups &amp; <em>Versões da Logo</em></h1>
         <p>
-          Explore a logo oficial da <strong>Dra. Dayane Lopes</strong> em todas as cores da paleta, visualize 12 aplicações profissionais de consultório e papelaria e faça o download das versões em PNG transparente. Se quiser, você também pode arrastar outra imagem ao lado para testar.
+          Explore a logo oficial da <strong>Dra. Dayane Lopes</strong> em todas as cores da paleta, visualize 12 aplicações profissionais de consultório e papelaria e faça o download individual das versões em PNG transparente.
         </p>
 
         <div class="controls-stack">
@@ -1178,20 +1107,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="upload-panel">
-        <label class="dropzone" id="dropzone" for="logoInput">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
-          <strong id="dropLabel">Testar outra imagem (opcional)</strong>
-          <span>Clique ou arraste PNG transparente, SVG ou WEBP</span>
-          <input type="file" id="logoInput" accept="image/*" hidden />
-        </label>
-        <button type="button" class="reset-logo-btn" id="resetLogoBtn">↺ Voltar para a logo oficial da Dra. Dayane</button>
       </div>
     </header>
 
@@ -1459,14 +1374,9 @@
     const injectedLogos = document.querySelectorAll(".injected-logo");
     const scaleRange = document.getElementById("scaleRange");
     const scaleVal = document.getElementById("scaleVal");
-    const logoInput = document.getElementById("logoInput");
-    const dropzone = document.getElementById("dropzone");
-    const dropLabel = document.getElementById("dropLabel");
-    const resetLogoBtn = document.getElementById("resetLogoBtn");
 
     let currentVariant = "completa"; // "completa" | "monograma"
     let currentColor = "auto";       // "auto" | id de CORES
-    let customDataUrl = null;
 
     function caminhoLogo(variant, colorId) {
       const prefix = variant === "monograma" ? "monograma" : "logo-completa";
@@ -1508,19 +1418,6 @@
 
     function atualizarMockups() {
       injectedLogos.forEach((img) => {
-        if (customDataUrl) {
-          img.src = customDataUrl;
-          if (currentColor === "branca" || currentColor === "alabaster") {
-            img.style.filter = "brightness(0) invert(1)";
-          } else if (currentColor === "preta" || currentColor === "carvao") {
-            img.style.filter = "brightness(0)";
-          } else {
-            img.style.filter = "none";
-          }
-          return;
-        }
-
-        img.style.filter = "none";
         const surface = img.dataset.surface || "light";
         let corAplicada = currentColor;
         if (currentColor === "auto") {
@@ -1536,9 +1433,6 @@
       document.querySelectorAll("#variantGroup .seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentVariant = btn.dataset.variant;
-      customDataUrl = null;
-      resetLogoBtn.classList.remove("visible");
-      dropLabel.textContent = "Testar outra imagem (opcional)";
       renderDownloads();
       atualizarMockups();
     });
@@ -1556,35 +1450,6 @@
       const val = e.target.value;
       document.documentElement.style.setProperty("--logo-scale", val);
       scaleVal.textContent = `${Math.round(val * 100)}%`;
-    });
-
-    function processarArquivo(file) {
-      if (!file || !file.type.startsWith("image/")) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        customDataUrl = e.target.result;
-        dropLabel.textContent = `Arquivo carregado: ${file.name}`;
-        resetLogoBtn.classList.add("visible");
-        atualizarMockups();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    logoInput.addEventListener("change", (e) => processarArquivo(e.target.files[0]));
-    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      processarArquivo(e.dataTransfer.files[0]);
-    });
-
-    resetLogoBtn.addEventListener("click", () => {
-      customDataUrl = null;
-      logoInput.value = "";
-      dropLabel.textContent = "Testar outra imagem (opcional)";
-      resetLogoBtn.classList.remove("visible");
-      atualizarMockups();
     });
 
     renderDownloads();

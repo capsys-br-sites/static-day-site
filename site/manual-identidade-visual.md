@@ -1,6 +1,6 @@
 # Manual de Identidade Visual & Guia de Estilos — Dra. Dayane Lopes
 
-**Especialidade:** Obesidade & Metabolismo (Obesidad y Salud Metabólica)  
+**Especialidade:** Obesidad & Metabolismo (Obesidad y Salud Metabólica)  
 **Estética:** *Quiet Luxury* — Minimalista, Sofisticada e Orgânica  
 **Arquivos de Apresentação:** [`identidade-visual.html`](./identidade-visual.html) · [`index.html`](./index.html) · [`links.html`](./links.html)
 
@@ -87,7 +87,7 @@ A composição tipográfica combina três famílias do Google Fonts que conversa
    - **Diretriz:** Em rótulos pequenos em caixa alta (`uppercase`), aplicar `letter-spacing` generoso (`0.14em` a `0.22em`).
 
 3. **Shippori Mincho** (`--font-editorial`) — *Serifada Editorial Delicada*
-   - **Onde usar:** Aplicações especiais e microdetalhes de assinatura — numeração de etapas (`01`, `02`, `03`, `04`), selos de matrícula (`M.N. 000000 · AR`) e detalhes minimalistas de papelaria.
+   - **Onde usar:** Aplicações especiais e microdetalhes de assinatura — numeração de etapas (`01`, `02`, `03`, `04`), selos editoriais e detalhes minimalistas de papelaria.
    - **Pesos recomendados:** `400` e `500`.
 
 ### 3.2. Escala Tipográfica do Site
@@ -112,7 +112,7 @@ A composição tipográfica combina três famílias do Google Fonts que conversa
 A logo oficial é composta por três elementos harmonizados:
 1. **Monograma `DL`:** traço contínuo, orgânico e minimalista com ponto superior delicado.
 2. **Assinatura Principal:** `DRA. DAYANE LOPES` em serifada contemporânea de alto contraste.
-3. **Subtítulo Institucional:** `OBESIDADE & METABOLISMO` em caixa alta sem serifa com amplo espaçamento entre letras.
+3. **Subtítulo Institucional:** `OBESIDAD & METABOLISMO` (em espanhol) em caixa alta sem serifa com amplo espaçamento entre letras.
 
 ### 4.2. Inventário de Arquivos (`site/assets/img/`)
 
@@ -143,7 +143,7 @@ A logo oficial é composta por três elementos harmonizados:
   - Não distorcer proporções (esticar horizontal ou verticalmente).
   - Não aplicar sombras pesadas, brilhos neon ou gradientes chamativos sobre o traço da logo.
   - Não aplicar a logo escura (`#3A3838`) diretamente sobre fundos escuros ou fotos muito escuras sem contraste.
-  - Não usar a logo completa em tamanhos minúsculos (ex.: `< 120px` de largura), onde `OBESIDADE & METABOLISMO` perde legibilidade — nesses casos, usar o **Monograma `DL`**.
+  - Não usar a logo completa em tamanhos minúsculos (ex.: `< 120px` de largura), onde `OBESIDAD & METABOLISMO` perde legibilidade — nesses casos, usar o **Monograma `DL`**.
 
 ---
 

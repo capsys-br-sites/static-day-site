@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identidade Visual &amp; Manual da Marca | Dra. Dayane Lopes</title>
+  <meta name="description" content="Apresentação completa da identidade visual, paleta de cores, tipografia, variações e aplicações da logo da Dra. Dayane Lopes — Obesidade &amp; Metabolismo.">
+  <meta name="theme-color" content="#F7F4EF">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/icons/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ========================================================================
+       APRESENTAÇÃO DE IDENTIDADE VISUAL — DRA. DAYANE LOPES
+       ======================================================================== */
+    :root {
+      --alabaster: #F7F4EF;
+      --alabaster-light: #FCFBF8;
+      --sand: #DCCDBD;
+      --sand-soft: #EDE5DC;
+      --taupe: #A88F7B;
+      --taupe-dark: #8C7461;
+      --greige: #8D8076;
+      --greige-dark: #74685F;
+      --charcoal: #3A3838;
+      --charcoal-deep: #2B2929;
+      --text-secondary: #5C5550;
+      --text-muted: #787069;
+      --border: rgba(168, 143, 123, 0.3);
+      --white: #FFFFFF;
+
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-editorial: 'Shippori Mincho', Georgia, serif;
+
+      --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--alabaster);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ========================================================================
+       CAPA EDITORIAL (HERO)
+       ======================================================================== */
+    .cover {
+      padding: 5.5rem 0 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 0%, rgba(220, 205, 189, 0.58) 0%, rgba(247, 244, 239, 0) 68%),
+        var(--alabaster);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 520px;
+      height: 520px;
+      background: url('assets/img/logo/logo-monograma-greige.png') no-repeat center / contain;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+      background: rgba(220, 205, 189, 0.36);
+      border: 1px solid var(--border);
+      padding: 0.36rem 0.95rem;
+      border-radius: 9999px;
+      margin-bottom: 1.85rem;
+    }
+
+    .cover-logo {
+      width: min(360px, 82%);
+      height: auto;
+      margin: 0 auto 2rem;
+    }
+
+    .cover h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--charcoal);
+      margin-bottom: 1.1rem;
+    }
+
+    .cover h1 em {
+      color: var(--greige);
+      font-style: italic;
+    }
+
+    .cover p {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto 2.2rem;
+      line-height: 1.8;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem 2rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .cover-meta strong {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    /* ========================================================================
+       SEÇÕES PADRÃO
+       ======================================================================== */
+    .section {
+      padding: 5.25rem 0;
+    }
+
+    .section-alt {
+      background: var(--alabaster-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-sand {
+      background: var(--sand-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-dark {
+      background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-deep) 100%);
+      color: var(--alabaster);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-editorial);
+      font-size: 0.86rem;
+      letter-spacing: 0.16em;
+      color: var(--taupe-dark);
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-dark .section-num {
+      color: var(--sand);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--charcoal);
+    }
+
+    .section-dark .section-title {
+      color: var(--alabaster);
+    }
+
+    .section-desc {
+      max-width: 520px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .section-dark .section-desc {
+      color: rgba(247, 244, 239, 0.74);
+    }
+
+    .sub-heading {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin: 3.25rem 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .sub-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-dark .sub-heading {
+      color: var(--alabaster);
+    }
+
+    .section-dark .sub-heading::after {
+      background: rgba(220, 205, 189, 0.2);
+    }
+
+    /* ========================================================================
+       1. PALETA DE CORES & REGRA 60-30-10
+       ======================================================================== */
+    .ratio-card {
+      background: var(--alabaster-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .ratio-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ratio-label-row strong {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .ratio-label-row span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .ratio-bar {
+      display: flex;
+      height: 54px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 1.15rem;
+    }
+
+    .ratio-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 0.5rem;
+      text-align: center;
+    }
+
+    .ratio-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .ratio-legend-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--charcoal);
+      margin-bottom: 0.2rem;
+    }
+
+    .ratio-legend-item p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Cartões da Paleta Principal */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.2rem;
+    }
+
+    .swatch-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(58, 56, 56, 0.09);
+      border-color: var(--taupe);
+    }
+
+    .swatch-color {
+      height: 155px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(58, 56, 56, 0.06);
+    }
+
+    .swatch-badge {
+      font-family: var(--font-editorial);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--charcoal);
+    }
+
+    .swatch-copy-hint {
+      font-size: 0.72rem;
+      opacity: 0.75;
+      transition: opacity 0.2s ease;
+    }
+
+    .swatch-card:hover .swatch-copy-hint {
+      opacity: 1;
+    }
+
+    .swatch-info {
+      padding: 1.1rem 1.05rem 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .swatch-name {
+      font-family: var(--font-heading);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.15;
+    }
+
+    .swatch-codes {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--taupe-dark);
+    }
+
+    .swatch-rgb {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .swatch-role {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-top: 0.35rem;
+    }
+
+    /* Tons Auxiliares */
+    .support-palette {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.9rem;
+    }
+
+    .mini-swatch {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-swatch:hover {
+      border-color: var(--taupe);
+      transform: translateY(-2px);
+    }
+
+    .mini-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(58, 56, 56, 0.12);
+    }
+
+    .mini-swatch strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--charcoal);
+    }
+
+    .mini-swatch span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Combinações de Contraste */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .contrast-box {
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.35rem;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 165px;
+    }
+
+    .contrast-box h4 {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .contrast-box p {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    .contrast-tag {
+      margin-top: 1rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    /* ========================================================================
+       2. TODAS AS VERSÕES DA LOGO EM DIFERENTES FUNDOS
+       ======================================================================== */
+    .logo-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .logo-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .logo-stage {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-canvas {
+      min-height: 230px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .logo-canvas img.full-logo {
+      width: 245px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .logo-canvas img.mono-logo {
+      height: 112px;
+      width: auto;
+    }
+
+    .logo-caption {
+      padding: 0.9rem 1.2rem;
+      background: var(--alabaster-light);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .logo-caption strong {
+      font-size: 0.8rem;
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .logo-caption span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Fundos das Variações */
+    .bg-alabaster { background-color: var(--alabaster); }
+    .bg-white { background-color: var(--white); }
+    .bg-sand { background-color: var(--sand); }
+    .bg-sand-soft { background-color: var(--sand-soft); }
+    .bg-taupe { background-color: var(--taupe); }
+    .bg-greige { background-color: var(--greige); }
+    .bg-charcoal { background-color: var(--charcoal); }
+    .bg-charcoal-deep { background-color: var(--charcoal-deep); }
+
+    /* ========================================================================
+       3. COMPOSIÇÕES, ALINHAMENTOS (ESQUERDA, DIREITA, TEXTO, VERTICAL)
+       ======================================================================== */
+    .lockup-stage {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lockup-canvas {
+      min-height: 175px;
+      padding: 2.25rem 2.25rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .lockup-canvas.align-left { justify-content: flex-start; }
+    .lockup-canvas.align-center { justify-content: center; }
+    .lockup-canvas.align-right { justify-content: flex-end; }
+
+    /* Assinatura Horizontal */
+    .lockup-horizontal {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.05rem;
+    }
+
+    .lockup-horizontal.reversed {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .lockup-horizontal img {
+      height: 54px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .lockup-divider {
+      width: 1px;
+      height: 38px;
+      background: linear-gradient(180deg, transparent, var(--taupe), transparent);
+      flex-shrink: 0;
+    }
+
+    .lockup-divider-light {
+      background: linear-gradient(180deg, transparent, var(--sand), transparent);
+    }
+
+    .lockup-wordmark {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lockup-name {
+      font-family: var(--font-heading);
+      font-size: 1.68rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.08;
+    }
+
+    .lockup-sub {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.78;
+    }
+
+    .lockup-light { color: var(--alabaster); }
+    .lockup-dark { color: var(--charcoal); }
+    .lockup-dark .lockup-sub { color: var(--greige-dark); opacity: 1; }
+    .lockup-light .lockup-sub { color: var(--sand); opacity: 1; }
+
+    /* Assinatura Somente Texto */
+    .wordmark-only {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wordmark-only.align-text-center { text-align: center; align-items: center; }
+    .wordmark-only.align-text-right { text-align: right; align-items: flex-end; }
+
+    .wordmark-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--taupe);
+      margin: 0.55rem 0;
+    }
+
+    /* Ícones, Avatares e Marca d'Água */
+    .icons-showcase {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.35rem;
+    }
+
+    .icon-panel {
+      background: var(--alabaster-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+    }
+
+    .icon-panel h4 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .icon-panel > p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .avatar-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--taupe);
+      box-shadow: 0 8px 20px rgba(58, 56, 56, 0.1);
+    }
+
+    .avatar-circle img {
+      height: 46px;
+      width: auto;
+    }
+
+    .avatar-square {
+      width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(58, 56, 56, 0.14);
+    }
+
+    .avatar-square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-sample span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .watermark-demo {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--alabaster);
+      min-height: 210px;
+      padding: 2rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .watermark-demo::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      bottom: -24px;
+      width: 190px;
+      height: 225px;
+      background: url('assets/img/logo/logo-monograma-greige.png') no-repeat center / contain;
+      opacity: 0.09;
+      pointer-events: none;
+    }
+
+    .watermark-demo small {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--taupe-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .watermark-demo h4 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .watermark-demo p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      max-width: 360px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========================================================================
+       4. SIMULAÇÕES DE APLICAÇÃO REAL (CARTÃO DE VISITA, RECEITUÁRIO, E-MAIL)
+       ======================================================================== */
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .biz-card {
+      aspect-ratio: 1.72 / 1;
+      border-radius: 14px;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 20px 44px rgba(58, 56, 56, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .biz-card-front {
+      background: var(--charcoal);
+      color: var(--alabaster);
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(168, 143, 123, 0.4);
+    }
+
+    .biz-card-front::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(220, 205, 189, 0.24);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .biz-card-front img {
+      width: 225px;
+      height: auto;
+    }
+
+    .biz-card-back {
+      background: var(--alabaster);
+      color: var(--charcoal);
+      border: 1px solid var(--border);
+    }
+
+    .biz-card-back-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .biz-card-back-top img {
+      height: 44px;
+      width: auto;
+    }
+
+    .biz-card-back h4 {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 500;
+    }
+
+    .biz-card-back .role {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--greige);
+      margin-top: 2px;
+    }
+
+    .biz-card-back-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .biz-card-crm {
+      font-family: var(--font-editorial);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--taupe-dark);
+    }
+
+    /* Cabeçalho de Receituário / Papel Timbrado */
+    .letterhead {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 14px 34px rgba(58, 56, 56, 0.06);
+      margin-top: 1.5rem;
+    }
+
+    .letterhead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--sand);
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .letterhead-meta {
+      text-align: right;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .letterhead-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .letterhead-lines span {
+      display: block;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--alabaster);
+    }
+
+    .letterhead-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ========================================================================
+       5. TIPOGRAFIA
+       ======================================================================== */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .type-card {
+      background: var(--alabaster-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .type-role {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .type-specimen-big {
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--charcoal);
+      margin-bottom: 0.9rem;
+    }
+
+    .type-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.45rem;
+      color: var(--charcoal);
+    }
+
+    .type-alpha {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0.95rem 0 1.25rem;
+      padding: 0.95rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    .type-usage {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .font-cormorant { font-family: var(--font-heading); }
+    .font-montserrat { font-family: var(--font-body); }
+    .font-shippori { font-family: var(--font-editorial); }
+
+    /* Escala Tipográfica */
+    .scale-list {
+      margin-top: 2rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .scale-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.35rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .scale-row:last-child {
+      border-bottom: none;
+    }
+
+    .scale-meta strong {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .scale-meta span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       6. COMPONENTES & ELEMENTOS DO SITE
+       ======================================================================== */
+    .ui-showcase {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .ui-panel {
+      background: var(--alabaster-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .ui-panel-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+    }
+
+    .ui-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.55rem;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-demo-primary {
+      background: var(--charcoal);
+      color: var(--alabaster);
+    }
+
+    .btn-demo-primary:hover {
+      background: var(--greige-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-demo-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      border-color: rgba(141, 128, 118, 0.45);
+    }
+
+    .btn-demo-secondary:hover {
+      background: rgba(220, 205, 189, 0.35);
+    }
+
+    .btn-demo-greige {
+      background: var(--greige);
+      color: var(--alabaster);
+    }
+
+    .btn-demo-greige:hover {
+      background: var(--greige-dark);
+    }
+
+    .demo-service-card {
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--taupe);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+    }
+
+    .demo-service-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .demo-service-card p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .arch-preview {
+      background: var(--alabaster);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .arch-frame {
+      position: relative;
+      width: 240px;
+      margin-bottom: 1.25rem;
+    }
+
+    .arch-frame::before {
+      content: '';
+      position: absolute;
+      inset: -8px -8px 10px 10px;
+      border: 1px solid rgba(168, 143, 123, 0.48);
+      border-radius: 140px 140px 14px 14px;
+    }
+
+    .arch-frame img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 140px 140px 12px 12px;
+      border: 1px solid var(--border);
+    }
+
+    .arch-preview span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       RODAPÉ
+       ======================================================================== */
+    .brand-footer {
+      background: var(--charcoal-deep);
+      color: rgba(247, 244, 239, 0.72);
+      padding: 3.75rem 0 2.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(168, 143, 123, 0.4);
+    }
+
+    .brand-footer img {
+      width: 215px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .brand-footer p {
+      font-size: 0.82rem;
+      color: var(--sand);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(220, 205, 189, 0.35);
+      color: var(--alabaster);
+    }
+
+    .footer-btn:hover {
+      background: var(--alabaster);
+      color: var(--charcoal);
+    }
+
+    .brand-footer small {
+      display: block;
+      font-size: 0.74rem;
+      color: rgba(247, 244, 239, 0.48);
+    }
+
+    /* Toast de Cópia de Cor */
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--charcoal);
+      color: var(--alabaster);
+      border: 1px solid rgba(220, 205, 189, 0.4);
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ========================================================================
+       RESPONSIVIDADE & IMPRESSÃO
+       ======================================================================== */
+    @media (max-width: 1080px) {
+      .palette-grid,
+      .support-palette {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .logo-grid-3,
+      .type-grid,
+      .contrast-grid,
+      .ratio-legend {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .logo-grid-2,
+      .mockup-grid,
+      .icons-showcase,
+      .ui-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 3.75rem 0;
+      }
+
+      .palette-grid,
+      .support-palette,
+      .logo-grid-3,
+      .type-grid,
+      .contrast-grid,
+      .ratio-legend {
+        grid-template-columns: 1fr;
+      }
+
+      .scale-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+
+      .lockup-canvas {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .lockup-name {
+        font-size: 1.28rem;
+      }
+
+      .lockup-sub {
+        font-size: 0.52rem;
+        letter-spacing: 0.16em;
+      }
+
+      .ratio-bar {
+        height: 44px;
+      }
+
+      .ratio-seg {
+        font-size: 0.62rem;
+      }
+
+      .biz-card {
+        aspect-ratio: auto;
+        min-height: 210px;
+        padding: 1.5rem;
+      }
+    }
+
+    @media print {
+      .copy-toast,
+      .footer-cta-row {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .section {
+        padding: 2rem 0;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Capa Editorial -->
+  <section class="cover" id="topo">
+    <div class="container cover-inner">
+      <span class="eyebrow">Identidade Visual &amp; Guia da Marca</span>
+      <img src="assets/img/logo/logo-completa.png" alt="Dra. Dayane Lopes — Obesidade &amp; Metabolismo" class="cover-logo">
+      <h1>Estética minimalista, <em>orgânica</em> e atemporal</h1>
+      <p>
+        Apresentação completa da identidade visual desenvolvida para a <strong>Dra. Dayane Lopes</strong>, reunindo a paleta oficial de cores (regra 60-30-10), todas as versões e composições da logo, harmonia tipográfica e diretrizes visuais aplicadas ao site.
+      </p>
+      <div class="cover-meta">
+        <span>Conceito: <strong>Quiet Luxury</strong></span>
+        <span>Paleta: <strong>5 Cores Oficiais</strong></span>
+        <span>Fontes: <strong>Cormorant · Montserrat · Shippori</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       01. PALETA DE CORES DO SITE
+       ====================================================================== -->
+  <section class="section" id="paleta">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num">01 / PALETA DE CORES</span>
+          <h2 class="section-title">Cores Oficiais &amp; Equilíbrio 60-30-10</h2>
+        </div>
+        <p class="section-desc">
+          Tons neutros e terrosos inspirados em materiais naturais que transmitem acolhimento, serenidade e sofisticação silenciosa. Clique em qualquer cor para copiar o código HEX.
+        </p>
+      </div>
+
+      <!-- Proporção 60-30-10 -->
+      <div class="ratio-card">
+        <div class="ratio-label-row">
+          <strong>Proporção de Aplicação — Regra 60 · 30 · 10</strong>
+          <span>Equilíbrio visual em site, redes sociais e papelaria</span>
+        </div>
+
+        <div class="ratio-bar" role="img" aria-label="Proporção 60% base clara, 30% estrutura da marca, 10% contraste escuro">
+          <div class="ratio-seg" style="width: 42%; background: #F7F4EF; color: #3A3838;">Alabaster · 42%</div>
+          <div class="ratio-seg" style="width: 18%; background: #DCCDBD; color: #3A3838;">Areia · 18%</div>
+          <div class="ratio-seg" style="width: 16%; background: #A88F7B; color: #F7F4EF;">Taupe · 16%</div>
+          <div class="ratio-seg" style="width: 14%; background: #8D8076; color: #F7F4EF;">Greige · 14%</div>
+          <div class="ratio-seg" style="width: 10%; background: #3A3838; color: #F7F4EF;">10%</div>
+        </div>
+
+        <div class="ratio-legend">
+          <div class="ratio-legend-item">
+            <strong>60% Base (Fundos Claros)</strong>
+            <p>#F7F4EF e #DCCDBD criam respiro visual, leveza e destaque natural para fotos e conteúdo.</p>
+          </div>
+          <div class="ratio-legend-item">
+            <strong>30% Estrutura (Identidade)</strong>
+            <p>#8D8076 e #A88F7B definem personalidade em ícones, molduras, bordas, destaques e detalhes.</p>
+          </div>
+          <div class="ratio-legend-item">
+            <strong>10% Contraste (Leitura e Âncoras)</strong>
+            <p>#3A3838 garante leitura confortável, botões de ação claros e seções escuras elegantes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Cores Principais -->
+      <div class="palette-grid">
+        <div class="swatch-card" data-copy="#F7F4EF" title="Clique para copiar #F7F4EF">
+          <div class="swatch-color" style="background: #F7F4EF; color: #3A3838;">
+            <span class="swatch-badge">BASE</span>
+            <span class="swatch-copy-hint"><i class="fa-regular fa-copy"></i></span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Alabaster</div>
+            <div class="swatch-codes">#F7F4EF</div>
+            <div class="swatch-rgb">RGB 247, 244, 239</div>
+            <p class="swatch-role">Fundo principal do site, respiro visual e superfícies claras.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-copy="#DCCDBD" title="Clique para copiar #DCCDBD">
+          <div class="swatch-color" style="background: #DCCDBD; color: #3A3838;">
+            <span class="swatch-badge">BASE</span>
+            <span class="swatch-copy-hint"><i class="fa-regular fa-copy"></i></span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Areia Suave</div>
+            <div class="swatch-codes">#DCCDBD</div>
+            <div class="swatch-rgb">RGB 220, 205, 189</div>
+            <p class="swatch-role">Fundos secundários, card de contato, molduras e selos suaves.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-copy="#A88F7B" title="Clique para copiar #A88F7B">
+          <div class="swatch-color" style="background: #A88F7B; color: #F7F4EF;">
+            <span class="swatch-badge">APOIO</span>
+            <span class="swatch-copy-hint"><i class="fa-regular fa-copy"></i></span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Taupe</div>
+            <div class="swatch-codes">#A88F7B</div>
+            <div class="swatch-rgb">RGB 168, 143, 123</div>
+            <p class="swatch-role">Cor de apoio, filetes, contornos em arco e elementos decorativos.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-copy="#8D8076" title="Clique para copiar #8D8076">
+          <div class="swatch-color" style="background: #8D8076; color: #F7F4EF;">
+            <span class="swatch-badge">MARCA</span>
+            <span class="swatch-copy-hint"><i class="fa-regular fa-copy"></i></span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Greige</div>
+            <div class="swatch-codes">#8D8076</div>
+            <div class="swatch-rgb">RGB 141, 128, 118</div>
+            <p class="swatch-role">Cor principal da marca, destaques itálicos, subtítulos e marca d'água.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" data-copy="#3A3838" title="Clique para copiar #3A3838">
+          <div class="swatch-color" style="background: #3A3838; color: #F7F4EF;">
+            <span class="swatch-badge">CONTRASTE</span>
+            <span class="swatch-copy-hint"><i class="fa-regular fa-copy"></i></span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Carvão</div>
+            <div class="swatch-codes">#3A3838</div>
+            <div class="swatch-rgb">RGB 58, 56, 56</div>
+            <p class="swatch-role">Tipografia de leitura, botões primários, seção Jornada e alto contraste.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Tons Derivados de Interface (Suporte no Site)</h3>
+      <div class="support-palette">
+        <div class="mini-swatch" data-copy="#FCFBF8">
+          <div class="mini-dot" style="background: #FCFBF8;"></div>
+          <div><strong>Alabaster Claro</strong><span>#FCFBF8 · Cards elevados</span></div>
+        </div>
+        <div class="mini-swatch" data-copy="#EDE5DC">
+          <div class="mini-dot" style="background: #EDE5DC;"></div>
+          <div><strong>Areia Branda</strong><span>#EDE5DC · Top-bar &amp; Vídeo</span></div>
+        </div>
+        <div class="mini-swatch" data-copy="#8C7461">
+          <div class="mini-dot" style="background: #8C7461;"></div>
+          <div><strong>Taupe Profundo</strong><span>#8C7461 · Tags &amp; Labels</span></div>
+        </div>
+        <div class="mini-swatch" data-copy="#74685F">
+          <div class="mini-dot" style="background: #74685F;"></div>
+          <div><strong>Greige Escuro</strong><span>#74685F · Hover de Botões</span></div>
+        </div>
+        <div class="mini-swatch" data-copy="#2B2929">
+          <div class="mini-dot" style="background: #2B2929;"></div>
+          <div><strong>Carvão Profundo</strong><span>#2B2929 · Rodapé do Site</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Combinações de Leitura Aprovadas</h3>
+      <div class="contrast-grid">
+        <div class="contrast-box bg-alabaster" style="color: #3A3838;">
+          <div>
+            <h4>Carvão em Alabaster</h4>
+            <p>Combinação principal do site para leitura longa e confortável.</p>
+          </div>
+          <span class="contrast-tag">#3A3838 / #F7F4EF · Contraste AAA</span>
+        </div>
+        <div class="contrast-box bg-sand" style="color: #3A3838;">
+          <div>
+            <h4>Carvão em Areia Suave</h4>
+            <p>Usada na seção de contato, blocos editoriais e cartões.</p>
+          </div>
+          <span class="contrast-tag">#3A3838 / #DCCDBD · Contraste AAA</span>
+        </div>
+        <div class="contrast-box bg-charcoal" style="color: #F7F4EF;">
+          <div>
+            <h4 style="color: #F7F4EF;">Alabaster em Carvão</h4>
+            <p style="color: #DCCDBD;">Usada em botões primários, Jornada do Paciente e rodapé.</p>
+          </div>
+          <span class="contrast-tag" style="color: #DCCDBD;">#F7F4EF / #3A3838 · Contraste AAA</span>
+        </div>
+        <div class="contrast-box bg-greige" style="color: #F7F4EF;">
+          <div>
+            <h4 style="color: #F7F4EF;">Alabaster em Greige</h4>
+            <p>Ideal para destaques de marca, títulos grandes e logos claras.</p>
+          </div>
+          <span class="contrast-tag">#F7F4EF / #8D8076 · Display &amp; Logo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       02. TODAS AS VERSÕES DA LOGO EM DIFERENTES FUNDOS
+       ====================================================================== -->
+  <section class="section section-alt" id="versoes-logo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num">02 / VERSÕES DA LOGO</span>
+          <h2 class="section-title">Logo Completa &amp; Monograma em Todos os Fundos</h2>
+        </div>
+        <p class="section-desc">
+          Todas as variações cromáticas derivadas da logo original, aplicadas sobre cada cor da paleta oficial para garantir legibilidade e coerência em qualquer suporte.
+        </p>
+      </div>
+
+      <h3 class="sub-heading" style="margin-top: 0;">Logo Principal Completa (Versão Escura &amp; Clara)</h3>
+      <div class="logo-grid-3">
+        <div class="logo-stage">
+          <div class="logo-canvas bg-alabaster">
+            <img src="assets/img/logo/logo-completa.png" alt="Logo completa sobre Alabaster" class="full-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Fundo Alabaster (Principal)</strong>
+            <span>#F7F4EF · logo-completa.png</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-white">
+            <img src="assets/img/logo/logo-completa.png" alt="Logo completa sobre Branco" class="full-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Fundo Branco (Papelaria)</strong>
+            <span>#FFFFFF · logo-completa.png</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-sand">
+            <img src="assets/img/logo/logo-completa.png" alt="Logo completa sobre Areia Suave" class="full-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Fundo Areia Suave</strong>
+            <span>#DCCDBD · logo-completa.png</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-greige">
+            <img src="assets/img/logo/logo-completa-clara.png" alt="Logo completa clara sobre Greige" class="full-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Fundo Greige (Marca)</strong>
+            <span>#8D8076 · logo-completa-clara.png</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-charcoal">
+            <img src="assets/img/logo/logo-completa-clara.png" alt="Logo completa clara sobre Carvão" class="full-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Fundo Carvão (Contraste)</strong>
+            <span>#3A3838 · logo-completa-clara.png</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-charcoal-deep">
+            <img src="assets/img/logo/logo-completa-clara.png" alt="Logo completa clara sobre Carvão Profundo" class="full-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Fundo Carvão Profundo (Rodapé)</strong>
+            <span>#2B2929 · logo-completa-clara.png</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Monograma DL Isolado (3 Variações Cromáticas)</h3>
+      <div class="logo-grid-3">
+        <div class="logo-stage">
+          <div class="logo-canvas bg-alabaster">
+            <img src="assets/img/logo/logo-monograma.png" alt="Monograma Carvão sobre Alabaster" class="mono-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Monograma Carvão</strong>
+            <span>#3A3838 sobre #F7F4EF</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-sand-soft">
+            <img src="assets/img/logo/logo-monograma-greige.png" alt="Monograma Greige sobre Areia" class="mono-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Monograma Greige</strong>
+            <span>#8D8076 sobre #EDE5DC</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-charcoal">
+            <img src="assets/img/logo/logo-monograma-claro.png" alt="Monograma Alabaster sobre Carvão" class="mono-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Monograma Claro</strong>
+            <span>#F7F4EF sobre #3A3838</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-taupe">
+            <img src="assets/img/logo/logo-monograma-claro.png" alt="Monograma Alabaster sobre Taupe" class="mono-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Monograma sobre Taupe</strong>
+            <span>#F7F4EF sobre #A88F7B</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-greige">
+            <img src="assets/img/logo/logo-monograma-claro.png" alt="Monograma Alabaster sobre Greige" class="mono-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Monograma sobre Greige</strong>
+            <span>#F7F4EF sobre #8D8076</span>
+          </div>
+        </div>
+
+        <div class="logo-stage">
+          <div class="logo-canvas bg-white">
+            <img src="assets/img/logo/logo-monograma.png" alt="Monograma Carvão sobre Branco" class="mono-logo">
+          </div>
+          <div class="logo-caption">
+            <strong>Monograma sobre Branco</strong>
+            <span>#3A3838 sobre #FFFFFF</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Ícones de Aplicativo, Avatares &amp; Marca d'Água</h3>
+      <div class="icons-showcase">
+        <div class="icon-panel">
+          <h4>Avatares &amp; Ícone Oficial (Favicon / App)</h4>
+          <p>Aplicação do monograma em formatos circulares (Instagram, WhatsApp Business) e ícone quadrado arredondado do navegador.</p>
+          <div class="avatar-row">
+            <div class="avatar-sample">
+              <div class="avatar-square">
+                <img src="assets/img/icons/icon-512x512.png" alt="Ícone oficial do site">
+              </div>
+              <span>Favicon / App</span>
+            </div>
+            <div class="avatar-sample">
+              <div class="avatar-circle bg-charcoal">
+                <img src="assets/img/logo/logo-monograma-claro.png" alt="Avatar Carvão">
+              </div>
+              <span>Perfil Carvão</span>
+            </div>
+            <div class="avatar-sample">
+              <div class="avatar-circle bg-alabaster">
+                <img src="assets/img/logo/logo-monograma.png" alt="Avatar Alabaster">
+              </div>
+              <span>Perfil Alabaster</span>
+            </div>
+            <div class="avatar-sample">
+              <div class="avatar-circle bg-sand">
+                <img src="assets/img/logo/logo-monograma.png" alt="Avatar Areia">
+              </div>
+              <span>Perfil Areia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="watermark-demo">
+          <small>Aplicação Sutil</small>
+          <h4>Marca d'Água Editorial</h4>
+          <p>O monograma em Greige (#8D8076) com opacidade entre 4% e 9% adiciona assinatura discreta em fundos de seções, documentos e stories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       03. COMPOSIÇÕES, ALINHAMENTOS (ESQUERDA, DIREITA, CENTRALIZADA, TEXTO)
+       ====================================================================== -->
+  <section class="section" id="composicoes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num">03 / COMPOSIÇÕES &amp; ALINHAMENTOS</span>
+          <h2 class="section-title">Logo à Esquerda, à Direita, Centralizada &amp; Texto</h2>
+        </div>
+        <p class="section-desc">
+          Flexibilidade de diagramação para cabeçalhos, rodapés, materiais digitais, apresentações e papelaria — preservando sempre a harmonia entre o monograma e a tipografia.
+        </p>
+      </div>
+
+      <h3 class="sub-heading" style="margin-top: 0;">Composição Horizontal — Monograma à Esquerda</h3>
+      <div class="logo-grid-2">
+        <div class="lockup-stage">
+          <div class="lockup-canvas align-left bg-alabaster">
+            <div class="lockup-horizontal lockup-dark">
+              <img src="assets/img/logo/logo-monograma.png" alt="Monograma DL">
+              <span class="lockup-divider"></span>
+              <div class="lockup-wordmark">
+                <span class="lockup-name">Dra. Dayane Lopes</span>
+                <span class="lockup-sub">Obesidade &amp; Metabolismo</span>
+              </div>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <strong>Horizontal Esquerda · Fundo Claro</strong>
+            <span>Modelo oficial do cabeçalho do site</span>
+          </div>
+        </div>
+
+        <div class="lockup-stage">
+          <div class="lockup-canvas align-left bg-charcoal">
+            <div class="lockup-horizontal lockup-light">
+              <img src="assets/img/logo/logo-monograma-claro.png" alt="Monograma DL Claro">
+              <span class="lockup-divider lockup-divider-light"></span>
+              <div class="lockup-wordmark">
+                <span class="lockup-name">Dra. Dayane Lopes</span>
+                <span class="lockup-sub">Obesidade &amp; Metabolismo</span>
+              </div>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <strong>Horizontal Esquerda · Fundo Escuro</strong>
+            <span>Apresentações, banners e cabeçalhos escuros</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Composição Horizontal — Monograma à Direita</h3>
+      <div class="logo-grid-2">
+        <div class="lockup-stage">
+          <div class="lockup-canvas align-right bg-alabaster">
+            <div class="lockup-horizontal reversed lockup-dark">
+              <img src="assets/img/logo/logo-monograma.png" alt="Monograma DL">
+              <span class="lockup-divider"></span>
+              <div class="lockup-wordmark">
+                <span class="lockup-name">Dra. Dayane Lopes</span>
+                <span class="lockup-sub">Obesidade &amp; Metabolismo</span>
+              </div>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <strong>Horizontal Direita · Fundo Alabaster</strong>
+            <span>Rodapés editoriais e fechamento de documentos</span>
+          </div>
+        </div>
+
+        <div class="lockup-stage">
+          <div class="lockup-canvas align-right bg-sand">
+            <div class="lockup-horizontal reversed lockup-dark">
+              <img src="assets/img/logo/logo-monograma.png" alt="Monograma DL">
+              <span class="lockup-divider"></span>
+              <div class="lockup-wordmark">
+                <span class="lockup-name">Dra. Dayane Lopes</span>
+                <span class="lockup-sub">Obesidade &amp; Metabolismo</span>
+              </div>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <strong>Horizontal Direita · Fundo Areia Suave</strong>
+            <span>Cartões, convites e layouts assimétricos</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Assinatura Somente Texto (Alinhamentos)</h3>
+      <div class="logo-grid-3">
+        <div class="lockup-stage">
+          <div class="lockup-canvas align-left bg-alabaster-light">
+            <div class="wordmark-only lockup-dark">
+              <span class="lockup-name">Dra. Dayane Lopes</span>
+              <span class="wordmark-rule"></span>
+              <span class="lockup-sub">Obesidade &amp; Metabolismo</span>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <strong>Texto à Esquerda</strong>
+            <span>Cabeçalhos de texto &amp; bio</span>
+          </div>
+        </div>
+
+        <div class="lockup-stage">
+          <div class="lockup-canvas align-center bg-sand-soft">
+            <div class="wordmark-only align-text-center lockup-dark">
+              <span class="lockup-name">Dra. Dayane Lopes</span>
+              <span class="wordmark-rule"></span>
+              <span class="lockup-sub">Obesidade &amp; Metabolismo</span>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <strong>Texto Centralizado</strong>
+            <span>Capas, e-mails &amp; selos</span>
+          </div>
+        </div>
+
+        <div class="lockup-stage">
+          <div class="lockup-canvas align-right bg-charcoal">
+            <div class="wordmark-only align-text-right lockup-light">
+              <span class="lockup-name">Dra. Dayane Lopes</span>
+              <span class="wordmark-rule" style="background: var(--sand);"></span>
+              <span class="lockup-sub">Obesidade &amp; Metabolismo</span>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <strong>Texto à Direita (Escuro)</strong>
+            <span>Assinaturas &amp; créditos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       04. SIMULAÇÕES DE APLICAÇÃO REAL
+       ====================================================================== -->
+  <section class="section section-sand" id="aplicacoes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num">04 / APLICAÇÕES PRÁTICAS</span>
+          <h2 class="section-title">Papelaria &amp; Pontos de Contato</h2>
+        </div>
+        <p class="section-desc">
+          Prévia de como a paleta, a tipografia e as versões da logo trabalham juntas em materiais reais do consultório.
+        </p>
+      </div>
+
+      <!-- Cartão de Visita Frente e Verso -->
+      <div class="mockup-grid">
+        <div class="biz-card biz-card-front">
+          <img src="assets/img/logo/logo-completa-clara.png" alt="Frente do cartão de visita">
+        </div>
+
+        <div class="biz-card biz-card-back">
+          <div class="biz-card-back-top">
+            <div>
+              <h4>Dra. Dayane Lopes</h4>
+              <div class="role">Obesidade &amp; Metabolismo</div>
+            </div>
+            <img src="assets/img/logo/logo-monograma.png" alt="Monograma DL">
+          </div>
+
+          <div class="biz-card-back-bottom">
+            <div>
+              +54 9 11 0000-0000<br>
+              contacto@dradayanelopes.com.ar<br>
+              dradayanelopes.com.ar
+            </div>
+            <div class="biz-card-crm">M.N. 000000 · AR</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabeçalho de Receituário / Papel Timbrado -->
+      <div class="letterhead">
+        <div class="letterhead-top">
+          <div class="lockup-horizontal lockup-dark">
+            <img src="assets/img/logo/logo-monograma.png" alt="Monograma" style="height: 46px;">
+            <span class="lockup-divider" style="height: 32px;"></span>
+            <div class="lockup-wordmark">
+              <span class="lockup-name" style="font-size: 1.38rem;">Dra. Dayane Lopes</span>
+              <span class="lockup-sub" style="font-size: 0.54rem;">Obesidade &amp; Metabolismo</span>
+            </div>
+          </div>
+          <div class="letterhead-meta">
+            <strong>Receituário / Relatório Médico</strong><br>
+            M.N. 000000 · Atención Presencial y Telemedicina
+          </div>
+        </div>
+
+        <div class="letterhead-lines" aria-hidden="true">
+          <span style="width: 34%;"></span>
+          <span style="width: 100%;"></span>
+          <span style="width: 92%;"></span>
+          <span style="width: 78%;"></span>
+        </div>
+
+        <div class="letterhead-foot">
+          <span>dradayanelopes.com.ar</span>
+          <span>contacto@dradayanelopes.com.ar · +54 9 11 0000-0000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       05. HARMONIA TIPOGRÁFICA
+       ====================================================================== -->
+  <section class="section section-alt" id="tipografia">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num">05 / TIPOGRAFIA</span>
+          <h2 class="section-title">Famílias Tipográficas &amp; Hierarquia</h2>
+        </div>
+        <p class="section-desc">
+          Três fontes complementares que equilibram requinte editorial clássico com máxima legibilidade digital.
+        </p>
+      </div>
+
+      <div class="type-grid">
+        <div class="type-card">
+          <div>
+            <div class="type-role">Títulos &amp; Identidade</div>
+            <div class="type-specimen-big font-cormorant">Aa</div>
+            <h3 class="font-cormorant">Cormorant Garamond</h3>
+            <p class="type-alpha font-cormorant">
+              A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>
+              a b c d e f g h i j k l m n o p q r s t u v w x y z<br>
+              <em>Itálico refinado para ênfases em Greige</em> · 0123456789
+            </p>
+          </div>
+          <p class="type-usage">Serifada clássica de alto contraste. Aplicada nos títulos principais (pesos 400 e 500) e na assinatura da marca.</p>
+        </div>
+
+        <div class="type-card">
+          <div>
+            <div class="type-role">Leitura &amp; Interface</div>
+            <div class="type-specimen-big font-montserrat" style="font-weight: 300;">Aa</div>
+            <h3 class="font-montserrat" style="font-weight: 500; font-size: 1.25rem;">Montserrat</h3>
+            <p class="type-alpha font-montserrat" style="font-size: 0.82rem;">
+              A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>
+              a b c d e f g h i j k l m n o p q r s t u v w x y z<br>
+              <strong>Pesos 300 · 400 · 500 · 600</strong> · 0123456789
+            </p>
+          </div>
+          <p class="type-usage">Sem serifa geométrica e limpa. Garante excelente leitura em parágrafos, menus, subtítulos espaçados e botões.</p>
+        </div>
+
+        <div class="type-card">
+          <div>
+            <div class="type-role">Detalhes Editoriais</div>
+            <div class="type-specimen-big font-shippori">01</div>
+            <h3 class="font-shippori" style="font-size: 1.32rem;">Shippori Mincho</h3>
+            <p class="type-alpha font-shippori">
+              01 · 02 · 03 · 04 · M.N. 000000 · AR<br>
+              A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>
+              a b c d e f g h i j k l m n o p q r s t u v w x y z
+            </p>
+          </div>
+          <p class="type-usage">Toque editorial delicado aplicado em numerações de etapas da jornada, selos de registro profissional e detalhes sutis.</p>
+        </div>
+      </div>
+
+      <!-- Escala Tipográfica -->
+      <div class="scale-list">
+        <div class="scale-row">
+          <div class="scale-meta">
+            <strong>Display / Hero H1</strong>
+            <span>Cormorant · 62px · 500</span>
+          </div>
+          <div class="font-cormorant" style="font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.1;">
+            Ciencia y cuidado integral para tu <em style="color: var(--greige);">salud metabólica</em>
+          </div>
+        </div>
+
+        <div class="scale-row">
+          <div class="scale-meta">
+            <strong>Título de Seção H2</strong>
+            <span>Cormorant · 44px · 500</span>
+          </div>
+          <div class="font-cormorant" style="font-size: clamp(1.65rem, 2.5vw, 2.35rem); line-height: 1.15;">
+            Medicina basada en evidencia, escucha atenta y cuidado real
+          </div>
+        </div>
+
+        <div class="scale-row">
+          <div class="scale-meta">
+            <strong>Tag / Eyebrow</strong>
+            <span>Montserrat · 11px · 600 · +20%</span>
+          </div>
+          <div>
+            <span class="eyebrow" style="margin-bottom: 0;">Trayectoria y Filosofía de Atención</span>
+          </div>
+        </div>
+
+        <div class="scale-row">
+          <div class="scale-meta">
+            <strong>Corpo de Texto</strong>
+            <span>Montserrat · 15.5px · 400</span>
+          </div>
+          <p style="font-size: 0.94rem; color: var(--text-secondary); line-height: 1.8;">
+            Te acompaño en el tratamiento médico de la obesidad y el equilibrio de tu metabolismo, con un abordaje individualizado, humano y fundamentado en la mejor evidencia científica.
+          </p>
+        </div>
+
+        <div class="scale-row">
+          <div class="scale-meta">
+            <strong>Numeral Editorial</strong>
+            <span>Shippori Mincho · 33px · 400</span>
+          </div>
+          <div class="font-shippori" style="font-size: 1.85rem; letter-spacing: 0.14em; color: var(--taupe-dark);">
+            01 &nbsp; 02 &nbsp; 03 &nbsp; 04
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       06. ESTILOS E COMPONENTES DO SITE
+       ====================================================================== -->
+  <section class="section" id="estilos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-num">06 / ESTILOS &amp; COMPONENTES</span>
+          <h2 class="section-title">Linguagem Visual Aplicada ao Site</h2>
+        </div>
+        <p class="section-desc">
+          Botões, cartões, bordas finas e moldura orgânica em arco que compõem a experiência digital.
+        </p>
+      </div>
+
+      <div class="ui-showcase">
+        <div class="ui-panel">
+          <div>
+            <div class="ui-panel-title" style="margin-bottom: 0.95rem;">Botões &amp; Chamadas para Ação</div>
+            <div class="ui-row">
+              <button type="button" class="btn-demo btn-demo-primary">
+                <i class="fa-brands fa-whatsapp"></i> Primário · Carvão
+              </button>
+              <button type="button" class="btn-demo btn-demo-secondary">
+                Secundário · Contorno
+              </button>
+              <button type="button" class="btn-demo btn-demo-greige">
+                Apoio · Greige
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ui-panel-title" style="margin-bottom: 0.95rem;">Etiquetas &amp; Selos</div>
+            <div class="ui-row">
+              <span class="eyebrow" style="margin-bottom: 0;">Obesidad y Salud Metabólica</span>
+              <span class="eyebrow" style="margin-bottom: 0; background: var(--charcoal); color: var(--sand); border-color: var(--taupe); font-family: var(--font-editorial); letter-spacing: 0.1em;">M.N. 000000 · AR</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="ui-panel-title" style="margin-bottom: 0.95rem;">Cartão Editorial (Borda Fina + Detalhe Taupe)</div>
+            <div class="demo-service-card">
+              <h4>Evidencia Científica &amp; Cuidado Integral</h4>
+              <p>Superfície Alabaster com borda fina em Taupe translúcido, topo demarcado em #A88F7B e elevação sutil no toque.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-preview">
+          <div class="arch-frame">
+            <img src="assets/img/fotos/dayane.jpg" alt="Dra. Dayane Lopes em moldura em arco">
+          </div>
+          <span>Moldura orgânica em arco com duplo contorno deslocado em Taupe (#A88F7B)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="brand-footer">
+    <div class="container">
+      <img src="assets/img/logo/logo-completa-clara.png" alt="Dra. Dayane Lopes — Obesidade &amp; Metabolismo">
+      <p>Identidade Visual · Paleta Oficial · Guia de Aplicações da Marca</p>
+      <div class="footer-cta-row">
+        <button type="button" class="footer-btn" style="background: transparent; cursor: pointer;" onclick="window.print()"><i class="fa-solid fa-print"></i> Salvar / Imprimir PDF</button>
+      </div>
+      <small>&copy; <span id="year"></span> Dra. Dayane Lopes — Apresentação de Identidade Visual</small>
+    </div>
+  </footer>
+
+  <!-- Toast de Cópia -->
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toast = document.getElementById('copy-toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(el => {
+      el.addEventListener('click', () => {
+        const hex = el.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).then(() => {
+            showToast(`Cor ${hex} copiada!`);
+          }).catch(() => {
+            showToast(`Código da cor: ${hex}`);
+          });
+        } else {
+          showToast(`Código da cor: ${hex}`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

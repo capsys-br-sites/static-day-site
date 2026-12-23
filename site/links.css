@@ -1,26 +1,32 @@
 /* ==========================================================================
    CSS BIO LINKS - DRA. DAYANE LOPES (OBESIDAD Y SALUD METABÓLICA)
-   Paleta: Azul-Marinho Profundo (#1B2B3A), Dourado Champanhe (#B58E58), Alabastro (#FAF8F5)
+   Estética: Quiet Luxury — Minimalista, Sofisticada e Orgânica
+   Paleta Oficial: #F7F4EF, #DCCDBD, #A88F7B, #8D8076, #3A3838
+   Tipografia: Cormorant Garamond, Montserrat, Shippori Mincho
    ========================================================================== */
 
 :root {
-  --color-navy-bg: #1B2B3A;
-  --color-navy-dark: #111D28;
-  --color-accent: #B58E58;
-  --color-accent-light: #DFC397;
+  --color-alabaster: #F7F4EF;
+  --color-alabaster-light: #FCFBF8;
+  --color-sand: #DCCDBD;
+  --color-sand-soft: #EDE5DC;
+  --color-taupe: #A88F7B;
+  --color-taupe-dark: #8C7461;
+  --color-greige: #8D8076;
+  --color-greige-dark: #74685F;
+  --color-charcoal: #3A3838;
+  --color-charcoal-deep: #2B2929;
 
-  --color-black: #131A22;
-  --color-gray: #5F6B76;
-  --color-offwhite: #FAF8F5;
+  --color-text-secondary: #5C5550;
+  --color-text-muted: #7A726B;
+  --color-border: rgba(168, 143, 123, 0.3);
   --color-white: #FFFFFF;
 
-  --color-whatsapp: #25D366;
-  --color-whatsapp-dark: #1EA952;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Shippori Mincho', Georgia, serif;
 
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   --radius-md: 12px;
   --radius-full: 9999px;
 }
@@ -37,21 +43,26 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-navy-bg);
+  background-color: var(--color-alabaster);
   background-image:
-    radial-gradient(ellipse 85% 50% at 50% 0%, rgba(181, 142, 88, 0.22) 0%, rgba(27, 43, 58, 0) 65%),
-    linear-gradient(180deg, #1E3144 0%, #1B2B3A 48%, #101A24 100%);
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(220, 205, 189, 0.62) 0%, rgba(247, 244, 239, 0) 64%),
+    linear-gradient(180deg, #F7F4EF 0%, #F2ECE4 100%);
   background-attachment: fixed;
-  color: var(--color-white);
+  color: var(--color-charcoal);
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2.75rem 1.15rem 2.25rem;
-  line-height: 1.5;
+  line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-taupe);
+  outline-offset: 3px;
 }
 
 .bio-container {
@@ -80,18 +91,18 @@ body {
    ========================================================================== */
 .profile-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 2.15rem;
   animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .avatar-ring {
-  width: 112px;
-  height: 112px;
-  margin: 0 auto 1.15rem;
+  width: 114px;
+  height: 114px;
+  margin: 0 auto 1.2rem;
   padding: 3.5px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #DFC397, rgba(181, 142, 88, 0.25));
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  background: linear-gradient(145deg, var(--color-taupe), var(--color-sand));
+  box-shadow: 0 14px 30px rgba(58, 56, 56, 0.12);
 }
 
 .profile-avatar {
@@ -101,17 +112,17 @@ body {
   object-fit: cover;
   object-position: center top;
   display: block;
-  border: 2.5px solid var(--color-navy-bg);
+  border: 2.5px solid var(--color-alabaster);
 }
 
 .profile-name {
   font-family: var(--font-heading);
-  font-size: 1.95rem;
-  font-weight: 600;
-  color: var(--color-white);
+  font-size: 2.35rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
   margin-bottom: 0.55rem;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
 }
 
 .profile-meta {
@@ -120,27 +131,27 @@ body {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.95rem;
 }
 
 .profile-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.4rem;
+  font-family: var(--font-editorial);
   font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--color-accent-light);
-  background: rgba(181, 142, 88, 0.16);
-  border: 1px solid rgba(181, 142, 88, 0.34);
-  padding: 0.28rem 0.8rem;
-  border-radius: 8px;
-  letter-spacing: 0.04em;
+  color: var(--color-greige-dark);
+  background: rgba(220, 205, 189, 0.42);
+  border: 1px solid var(--color-border);
+  padding: 0.28rem 0.9rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.08em;
 }
 
 .profile-bio {
-  color: #C7D1DB;
-  font-size: 0.92rem;
-  line-height: 1.6;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.68;
   max-width: 390px;
   margin: 0 auto;
 }
@@ -151,32 +162,30 @@ body {
 .links-list {
   display: flex;
   flex-direction: column;
-  gap: 0.78rem;
-  margin-bottom: 2.25rem;
+  gap: 0.8rem;
+  margin-bottom: 2.35rem;
 }
 
 .bio-link {
   display: flex;
   align-items: center;
   gap: 0.95rem;
-  background: rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: var(--color-alabaster-light);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 0.95rem 1.15rem;
+  padding: 0.96rem 1.15rem;
   text-decoration: none;
-  color: var(--color-white);
+  color: var(--color-charcoal);
   transition: var(--transition);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 3px 12px rgba(58, 56, 56, 0.04);
   animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0.1s) both;
 }
 
 .bio-link:hover {
-  background: rgba(255, 255, 255, 0.11);
-  border-color: rgba(181, 142, 88, 0.52);
+  background: var(--color-white);
+  border-color: var(--color-taupe);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 24px rgba(58, 56, 56, 0.09);
 }
 
 .bio-link:active {
@@ -186,22 +195,22 @@ body {
 .link-icon-box {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
-  background: rgba(181, 142, 88, 0.14);
-  border: 1px solid rgba(181, 142, 88, 0.26);
-  color: var(--color-accent-light);
+  border-radius: 50%;
+  background: var(--color-alabaster);
+  border: 1px solid var(--color-border);
+  color: var(--color-greige-dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   flex-shrink: 0;
   transition: var(--transition);
 }
 
 .bio-link:hover .link-icon-box {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-white);
+  background: var(--color-greige);
+  border-color: var(--color-greige);
+  color: var(--color-alabaster);
 }
 
 .link-info {
@@ -213,65 +222,65 @@ body {
 
 .link-title {
   font-weight: 600;
-  font-size: 0.96rem;
-  color: var(--color-white);
-  line-height: 1.3;
+  font-size: 0.92rem;
+  color: var(--color-charcoal);
+  line-height: 1.32;
 }
 
 .link-subtitle {
-  font-size: 0.79rem;
-  color: #AEBCCA;
-  line-height: 1.35;
+  font-size: 0.77rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
   margin-top: 0.12rem;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .link-arrow {
-  font-size: 0.82rem;
-  color: rgba(223, 195, 151, 0.7);
+  font-size: 0.78rem;
+  color: var(--color-taupe);
   flex-shrink: 0;
   transition: var(--transition);
 }
 
 .bio-link:hover .link-arrow {
-  color: var(--color-accent-light);
+  color: var(--color-charcoal);
   transform: translateX(3px);
 }
 
 /* ==========================================================================
-   LINK DE DESTAQUE (WHATSAPP — CARTÃO ALABASTRO EDITORIAL)
+   LINK DE DESTAQUE (WHATSAPP — CARTÃO CARVÃO EDITORIAL #3A3838)
    ========================================================================== */
 .bio-link-featured {
-  background: var(--color-offwhite);
-  border: 1px solid rgba(223, 195, 151, 0.65);
-  color: var(--color-black);
-  padding: 1.05rem 1.15rem;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-charcoal);
+  color: var(--color-alabaster);
+  padding: 1.08rem 1.18rem;
+  box-shadow: 0 14px 28px rgba(58, 56, 56, 0.18);
 }
 
 .bio-link-featured .link-icon-box {
-  background: var(--color-whatsapp);
-  border-color: transparent;
-  color: var(--color-white);
-  font-size: 1.3rem;
-  box-shadow: 0 4px 10px rgba(19, 26, 34, 0.14);
+  background: rgba(220, 205, 189, 0.16);
+  border-color: rgba(220, 205, 189, 0.35);
+  color: var(--color-sand);
+  font-size: 1.25rem;
 }
 
 .bio-link-featured .link-title {
-  color: var(--color-black);
-  font-weight: 700;
+  color: var(--color-alabaster);
+  font-weight: 600;
 }
 
 .bio-link-featured .link-subtitle {
-  color: var(--color-gray);
+  color: rgba(247, 244, 239, 0.76);
 }
 
 .link-arrow-circle {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background: rgba(27, 43, 58, 0.08);
+  border-radius: 50%;
+  background: rgba(247, 244, 239, 0.1);
+  border: 1px solid rgba(220, 205, 189, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -280,36 +289,38 @@ body {
 }
 
 .bio-link-featured .link-arrow {
-  color: var(--color-navy-bg);
+  color: var(--color-sand);
 }
 
 .bio-link-featured:hover {
-  background: var(--color-white);
-  border-color: var(--color-accent-light);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+  background: var(--color-greige-dark);
+  border-color: var(--color-greige-dark);
+  box-shadow: 0 16px 32px rgba(58, 56, 56, 0.22);
 }
 
 .bio-link-featured:hover .link-icon-box {
-  background: var(--color-whatsapp-dark);
-  color: var(--color-white);
+  background: var(--color-alabaster);
+  border-color: var(--color-alabaster);
+  color: var(--color-charcoal);
 }
 
 .bio-link-featured:hover .link-arrow-circle {
-  background: var(--color-navy-bg);
+  background: var(--color-alabaster);
+  border-color: var(--color-alabaster);
 }
 
 .bio-link-featured:hover .link-arrow {
-  color: var(--color-accent-light);
+  color: var(--color-charcoal);
   transform: translateX(2px);
 }
 
 /* ==========================================================================
-   RODAPÉ
+   RODAPÉ COM LOGO OFICIAL COMPLETA
    ========================================================================== */
 .bio-footer {
   text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 1.6rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.75rem;
   animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
 }
 
@@ -317,52 +328,53 @@ body {
   display: flex;
   justify-content: center;
   gap: 0.85rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .social-icons a {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--color-accent-light);
+  border-radius: 50%;
+  background: var(--color-alabaster-light);
+  color: var(--color-charcoal);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
-  border: 1px solid rgba(181, 142, 88, 0.28);
+  font-size: 1.05rem;
+  border: 1px solid var(--color-border);
   text-decoration: none;
   transition: var(--transition);
 }
 
 .social-icons a:hover {
-  background: var(--color-accent);
-  color: var(--color-white);
-  border-color: var(--color-accent);
+  background: var(--color-charcoal);
+  color: var(--color-alabaster);
+  border-color: var(--color-charcoal);
   transform: translateY(-2px);
 }
 
-.footer-monogram {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid rgba(181, 142, 88, 0.45);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--color-accent-light);
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 0.7rem;
+.footer-logo-wrap {
+  display: inline-block;
+  margin: 0 auto 0.9rem;
+  opacity: 0.9;
+  transition: opacity 0.25s ease;
+}
+
+.footer-logo-wrap:hover {
+  opacity: 1;
+}
+
+.footer-logo-img {
+  width: 176px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 .bio-copyright {
-  font-size: 0.78rem;
-  color: #8EA0B2;
-  letter-spacing: 0.01em;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
 }
 
 /* ==========================================================================
@@ -389,20 +401,20 @@ body {
   }
 
   .profile-header {
-    margin-bottom: 1.65rem;
+    margin-bottom: 1.75rem;
   }
 
   .profile-name {
-    font-size: 1.72rem;
+    font-size: 2rem;
   }
 
   .profile-bio {
-    font-size: 0.87rem;
+    font-size: 0.84rem;
   }
 
   .links-list {
     gap: 0.72rem;
-    margin-bottom: 1.85rem;
+    margin-bottom: 1.95rem;
   }
 
   .bio-link {
@@ -411,20 +423,24 @@ body {
   }
 
   .bio-link-featured {
-    padding: 0.95rem 1rem;
+    padding: 0.96rem 1rem;
   }
 
   .link-icon-box {
     width: 40px;
     height: 40px;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .link-title {
-    font-size: 0.92rem;
+    font-size: 0.89rem;
   }
 
   .link-subtitle {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
+  }
+
+  .footer-logo-img {
+    width: 158px;
   }
 }

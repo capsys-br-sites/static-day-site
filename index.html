@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,27 +7,6 @@
   <link rel="icon" href="site/favicon.ico" sizes="any" />
   <style>
     :root {
-      --bg-primary: #090b10;
-      --bg-surface: #11151f;
-      --bg-surface-hover: #171c29;
-      --bg-overlay: rgba(9, 11, 16, 0.94);
-      --grid-line: rgba(255, 255, 255, 0.02);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.45);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --brand-gradient: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
-      --accent: #38bdf8;
-      --accent-contrast: #06101a;
-      --accent-glow: rgba(56, 189, 248, 0.16);
-      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px var(--accent-glow);
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    [data-theme="light"] {
       --bg-primary: #F7F4EF;
       --bg-surface: #FCFBF8;
       --bg-surface-hover: #FFFFFF;
@@ -43,6 +22,27 @@
       --accent-contrast: #F7F4EF;
       --accent-glow: rgba(168, 143, 123, 0.18);
       --card-shadow: 0 12px 28px -10px rgba(58, 56, 56, 0.1), 0 0 18px -6px var(--accent-glow);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #090b10;
+      --bg-surface: #11151f;
+      --bg-surface-hover: #171c29;
+      --bg-overlay: rgba(9, 11, 16, 0.94);
+      --grid-line: rgba(255, 255, 255, 0.02);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --brand-gradient: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      --accent: #38bdf8;
+      --accent-contrast: #06101a;
+      --accent-glow: rgba(56, 189, 248, 0.16);
+      --card-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px var(--accent-glow);
     }
 
     * {
@@ -608,22 +608,24 @@ body {
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
       </svg>`;
 
+    const THEME_STORAGE_KEY = "capsys-dayane-theme";
+
     function aplicarTema(tema) {
-      if (tema === "light") {
+      if (tema === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggleBtn.innerHTML = ICON_SUN;
+      } else {
         document.documentElement.setAttribute("data-theme", "light");
         themeToggleBtn.innerHTML = ICON_MOON;
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        themeToggleBtn.innerHTML = ICON_SUN;
       }
-      localStorage.setItem("capsys-theme", tema);
+      localStorage.setItem(THEME_STORAGE_KEY, tema);
     }
 
-    const temaSalvo = localStorage.getItem("capsys-theme") || "light";
+    const temaSalvo = localStorage.getItem(THEME_STORAGE_KEY) || "light";
     aplicarTema(temaSalvo);
 
     themeToggleBtn.addEventListener("click", () => {
-      const atual = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const atual = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       aplicarTema(atual === "dark" ? "light" : "dark");
     });
 
